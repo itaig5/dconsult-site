@@ -73,11 +73,11 @@ intro: אלה שאלות שבעלי מלונות ונכסי אירוח שואל�
 
 לא. לפי תנאי ההתקשרות של Booking.com לישראל, המלון לא יכול למכור באתר שלו בזול יותר מאשר ב-Booking.com. הוא גם לא יכול לתת באתר שלו תנאים טובים יותר, כמו ארוחת בוקר או ביטול גמיש. זה חל גם על האפליקציה של המלון. באזור הכלכלי האירופי (מדינות האיחוד האירופי, נורווגיה, איסלנד וליכטנשטיין) הדרישה הזאת בוטלה, ובישראל לא.
 
-ישראל נמצאת, יחד עם בריטניה, אוסטרליה, יפן, טורקיה ועוד שבע מדינות ואזורים, בקבוצה שבה Booking.com משווה את המחיר רק מול הערוצים של המלון עצמו. לפי התנאים, מחיר זול יותר באתר הזמנות שהמלון לא שולט בו לא נוגד את דרישת המחיר הזהה של Booking.com. מלון בתוכנית השותפים המועדפים של Booking.com, שמקדמת אותו בדירוג תמורת עמלה גבוהה יותר, צריך לשמור במדינות האלה על מחיר תחרותי ב-Booking.com מול האתר שלו.
+ישראל נמצאת, יחד עם בריטניה, אוסטרליה, יפן, טורקיה ועוד שבע מדינות ואזורים, בקבוצה שבה Booking.com משווה את המחיר רק מול הערוצים של המלון עצמו. לפי התנאים, מחיר זול יותר באתר הזמנות שהמלון לא שולט בו לא נוגד את דרישת המחיר הזהה של Booking.com. מלון בתוכנית השותפים המועדפים של Booking.com, שמקדמת אותו בדירוג תמורת עמלה גבוהה יותר, צריך לשמור במדינות האלה על מחיר תחרותי ב-Booking.com מול האתר שלו. ובמלון שעובד עם שירות התשלומים של Booking.com, ההנחה ש-Booking.com מממנת בעצמה (Booking Sponsored Benefit) יכולה לחול כשהמחירים של המלון לא תחרותיים, ובכל פעם שהיא חלה על מלון ששומר על מחיר זהה, האורח רואה ב-Booking.com מחיר נמוך יותר מאשר באתר של המלון.
 
 מה כן אפשר: החוזים חלים על המחיר ועל התנאים שהציבור רואה. על קשר פרטי שאתם בונים בעצמכם עם אורח, בדרך כלל לא (ראו [הצעה פרטית לאורח חוזר](#private-offer)).
 
-מקור: [תנאי ההתקשרות של Booking.com לישראל](https://admin.booking.com/hotelreg/terms-and-conditions.html?cc1=il&lang=en) ו[דף תוכנית השותפים המועדפים](https://partner.booking.com/en-us/help/growing-your-business/increase-revenue/all-you-need-know-about-preferred-partner-program), נקראו ב-14.10.2026. הרחבה: [המחיר הזהה לא נעלם. הוא התפצל.](https://dconsult.me/blog/parity-split-he.html)
+מקור: [תנאי ההתקשרות של Booking.com לישראל](https://admin.booking.com/hotelreg/terms-and-conditions.html?cc1=il&lang=en) ו[דף תוכנית השותפים המועדפים](https://partner.booking.com/en-us/help/growing-your-business/increase-revenue/all-you-need-know-about-preferred-partner-program), נקראו ב-14.10.2026, והדף על [Booking Sponsored Benefit](https://partner.booking.com/en-us/help/growing-your-business/tools-programs/understanding-booking-sponsored-benefit) נקרא ב-9.11.2026. הרחבה: [המחיר הזהה לא נעלם. הוא התפצל.](https://dconsult.me/blog/parity-split-he.html), וכן [את ההנחה הזאת Booking.com מממנת. כדאי לכם לספור אותה בכל זאת](https://dconsult.me/blog/sponsored-discount-he.html)
 
 ## {#parity-europe} האם באירופה עדיין חייבים לתת ל-Booking.com מחיר זהה למחיר באתר שלכם?
 
@@ -87,7 +87,7 @@ intro: אלה שאלות שבעלי מלונות ונכסי אירוח שואל�
 
 ב-11 מתוך 13 גרסאות החוזה של Expedia שקראתי, הסעיף עדיין קיים. יש מדינות שהחוק בהן מגביל סעיפים כאלה. בשווייץ, למשל, תנאי פלטפורמה עם סעיף מחיר זהה נחשבים לתחרות בלתי הוגנת מאז 1 בדצמבר 2022. לפני שאתם משנים מחיר, קראו את החוזה שלכם ובדקו מה קובע החוק במדינה שלכם.
 
-מקור: [הנציבות האירופית](https://digital-markets-act.ec.europa.eu/factsheet-how-dma-ensures-businesses-using-bookingcom-are-free-set-their-prices-and-bookingcom-2026-09-28_en), 28.9.2026; [תנאי Booking.com באזור הכלכלי האירופי](https://admin.booking.com/hotelreg/terms-and-conditions.html?cc1=it&lang=en) ו[לישראל](https://admin.booking.com/hotelreg/terms-and-conditions.html?cc1=il&lang=en), שם מופיעות רשימות המדינות; [גרסאות החוזה של Expedia](https://api.expediapartnercentral.com/contract/ext/templatepdf?language=2057&version=331), נקראו באוקטובר 2026.
+מקור: [הנציבות האירופית](https://digital-markets-act.ec.europa.eu/factsheet-how-dma-ensures-businesses-using-bookingcom-are-free-set-their-prices-and-bookingcom-2026-09-28_en), 28.9.2026; [תנאי Booking.com באזור הכלכלי האירופי](https://admin.booking.com/hotelreg/terms-and-conditions.html?cc1=it&lang=en) ו[לישראל](https://admin.booking.com/hotelreg/terms-and-conditions.html?cc1=il&lang=en), שם מופיעות רשימות המדינות; [גרסאות החוזה של Expedia](https://api.expediapartnercentral.com/contract/ext/templatepdf?language=2057&version=331), נקראו באוקטובר 2026. הרחבה: [את ההנחה הזאת Booking.com מממנת. כדאי לכם לספור אותה בכל זאת](https://dconsult.me/blog/sponsored-discount-he.html)
 
 ## {#expedia-vs-booking} האם הכללים של Expedia שונים מאלה של Booking.com?
 
