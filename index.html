@@ -39,6 +39,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="D Consulting Insights" href="https://dconsult.me/blog/feed.xml">
+<!-- llms.txt: a plain-text map of the site for AI assistants -->
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://dconsult.me/llms.txt">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="extras.css">
 </head>
@@ -336,6 +338,21 @@
           <p class="step__desc" data-i18n="step.4.d">Weekly reporting, monthly deep-dives and joint work with every relevant stakeholder, always aligned to the strategy.</p>
         </li>
       </ol>
+      <!-- Two common ways to start -->
+      <div class="engage">
+        <h3 class="engage__title" data-i18n="engage.h">Two common ways to start</h3>
+        <div class="engage__cards">
+          <article class="engage__card">
+            <h4 class="engage__name" data-i18n="engage.1.t">Ongoing partnership (monthly retainer)</h4>
+            <p class="engage__desc" data-i18n="engage.1.d">Full support: a marketing and revenue plan, revenue management and pricing per channel and audience, your own website and direct bookings, Booking.com, Expedia and the other OTAs, meta search, a weekly report and a detailed monthly report, team training and a meeting every two weeks.</p>
+          </article>
+          <article class="engage__card">
+            <h4 class="engage__name" data-i18n="engage.2.t">Channel setup (one-time project)</h4>
+            <p class="engage__desc" data-i18n="engage.2.d">Your property set up on Booking.com only, or on Booking.com, Airbnb and Expedia: the property profile, room types and rate plans, content and photos, full sync with your PMS or channel manager, and checks before go-live. Delivered within 7 business days of receiving your content and access.</p>
+          </article>
+        </div>
+        <p class="engage__next"><span data-i18n="engage.next">The first step is a short call about your property and your goals.</span> <a href="#contact" data-i18n="engage.cta">Book a consultation</a></p>
+      </div>
     </div>
   </section>
 
@@ -421,7 +438,9 @@
         </div>
       </div>
 
-      <form class="contact__form" id="contactForm" data-formspree="mykrpwba" novalidate>
+      <!-- action/method: without JavaScript the form posts to Formspree instead of putting
+           the fields in this page's URL; with JavaScript, script.js handles the submit. -->
+      <form class="contact__form" id="contactForm" data-formspree="mykrpwba" action="https://formspree.io/f/mykrpwba" method="POST" novalidate>
         <div class="field">
           <label for="cf-name" data-i18n="form.name">Name</label>
           <input id="cf-name" name="name" type="text" autocomplete="name" required>
@@ -489,18 +508,100 @@
   "name": "D Consulting",
   "url": "https://dconsult.me",
   "description": "Revenue management, distribution and travel-tech consultancy for hotels and vacation rentals.",
-  "founder": { "@type": "Person", "@id": "https://dconsult.me/#itai-gal", "name": "Itai Gal", "url": "https://dconsult.me/about/itai-gal.html" },
+  "founder": {
+    "@type": "Person",
+    "@id": "https://dconsult.me/#itai-gal",
+    "name": "Itai Gal",
+    "url": "https://dconsult.me/about/itai-gal.html"
+  },
   "email": "itai@dconsult.me",
   "telephone": "+972-52-889-5995",
-  "address": { "@type": "PostalAddress", "addressLocality": "Tel Aviv-Yafo", "addressCountry": "IL" },
-  "areaServed": ["Israel", "Europe"],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tel Aviv-Yafo",
+    "addressCountry": "IL"
+  },
+  "areaServed": [
+    "Israel",
+    "Europe"
+  ],
   "foundingDate": "2016",
   "logo": "https://dconsult.me/assets/icon-512.png",
   "sameAs": [
     "https://www.linkedin.com/company/d-consulting-israel/",
     "https://www.linkedin.com/in/itai-gal/",
     "https://www.facebook.com/dconsultingtravel"
-  ]
+  ],
+  "knowsLanguage": [
+    "en",
+    "he"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Online Distribution & Channel Setup",
+          "provider": {
+            "@id": "https://dconsult.me/#org"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Revenue Management & Pricing",
+          "provider": {
+            "@id": "https://dconsult.me/#org"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Direct Bookings & Website",
+          "provider": {
+            "@id": "https://dconsult.me/#org"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Meta Search",
+          "provider": {
+            "@id": "https://dconsult.me/#org"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Travel-Tech & Analytics",
+          "provider": {
+            "@id": "https://dconsult.me/#org"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Training & Partnership",
+          "provider": {
+            "@id": "https://dconsult.me/#org"
+          }
+        }
+      }
+    ]
+  }
 }
 </script>
 

@@ -1246,6 +1246,16 @@ Contact: itai@dconsult.me · +972-52-889-5995
 - Travel-tech & reservation analytics
 - Team training, weekly reporting and ongoing partnership
 
+## How to work with us
+- Ongoing partnership (monthly retainer): marketing and revenue plan, revenue management and
+  pricing per channel and audience, own website and direct bookings, OTAs and meta search, a weekly report and a
+  detailed monthly report, team training, and a meeting every two weeks.
+- Channel setup (one-time project): the property set up on Booking.com, or on Booking.com,
+  Airbnb and Expedia, with room types, rate plans, content and full PMS / channel-manager
+  sync; delivered within 7 business days of receiving the content and access.
+- First step: a short call. Contact by email, phone or WhatsApp (+972-52-889-5995), or the
+  form at {SITE}/#contact
+
 ## Proprietary technology
 - **Pacer**: self-learning revenue management. Builds per-property pickup curves from
   multi-year on-the-books data, re-weights seasons when the market shifts, and runs an

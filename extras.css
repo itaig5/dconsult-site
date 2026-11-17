@@ -99,3 +99,13 @@ html[dir="rtl"] .subform__input:not(:placeholder-shown){direction:ltr;text-align
 .qa__lead{font-weight:600;color:var(--ink)}
 .qa__source{font-size:14px;color:var(--muted)}
 .qa__source a{color:inherit}
+
+/* ---------- engagement types under How we work ---------- */
+.engage { margin-top: 48px; }
+.engage__title { font-family: var(--serif); font-size: 1.6rem; color: var(--ink); margin: 0 0 18px; }
+.engage__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.engage__card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.engage__name { font-size: 1.05rem; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
+.engage__desc { color: var(--muted); line-height: 1.6; margin: 0; }
+.engage__next { margin: 22px 0 0; color: var(--ink); }
+.engage__next a { color: var(--blue); font-weight: 600; margin-inline-start: 6px; }
