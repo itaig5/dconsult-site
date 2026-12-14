@@ -146,6 +146,11 @@ UI = {
         "n_approach": "Approach", "n_insights": "Insights", "n_jobs": "Careers", "n_contact": "Contact",
         "n_cta": "Let's talk", "other": "עברית", "n_qa": "Q&A",
         "qa_updated": "Updated ", "qa_toc": "Questions on this page",
+        # the end of the Q&A page: a call to action and the related posts
+        "qa_ask_h": "Your question isn't here?",
+        "qa_ask_lead": "A free 20-minute introductory conversation about your question and your property.",
+        "qa_ask_contact": "Book a consultation",
+        "qa_related": "Related articles",
         # the fixed asks block (P2-16, P2-13, P2-8; playbook 7)
         "asks_h": "Want to check this against your property?",
         "asks_lead": "A free 20-minute introductory conversation about this post's topic and your property.",
@@ -193,6 +198,10 @@ UI = {
         "n_approach": "הגישה", "n_insights": "תובנות", "n_jobs": "דרושים", "n_contact": "צור קשר",
         "n_cta": "דברו איתנו", "other": "English", "n_qa": "שאלות ותשובות",
         "qa_updated": "עודכן ב-", "qa_toc": "השאלות בדף",
+        "qa_ask_h": "השאלה שלכם לא כאן?",
+        "qa_ask_lead": "שיחת היכרות של 20 דקות, ללא עלות, על השאלה שלכם ועל הנכס שלכם.",
+        "qa_ask_contact": "לתיאום שיחת ייעוץ",
+        "qa_related": "מאמרים בנושא",
         "asks_h": "רוצים לבדוק את זה בנכס שלכם?",
         "asks_lead": "שיחת היכרות של 20 דקות, ללא עלות, על נושא הפוסט ועל הנכס שלכם.",
         "btn_wa": "שלחו לי הודעה בוואטסאפ",
@@ -1024,7 +1033,36 @@ def read_qa(lang):
     return {"lang": lang, "meta": meta, "groups": groups, "ids": ids}
 
 
-def build_qa(qa, alts):
+def qa_asks_block(lang, posts):
+    """The end of the Q&A page: the free intro call (WhatsApp + the contact form on
+    the homepage) and links to the posts in the page's language, newest first.
+    Hebrew: WhatsApp first; English: the contact form first (as in asks_block)."""
+    u = UI[lang]
+    home = "../he/" if lang == "he" else "../"
+    wa_cls = "btn--wa" if lang == "he" else "btn--line"
+    c_cls = "btn--primary" if lang == "en" else "btn--line"
+    wa_btn = (f'<a class="btn {wa_cls}" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" '
+              f'data-cta="whatsapp">{html.escape(u["btn_wa"])}</a>')
+    c_btn = f'<a class="btn {c_cls}" href="{home}#contact" data-cta="contact">{html.escape(u["qa_ask_contact"])}</a>'
+    btns = f"{wa_btn}\n        {c_btn}" if lang == "he" else f"{c_btn}\n        {wa_btn}"
+    mine = sorted((p for p in posts if p["lang"] == lang), key=lambda p: p["date"], reverse=True)
+    rel = "".join(f'\n        <li><a href="../blog/{p["slug"]}.html">{html.escape(p["title"])}</a></li>' for p in mine)
+    related = (f"""
+      <div class="asks__related">
+        <h3 class="asks__related-title">{html.escape(u['qa_related'])}</h3>
+        <ul>{rel}
+        </ul>
+      </div>""" if mine else "")
+    return f"""<section class="asks" aria-labelledby="asks-title">
+      <h2 class="asks__title" id="asks-title">{html.escape(u['qa_ask_h'])}</h2>
+      <p class="asks__lead">{html.escape(u['qa_ask_lead'])}</p>
+      <div class="asks__btns">
+        {btns}
+      </div>{related}
+    </section>"""
+
+
+def build_qa(qa, alts, posts=()):
     lang, meta = qa["lang"], qa["meta"]
     u = UI[lang]
     url = QA_URL[lang]
@@ -1073,6 +1111,7 @@ def build_qa(qa, alts):
     <article class="post__body qa__body">
 {chr(10).join(body)}
     </article>
+    {qa_asks_block(lang, posts)}
     {author_block(lang)}
   </div>
 </main>
@@ -1099,7 +1138,25 @@ def he_strings():
     return {k: json.loads(v) for k, v in pairs}
 
 
-def build_home_he():
+def check_home_insights(posts, src, he):
+    """The homepage insights strip names posts by their own titles (EN in ../index.html,
+    HE in ../script.js). Fail the build if a linked post is missing or a title drifted."""
+    by = {(p["base"], p["lang"]): p for p in posts}
+    for base in re.findall(r'<a class="ins__card" href="blog/([a-z0-9-]+)\.html"', src):
+        for l in ("en", "he"):
+            if (base, l) not in by:
+                sys.exit(f"FAIL: the homepage insights strip links blog/{base}.html, but there is no {l} post with that slug.")
+        m = re.search(rf'href="blog/{base}\.html">.*?data-i18n="(ins\.p\d\.t)">(.*?)</span>', src, re.S)
+        if not m:
+            sys.exit(f"FAIL: the insights card for {base} has no title span.")
+        key, en_title = m.group(1), html.unescape(m.group(2))
+        if en_title != by[(base, "en")]["title"]:
+            sys.exit(f"FAIL: insights card {key}: '{en_title}' is not the post's title '{by[(base, 'en')]['title']}'.")
+        if he.get(key) != by[(base, "he")]["title"]:
+            sys.exit(f"FAIL: insights card {key} (HE): '{he.get(key)}' is not the post's title '{by[(base, 'he')]['title']}'.")
+
+
+def build_home_he(posts=()):
     with open(os.path.join(HERE, "..", "index.html"), encoding="utf-8") as fh:
         src = fh.read()
     he = he_strings()
@@ -1136,6 +1193,9 @@ def build_home_he():
     out = out.replace('href="jobs/analyst/en.html"', 'href="jobs/analyst/"')
     out = out.replace('href="privacy.html"', 'href="privacy.html?lang=he"')
     out = out.replace('href="qa/"', 'href="qa/he.html"')
+    if posts:
+        check_home_insights(posts, src, he)
+    out = re.sub(r'(<a class="ins__card" href="blog/[a-z0-9-]+)\.html"', r'\1-he.html"', out)
     # the subscription form records the language, the consent text's version and the page it was
     # sent from; script.js corrects three of them at run time, but not "page", and not without JS
     for name, val in (("lang", "he"), ("consent_version", "he-1"), ("page", HOME_URL["he"])):
@@ -1399,14 +1459,14 @@ def main():
     out["index.html"] = blog_index
     out["feed.xml"] = build_feed(posts)
     check_qa_excluded()
-    home_he = build_home_he()
+    home_he = build_home_he(posts)
     out[HOME_HE_OUT] = home_he
     qa = {l: q for l in ("en", "he") for q in [read_qa(l)] if q}
     if len(qa) == 2 and qa["en"]["ids"] != qa["he"]["ids"]:
         sys.exit("FAIL: the English and Hebrew Q&A must have the same question ids in the same order:\n  en "
                  + " ".join(qa["en"]["ids"]) + "\n  he " + " ".join(qa["he"]["ids"]))
     qa_alts = [(l, QA_URL[l]) for l in ("en", "he") if l in qa]
-    qa_pages = {l: build_qa(q, qa_alts if len(qa_alts) > 1 else None) for l, q in qa.items()}
+    qa_pages = {l: build_qa(q, qa_alts if len(qa_alts) > 1 else None, posts) for l, q in qa.items()}
     for l, page in qa_pages.items():
         out[QA_OUT[l]] = page
     out[os.path.join("..", "sitemap.xml")] = build_sitemap(posts, by_base, blog_index, home_he, qa_pages)

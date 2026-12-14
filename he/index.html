@@ -233,18 +233,15 @@
 
       <div class="tools">
 
-        <!-- Pacer -->
-        <article class="tool">
-          <div class="tool__media">
-            <img class="shot" src="../assets/tools/pacer-heatmap.webp" width="1100" height="343" loading="lazy"
-                 alt="Pacer portfolio heatmap: revenue as a share of target, by property and month (demo data)">
-            <img class="shot" src="../assets/tools/pacer-4.webp" width="1100" height="610" loading="lazy"
-                 alt="Pacer live comp shop: competitor-based pricing recommendations (demo data)">
-          </div>
+        <!-- Pacer: the text on top, the screenshots full width under it (readable at 1:1),
+             each with a visible caption and a "demo data" label; click to enlarge -->
+        <article class="tool tool--wide">
           <div class="tool__body">
-            <span class="tool__tag">Pacer</span>
-            <h3 class="tool__title" data-i18n="tool.1.t">ניהול תשואה שלומד.</h3>
-            <p class="tool__desc" data-i18n="tool.1.d">מערכת ניהול תשואה בעלת למידה עצמית, שחוזה ביקוש וממליצה על תמחור לכל נכס בכל שבוע, ואז מבקרת את ההמלצות של עצמה כדי לאתר היכן טעתה.</p>
+            <div class="tool__intro">
+              <span class="tool__tag">Pacer</span>
+              <h3 class="tool__title" data-i18n="tool.1.t">ניהול תשואה שלומד.</h3>
+              <p class="tool__desc" data-i18n="tool.1.d">מערכת ניהול תשואה בעלת למידה עצמית, שחוזה ביקוש וממליצה על תמחור לכל נכס בכל שבוע, ואז מבקרת את ההמלצות של עצמה כדי לאתר היכן טעתה.</p>
+            </div>
             <ul class="tool__points">
               <li data-i18n="tool.1.p1"><b>חיזוי מהנתונים שלכם:</b> עקומות איסוף הזמנות (pickup) שנבנות לכל נכס בנפרד מנתוני OTB רב-שנתיים, ולא מממוצעי שוק גנריים.</li>
               <li data-i18n="tool.1.p2"><b>מודעוּת לשינויי שוק:</b> המערכת משקללת מחדש את משקל העונות כשהשוק משתנה, כך ששנה חריגה אחת לא מרעילה את המודל.</li>
@@ -252,26 +249,64 @@
               <li data-i18n="tool.1.p4"><b>פועלת לפי לוח זמנים:</b> התהליך השבועי רץ בענן ומגיע כדשבורד מוכן להחלטה.</li>
             </ul>
           </div>
+
+          <div class="tool__gallery">
+            <figure class="shotfig">
+              <button class="shotfig__zoom" type="button" data-zoom>
+                <img class="shot" src="../assets/tools/pacer-heatmap.webp" width="1100" height="343" loading="lazy"
+                     alt="Pacer portfolio heatmap: revenue as a share of target, by property and month (demo data)">
+                <span class="shotfig__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+                <span class="vh" data-i18n="shot.zoom">הגדלת התמונה</span>
+              </button>
+              <figcaption class="shotfig__cap"><span class="shotfig__demo" data-i18n="shot.demo">נתוני הדגמה</span> <span data-i18n="shot.1">מפת החום של Pacer: ההכנסות כאחוז מהיעד, לפי נכס ולפי חודש.</span></figcaption>
+            </figure>
+            <figure class="shotfig">
+              <button class="shotfig__zoom" type="button" data-zoom>
+                <img class="shot" src="../assets/tools/pacer-4.webp" width="1100" height="610" loading="lazy"
+                     alt="Pacer live comp shop: competitor-based pricing recommendations (demo data)">
+                <span class="shotfig__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+                <span class="vh" data-i18n="shot.zoom">הגדלת התמונה</span>
+              </button>
+              <figcaption class="shotfig__cap"><span class="shotfig__demo" data-i18n="shot.demo">נתוני הדגמה</span> <span data-i18n="shot.2">השוואת מחירים מול המתחרים ב-Pacer: המחיר שלכם לעומת החציון של המתחרים, לפי מרחק ההזמנה מראש.</span></figcaption>
+            </figure>
+          </div>
         </article>
 
         <!-- OpenBook -->
-        <article class="tool tool--rev">
-          <div class="tool__media">
-            <img class="shot shot--dark" src="../assets/tools/openbook-1.webp" width="1100" height="640" loading="lazy"
-                 alt="OpenBook dashboard: headline KPIs and a 12-month booking calendar (demo data)">
-            <img class="shot shot--dark" src="../assets/tools/openbook-3.webp" width="1100" height="447" loading="lazy"
-                 alt="OpenBook channel mix and rate-plan mix breakdown (demo data)">
-          </div>
+        <article class="tool tool--wide">
           <div class="tool__body">
-            <span class="tool__tag">OpenBook</span>
-            <h3 class="tool__title" data-i18n="tool.2.t">היסטוריית ההזמנות שלכם כבר מכילה את התשובות.</h3>
-            <p class="tool__desc" data-i18n="tool.2.d">אנליטיקת הזמנות שקוראת קובץ ייצוא כמעט מכל מערכת ניהול או ערוץ מכירה, והופכת אותו לתמונה שרוב בעלי הנכסים לא זוכים לראות.</p>
+            <div class="tool__intro">
+              <span class="tool__tag">OpenBook</span>
+              <h3 class="tool__title" data-i18n="tool.2.t">היסטוריית ההזמנות שלכם כבר מכילה את התשובות.</h3>
+              <p class="tool__desc" data-i18n="tool.2.d">אנליטיקת הזמנות שקוראת קובץ ייצוא כמעט מכל מערכת ניהול או ערוץ מכירה, והופכת אותו לתמונה שרוב בעלי הנכסים לא זוכים לראות.</p>
+            </div>
             <ul class="tool__points">
               <li data-i18n="tool.2.p1"><b>אגנוסטית למקור:</b> מזהה את הפורמט ומנרמלת אותו, כך שנתונים ממערכות שונות הופכים סוף-סוף להשוואתיים.</li>
               <li data-i18n="tool.2.p2"><b>השאלות שבאמת חשובות:</b> תמהיל ערוצים, מרחק ההזמנה מראש, אורך שהייה, ביצועי סוגי חדרים ועונתיות.</li>
               <li data-i18n="tool.2.p3"><b>ביטולים, בכימות:</b> היכן באמת נאבדות ההכנסות, לפי ערוץ ולפי חלון ההזמנה.</li>
               <li data-i18n="tool.2.p4"><b>רצה בדפדפן שלכם:</b> הניתוח מתבצע במחשב שלכם; הנתונים לא עוזבים אותו.</li>
             </ul>
+          </div>
+
+          <div class="tool__gallery">
+            <figure class="shotfig">
+              <button class="shotfig__zoom" type="button" data-zoom>
+                <img class="shot shot--dark" src="../assets/tools/openbook-1.webp" width="1100" height="640" loading="lazy"
+                     alt="OpenBook dashboard: headline KPIs and a 12-month booking calendar (demo data)">
+                <span class="shotfig__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+                <span class="vh" data-i18n="shot.zoom">הגדלת התמונה</span>
+              </button>
+              <figcaption class="shotfig__cap"><span class="shotfig__demo" data-i18n="shot.demo">נתוני הדגמה</span> <span data-i18n="shot.3">לוח הבקרה של OpenBook: המדדים המרכזיים ולוח הזמנות של 12 חודשים, לילות לפי יום.</span></figcaption>
+            </figure>
+            <figure class="shotfig">
+              <button class="shotfig__zoom" type="button" data-zoom>
+                <img class="shot shot--dark" src="../assets/tools/openbook-3.webp" width="1100" height="447" loading="lazy"
+                     alt="OpenBook channel mix and rate-plan mix breakdown (demo data)">
+                <span class="shotfig__hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+                <span class="vh" data-i18n="shot.zoom">הגדלת התמונה</span>
+              </button>
+              <figcaption class="shotfig__cap"><span class="shotfig__demo" data-i18n="shot.demo">נתוני הדגמה</span> <span data-i18n="shot.4">OpenBook: תמהיל ערוצי המכירה ותמהיל תכניות התעריף, לפי הכנסות.</span></figcaption>
+            </figure>
           </div>
         </article>
 
@@ -388,6 +423,48 @@
     </div>
   </section>
 
+  <!-- ============ INSIGHTS (internal links: Q&A and the posts) ============
+       Text-only cards. /he/ gets the -he post URLs from blog/build.py. -->
+  <section class="section section--tight" id="insights" aria-labelledby="insights-h">
+    <div class="container">
+      <div class="section__head">
+        <p class="kicker" data-i18n="nav.blog">תובנות</p>
+        <h2 class="h2" id="insights-h" data-i18n="ins.h2">מהשטח של עולם האירוח וערוצי המכירה.</h2>
+      </div>
+      <ul class="ins">
+        <li class="ins__item ins__item--qa">
+          <a class="ins__card" href="../qa/he.html">
+            <span class="ins__tag" data-i18n="nav.qa">שאלות ותשובות</span>
+            <span class="ins__title" data-i18n="ins.qa.t">ניהול תשואה וניהול ערוצי מכירה למלונות</span>
+            <span class="ins__more" data-i18n="ins.qa.more">לכל השאלות</span>
+          </a>
+        </li>
+        <li class="ins__item">
+          <a class="ins__card" href="../blog/sponsored-discount-he.html">
+            <span class="ins__tag">Booking.com</span>
+            <span class="ins__title" data-i18n="ins.p1.t">את ההנחה הזאת Booking.com מממנת. כדאי לכם לספור אותה בכל זאת</span>
+            <span class="ins__more" data-i18n="ins.read">לקריאת המאמר</span>
+          </a>
+        </li>
+        <li class="ins__item">
+          <a class="ins__card" href="../blog/parity-split-he.html">
+            <span class="ins__tag" data-i18n="ins.p2.tag">ניהול ערוצי מכירה</span>
+            <span class="ins__title" data-i18n="ins.p2.t">המחיר הזהה לא נעלם. הוא התפצל.</span>
+            <span class="ins__more" data-i18n="ins.read">לקריאת המאמר</span>
+          </a>
+        </li>
+        <li class="ins__item">
+          <a class="ins__card" href="../blog/direct-is-a-different-guest-he.html">
+            <span class="ins__tag" data-i18n="ins.p3.tag">הזמנות ישירות</span>
+            <span class="ins__title" data-i18n="ins.p3.t">האורח הישיר שלכם הוא לא האורח של ה-OTA</span>
+            <span class="ins__more" data-i18n="ins.read">לקריאת המאמר</span>
+          </a>
+        </li>
+      </ul>
+      <p class="ins__all"><a href="../blog/" data-i18n="ins.all">כל המאמרים</a></p>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section class="section section--alt" id="contact">
     <div class="container contact">
@@ -444,15 +521,15 @@
       <form class="contact__form" id="contactForm" data-formspree="mykrpwba" action="https://formspree.io/f/mykrpwba" method="POST" novalidate>
         <div class="field">
           <label for="cf-name" data-i18n="form.name">שם</label>
-          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+          <input id="cf-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
         </div>
         <div class="field">
           <label for="cf-email" data-i18n="form.email">אימייל</label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          <input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required>
         </div>
         <div class="field">
           <label for="cf-phone" data-i18n="form.phone">טלפון</label>
-          <input id="cf-phone" name="phone" type="tel" autocomplete="tel">
+          <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
         </div>
         <div class="field">
           <label for="cf-msg" data-i18n="form.msg">איך נוכל לעזור?</label>
@@ -489,6 +566,23 @@
     <a class="footer__privacy" href="../privacy.html?lang=he" data-i18n="footer.privacy">מדיניות פרטיות</a>
   </div>
 </footer>
+
+<!-- ============ MOBILE CONTACT BAR (<=760px only, see styles.css) ============
+     Hidden while the contact section is on screen or a field has focus (script.js). -->
+<div class="stickycta" id="stickyCta">
+  <a class="btn btn--wa stickycta__btn" href="https://wa.me/972528895995" target="_blank" rel="noopener" data-cta="whatsapp">
+    <svg class="stickycta__ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.3.9 2.5 1 2.6.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3Z"/></svg>
+    <span data-i18n="contact.wa">שיחה בוואטסאפ</span>
+  </a>
+  <a class="btn btn--primary stickycta__btn" href="#contact" data-cta="contact" data-i18n="mcta.call">שיחת היכרות</a>
+</div>
+
+<!-- ============ SCREENSHOT LIGHTBOX (opened by [data-zoom], Esc closes) ============ -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCap">
+  <button class="lightbox__close" type="button" id="lightboxClose"><span aria-hidden="true">&times;</span><span class="vh" data-i18n="shot.close">סגירה</span></button>
+  <div class="lightbox__scroll"><img class="lightbox__img" id="lightboxImg" src="data:," alt=""></div>
+  <p class="lightbox__cap" id="lightboxCap"></p>
+</dialog>
 
 <!-- ============ COOKIE CONSENT ============ -->
 <div class="consent" id="consent" role="dialog" aria-label="Cookie consent" hidden>

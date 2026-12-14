@@ -109,3 +109,10 @@ html[dir="rtl"] .subform__input:not(:placeholder-shown){direction:ltr;text-align
 .engage__desc { color: var(--muted); line-height: 1.6; margin: 0; }
 .engage__next { margin: 22px 0 0; color: var(--ink); }
 .engage__next a { color: var(--blue); font-weight: 600; margin-inline-start: 6px; }
+
+/* the end of the Q&A page: related posts under the call to action */
+.asks__related{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.asks__related-title{margin:0 0 10px;font-size:17px;font-weight:700;color:var(--ink)}
+.asks__related ul{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.asks__related a{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-size:16px;line-height:1.5}
+.asks__btns .btn{min-height:48px}
