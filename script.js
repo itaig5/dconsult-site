@@ -80,6 +80,23 @@
     "tool.2.p3": "<b>ביטולים, בכימות:</b> היכן באמת נאבדות ההכנסות, לפי ערוץ ולפי חלון ההזמנה.",
     "tool.2.p4": "<b>רצה בדפדפן שלכם:</b> הניתוח מתבצע במחשב שלכם; הנתונים לא עוזבים אותו.",
 
+    "shot.demo": "נתוני הדגמה",
+    "shot.zoom": "הגדלת התמונה",
+    "shot.close": "סגירה",
+    "shot.1": "מסך הפתיחה של Pacer: החודש מול היעד, מה נוסף השבוע וההמלצות לשבוע.",
+    "shot.2": "הדשבורד של OpenBook: המדדים המרכזיים ולוח ההזמנות, לילה אחרי לילה.",
+    "shot.3": "לוח השנה של OpenBook: הכנסה, תפוסה ומחיר ממוצע לכל לילה, עם האירועים בעיר.",
+    "shot.4": "אותו לוח שנה בטלפון.",
+    "shot.5": "מסך הקצב: לילות שבהם הביקוש גבוה מהרגיל, ומצב כל חודש היום מול השנה שעברה.",
+    "shot.6": "מול השוק: מה השתנה מאז הבדיקה הקודמת, לכל נכס.",
+
+    "tool.4.tag": "קצב",
+    "tool.4.t": "כל לילה מול אותה נקודה בשנה שעברה.",
+    "tool.4.d": "מסך קצב שמשווה את ההזמנות של השנה למה שהיה באותה נקודה בשנה שעברה, לילה אחרי לילה, ומסמן את הלילות שבהם הביקוש גבוה מהרגיל.",
+    "tool.5.tag": "מול השוק",
+    "tool.5.t": "התנאים שלכם מול המתחרים.",
+    "tool.5.d": "מבצעים, תנאי ביטול ושיעור ההמרה ב-Booking.com לכל נכס, מול המתחרים שלו, ומה השתנה מאז הבדיקה הקודמת.",
+
     "tool.3.tag": "דיווח אוטומטי",
     "tool.3.t": "כל לקוח, אותה משמעת, בכל שבוע.",
     "tool.3.d": "דוחות קצב שבועיים וניתוחי עומק חודשיים נבנים אוטומטית מנתונים חיים, ואז עוברים בדיקה אנושית לפני שהם מגיעים אליכם. העקביות היא המוצר.",
@@ -108,6 +125,18 @@
     "results.s2": "כיסוי דיגיטלי",
     "results.s3": "שווקים שאנו פועלים בהם",
     "results.s4": "פועלים מאז",
+
+    "ins.h2": "מהשטח של עולם האירוח וערוצי המכירה.",
+    "ins.qa.t": "ניהול תשואה וניהול ערוצי מכירה למלונות",
+    "ins.qa.more": "לכל השאלות",
+    "ins.read": "לקריאת המאמר",
+    "ins.p1.t": "את ההנחה הזאת Booking.com מממנת. כדאי לכם לספור אותה בכל זאת",
+    "ins.p2.tag": "ניהול ערוצי מכירה",
+    "ins.p2.t": "המחיר הזהה לא נעלם. הוא התפצל.",
+    "ins.p3.tag": "הזמנות ישירות",
+    "ins.p3.t": "האורח הישיר שלכם הוא לא האורח של ה-OTA",
+    "ins.all": "כל המאמרים",
+    "mcta.call": "שיחת היכרות",
 
     "contact.kicker": "צור קשר",
     "contact.h2": "בואו נגדיל את ההכנסות שלכם.",
@@ -292,6 +321,55 @@
 
       document.getElementById("consentYes").addEventListener("click", function () { decide("yes"); });
       document.getElementById("consentNo").addEventListener("click", function () { decide("no"); });
+    })();
+
+    /* screenshots: click (or Enter/Space on the focused button) opens the full-size
+       image in a modal <dialog>; Esc, the close button or a click outside closes it,
+       and the browser returns focus to the screenshot that opened it */
+    (function () {
+      var dlg = document.getElementById("lightbox");
+      if (!dlg || typeof dlg.showModal !== "function") return;
+      var img = document.getElementById("lightboxImg");
+      var cap = document.getElementById("lightboxCap");
+      [].slice.call(document.querySelectorAll("[data-zoom]")).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var src = b.querySelector("img");
+          var fc = b.parentNode.querySelector("figcaption");
+          img.src = src.currentSrc || src.src;
+          img.alt = src.alt;
+          img.width = src.naturalWidth || src.width;
+          img.height = src.naturalHeight || src.height;
+          var demo = fc && fc.querySelector(".shotfig__demo");
+          var parts = fc ? [].slice.call(fc.children).map(function (c) { return c.textContent.trim(); }) : [];
+          cap.textContent = demo ? parts.join(" · ") : (fc ? fc.textContent.trim() : "");
+          dlg.showModal();
+          document.getElementById("lightboxClose").focus();
+        });
+      });
+      document.getElementById("lightboxClose").addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    })();
+
+    /* mobile contact bar: shown on small screens (CSS), hidden while the contact
+       section is on screen or while any field has focus, so it never covers the form */
+    (function () {
+      var bar = document.getElementById("stickyCta");
+      var contact = document.getElementById("contact");
+      if (!bar) return;
+      var inContact = false, typing = false;
+      /* inert as well as hidden: an invisible bar must not take focus or be read out */
+      function sync() { var h = inContact || typing; bar.classList.toggle("is-hidden", h); bar.inert = h; }
+      document.documentElement.classList.add("has-stickycta");
+      if (contact && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { inContact = e.isIntersecting; });
+          sync();
+        }, { rootMargin: "0px 0px -15% 0px" }).observe(contact);
+      }
+      document.addEventListener("focusin", function (e) {
+        if (e.target.matches && e.target.matches("input, textarea, select")) { typing = true; sync(); }
+      });
+      document.addEventListener("focusout", function () { typing = false; setTimeout(sync, 0); });
     })();
 
     /* contact form: Formspree if configured, else mailto fallback */

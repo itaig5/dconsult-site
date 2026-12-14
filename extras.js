@@ -10,7 +10,7 @@
      without JS the form posts itself (redirect=1) and the endpoint redirects
      to /subscribe/check(-he).html.
    - GA events, sent only when GA is loaded (consent given):
-       cta_whatsapp, cta_email, cta_linkedin, cta_phone  {post_slug, lang}
+       cta_whatsapp, cta_email, cta_linkedin, cta_phone, cta_contact  {post_slug, lang}
        subscribe_submit                       {post_slug, lang}
    ========================================================= */
 (function () {
@@ -88,7 +88,7 @@
     var a = t && t.closest ? t.closest("a[data-cta]") : null;
     if (!a) return;
     var kind = a.getAttribute("data-cta");
-    if (kind === "whatsapp" || kind === "email" || kind === "linkedin" || kind === "phone") {
+    if (kind === "whatsapp" || kind === "email" || kind === "linkedin" || kind === "phone" || kind === "contact") {
       track("cta_" + kind, { post_slug: pageSlug(), lang: pageLang() });
     }
   });
