@@ -348,7 +348,8 @@
       var contact = document.getElementById("contact");
       if (!bar) return;
       var inContact = false, typing = false;
-      function sync() { bar.classList.toggle("is-hidden", inContact || typing); }
+      /* inert as well as hidden: an invisible bar must not take focus or be read out */
+      function sync() { var h = inContact || typing; bar.classList.toggle("is-hidden", h); bar.inert = h; }
       document.documentElement.classList.add("has-stickycta");
       if (contact && "IntersectionObserver" in window) {
         new IntersectionObserver(function (entries) {
