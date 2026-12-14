@@ -445,6 +445,8 @@ html[dir="rtl"] .mock{direction:ltr;text-align:left}
 .tool--wide .tool__body{display:grid;grid-template-columns:1fr 1fr;gap:10px 56px;align-items:start}
 .tool--wide .tool__desc{margin-bottom:0}
 .tool__gallery{display:grid;gap:30px;max-width:1100px;width:100%;margin-inline:auto}
+.tool--wide .tool__body--solo{grid-template-columns:1fr;max-width:820px}
+.shotfig--phone{max-width:390px;margin-inline:auto}
 .shotfig{margin:0}
 .shotfig__zoom{display:block;position:relative;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;border-radius:15px;text-align:inherit}
 .shotfig__zoom:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
