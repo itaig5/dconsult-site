@@ -36,7 +36,7 @@
     "about.p1": "מאז 2016 D Consulting מלווה מלונות ונכסי אירוח בישראל ובאירופה. החברה עוסקת בניהול תשואה, בניהול ערוצי מכירה ובטכנולוגיית תיירות.",
     "about.p2": "הגישה שלנו משלבת יצירת פתרונות ייחודיים המותאמים אישית לכל לקוח, יחד עם הידע והניסיון להבטיח את התוצאות הטובות ביותר. אנחנו חלק אינטגרלי מצוות השיווק שלכם, מרמת האסטרטגיה ועד רמת הביצוע, עם מענה מהיר ומיידי לכל שאלה ובקשה.",
     "about.p3": "מה שמניע אותנו הוא הרצון לשנות את הסטטוס קוו: חשיבה יצירתית ולמידה מתמדת. לאורך השנים פיתחנו מגוון שיטות וכלים ייחודיים, המבוססים על הבנה מעמיקה של ניהול ערוצי מכירה מקוונים ושל ההתנהגות הצרכנית, יחד עם היכרות קרובה עם השוק המקומי.",
-    "about.p4": "אנחנו מציעים פתרון 360° אמיתי לשיווק הדיגיטלי בתיירות, והתוצאות מדברות בעד עצמן.",
+    "about.p4": "אנחנו מציעים פתרון 360° אמיתי: ניהול ערוצי מכירה, ניהול תשואה ותמחור, הזמנות ישירות, Meta Search, טכנולוגיה ואנליטיקה, והדרכות.",
     "about.founderRole": "מייסד ומנכ\"ל",
     "about.tick1": "מאסטרטגיה ועד ביצוע מעשי",
     "about.tick2": "טכנולוגיית הכנסות ייחודית בעלת למידה עצמית",
@@ -144,9 +144,11 @@
 
   var STATUS = {
     en: { sending: "Sending…", ok: "Thanks! Your message is on its way. We'll be in touch shortly.",
-          mail: "Opening your email app…", err: "Please fill in your name, a valid email and a message." },
+          mail: "Opening your email app…", err: "Please fill in your name, a valid email and a message.",
+          fail: "The message did not go through. Please write to itai@dconsult.me or send us a WhatsApp message." },
     he: { sending: "שולח…", ok: "תודה! ההודעה נשלחה, ונחזור אליכם בהקדם.",
-          mail: "פותח את אפליקציית המייל…", err: "נא למלא שם, אימייל תקין והודעה." }
+          mail: "פותח את אפליקציית המייל…", err: "נא למלא שם, אימייל תקין והודעה.",
+          fail: "ההודעה לא נשלחה. אפשר לכתוב לנו ל-itai@dconsult.me או לשלוח הודעה בוואטסאפ." }
   };
 
   var EN = {};          // captured from DOM
@@ -323,7 +325,7 @@
           }
           else { throw new Error("bad"); }
         }).catch(function () {
-          statusEl.textContent = t.err; statusEl.classList.add("err");
+          statusEl.textContent = t.fail; statusEl.classList.add("err");
         });
       } else {
         /* no backend yet → open email client pre-filled */
