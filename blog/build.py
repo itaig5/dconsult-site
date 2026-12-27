@@ -101,6 +101,10 @@ ORG_ID = f"{SITE}/#org"
 # can never drift apart in structure and the Hebrew text has one source.
 HOME_HE_OUT = os.path.join("..", "he", "index.html")
 HOME_URL = {"en": f"{SITE}/", "he": f"{SITE}/he/"}
+# the online calendar for a 30-minute call; index.html carries the English address
+BOOKING_URL = ("https://calendar.google.com/calendar/appointments/schedules/"
+               "AcZssZ00owk08ohynjGpipKstRH7MKdWBj4nge05CZGMgFxUbL087CIohOILfeATSpR4E3OKpjcwBUFk")
+BOOKING = {"en": BOOKING_URL + "?hl=en", "he": BOOKING_URL + "?hl=iw"}
 HOME_HE_TITLE = "ניהול תשואה וניהול ערוצי מכירה למלונות ולנכסי אירוח | D Consulting"
 HOME_HE_DESC = ("חברת ייעוץ בניהול תשואה, בניהול ערוצי מכירה ובטכנולוגיית תיירות, "
                 "שמלווה מלונות ונכסי אירוח בישראל, באירופה, בארצות הברית, במקסיקו ובתאילנד.")
@@ -151,12 +155,12 @@ UI = {
         "qa_updated": "Updated ", "qa_toc": "Questions on this page",
         # the end of the Q&A page: a call to action and the related posts
         "qa_ask_h": "Your question isn't here?",
-        "qa_ask_lead": "A free 20-minute introductory conversation about your question and your property.",
-        "qa_ask_contact": "Request a consultation",
+        "qa_ask_lead": "A free 30-minute introductory conversation about your question and your property.",
+        "qa_ask_contact": "Book a consultation",
         "qa_related": "Related articles",
         # the fixed asks block (P2-16, P2-13, P2-8; playbook 7)
         "asks_h": "Want to check this against your property?",
-        "asks_lead": "A free 20-minute introductory conversation about this post's topic and your property.",
+        "asks_lead": "A free 30-minute introductory conversation about this post's topic and your property.",
         "btn_email": "Email me",
         "btn_wa": "Send me a WhatsApp message",
         "wa_text": "Hi Itai, I read your post: ",
@@ -202,11 +206,11 @@ UI = {
         "n_cta": "דברו איתנו", "other": "English", "n_qa": "שאלות ותשובות",
         "qa_updated": "עודכן ב-", "qa_toc": "השאלות בדף",
         "qa_ask_h": "השאלה שלכם לא כאן?",
-        "qa_ask_lead": "שיחת היכרות של 20 דקות, ללא עלות, על השאלה שלכם ועל הנכס שלכם.",
-        "qa_ask_contact": "בקשו שיחת ייעוץ",
+        "qa_ask_lead": "שיחת היכרות של 30 דקות, ללא עלות, על השאלה שלכם ועל הנכס שלכם.",
+        "qa_ask_contact": "קבעו שיחת ייעוץ",
         "qa_related": "מאמרים בנושא",
         "asks_h": "רוצים לבדוק את זה בנכס שלכם?",
-        "asks_lead": "שיחת היכרות של 20 דקות, ללא עלות, על נושא הפוסט ועל הנכס שלכם.",
+        "asks_lead": "שיחת היכרות של 30 דקות, ללא עלות, על נושא הפוסט ועל הנכס שלכם.",
         "btn_wa": "שלחו לי הודעה בוואטסאפ",
         "btn_email": "שלחו לי מייל",
         "wa_text": "שלום איתי, קראתי את הפוסט: ",
@@ -1053,16 +1057,15 @@ def read_qa(lang):
 
 
 def qa_asks_block(lang, posts):
-    """The end of the Q&A page: the free intro call (WhatsApp + the contact form on
-    the homepage) and links to the posts in the page's language, newest first.
-    Hebrew: WhatsApp first; English: the contact form first (as in asks_block)."""
+    """The end of the Q&A page: the free intro call (WhatsApp + the online
+    calendar) and links to the posts in the page's language, newest first.
+    Hebrew: WhatsApp first; English: the calendar first (as in asks_block)."""
     u = UI[lang]
-    home = "../he/" if lang == "he" else "../"
     wa_cls = "btn--wa" if lang == "he" else "btn--line"
     c_cls = "btn--primary" if lang == "en" else "btn--line"
     wa_btn = (f'<a class="btn {wa_cls}" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" '
               f'data-cta="whatsapp">{html.escape(u["btn_wa"])}</a>')
-    c_btn = f'<a class="btn {c_cls}" href="{home}#contact" data-cta="contact">{html.escape(u["qa_ask_contact"])}</a>'
+    c_btn = f'<a class="btn {c_cls}" href="{BOOKING[lang]}" target="_blank" rel="noopener" data-cta="booking">{html.escape(u["qa_ask_contact"])}</a>'
     btns = f"{wa_btn}\n        {c_btn}" if lang == "he" else f"{c_btn}\n        {wa_btn}"
     mine = sorted((p for p in posts if p["lang"] == lang), key=lambda p: p["date"], reverse=True)
     rel = "".join(f'\n        <li><a href="../blog/{p["slug"]}.html">{html.escape(p["title"])}</a></li>' for p in mine)
@@ -1211,6 +1214,9 @@ def build_home_he(posts=()):
     out = out.replace('<span class="langtoggle__opt" data-lang="he">', '<span class="langtoggle__opt is-active" data-lang="he">', 1)
     out = out.replace('href="jobs/analyst/en.html"', 'href="jobs/analyst/"')
     out = out.replace('href="privacy.html"', 'href="privacy.html?lang=he"')
+    if out.count(BOOKING["en"]) != 3:
+        raise SystemExit("he/index.html: expected 3 booking links in index.html")
+    out = out.replace(BOOKING["en"], BOOKING["he"])
     out = out.replace('href="qa/"', 'href="qa/he.html"')
     if posts:
         check_home_insights(posts, src, he)
