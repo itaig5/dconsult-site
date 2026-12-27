@@ -100,7 +100,7 @@ HOME_HE_OUT = os.path.join("..", "he", "index.html")
 HOME_URL = {"en": f"{SITE}/", "he": f"{SITE}/he/"}
 HOME_HE_TITLE = "ניהול תשואה וניהול ערוצי מכירה למלונות ולנכסי אירוח | D Consulting"
 HOME_HE_DESC = ("חברת ייעוץ בניהול תשואה, בניהול ערוצי מכירה ובטכנולוגיית תיירות, "
-                "שמלווה מלונות ונכסי אירוח בישראל ובאירופה.")
+                "שמלווה מלונות ונכסי אירוח בישראל, באירופה, בארצות הברית, במקסיקו ובתאילנד.")
 
 # Questions and answers: one page per language, written separately in each
 # (qa/qa-<lang>.md), the same question ids in the same order in both.
@@ -176,7 +176,7 @@ UI = {
         "author_name": "Itai Gal", "author_aria": "About the author",
         "author_bio": (
             "Founder and CEO of D Consulting, which has worked with hotels and vacation "
-            "rentals in Israel and Europe since 2016. The firm works on revenue management, "
+            "rentals in Israel, Europe, the United States, Mexico and Thailand since 2016. The firm works on revenue management, "
             "distribution and travel tech, with its own tools: Pacer for revenue management "
             "and OpenBook for reservation analytics."
         ),
@@ -223,7 +223,7 @@ UI = {
         ),
         "author_name": "איתי גל", "author_aria": "על הכותב",
         "author_bio": (
-            "המייסד והמנכ\"ל של D Consulting, שמלווה מלונות ונכסי אירוח בישראל ובאירופה מאז 2016. "
+            "המייסד והמנכ\"ל של D Consulting, שמלווה מלונות ונכסי אירוח בישראל, באירופה, בארצות הברית, במקסיקו ובתאילנד מאז 2016. "
             "החברה עוסקת בניהול תשואה, בניהול ערוצי מכירה ובטכנולוגיית תיירות, ופיתחה כלים משלה: "
             "Pacer לניהול תשואה ו-OpenBook לניתוח נתוני הזמנות."
         ),
@@ -1293,7 +1293,7 @@ def build_llms(posts, qa=None):
 > Revenue management, online distribution and travel-tech consultancy for
 > hotels and vacation rentals. We help accommodation providers turn online
 > sales channels into measurable revenue growth. Founded 2016, based in
-> Tel Aviv-Yafo, Israel; clients across Israel and Europe.
+> Tel Aviv-Yafo, Israel; clients across Israel, Europe, the United States, Mexico and Thailand.
 
 Founder: Itai Gal (Founder & CEO), https://www.linkedin.com/in/itai-gal/
 Contact: itai@dconsult.me · +972-52-889-5995

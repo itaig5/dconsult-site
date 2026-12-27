@@ -140,7 +140,7 @@ What the work covers with me, at D Consulting:
 - Metasearch: Google Hotel Ads, Trivago, Tripadvisor.
 - Weekly reporting, team training and ongoing support.
 
-I work with hotels and vacation rentals in Israel and across Europe.
+I work with hotels and vacation rentals in Israel, Europe, the United States, Mexico and Thailand.
 
 Source: [D Consulting](https://dconsult.me/) and [About Itai Gal](https://dconsult.me/about/itai-gal.html).
 
