@@ -80,7 +80,7 @@
 <main id="top">
 
   <!-- ============ HERO ============ -->
-  <section class="hero">
+  <section class="hero hero--map">
     <div class="hero__bg" aria-hidden="true">
       <span class="blob blob--blue"></span>
       <span class="blob blob--gold"></span>
@@ -95,10 +95,29 @@
           <a href="#contact" class="btn btn--primary" data-i18n="hero.cta1">Book a consultation</a>
           <a href="#services" class="btn btn--ghost" data-i18n="hero.cta2">Explore services</a>
         </div>
-        <ul class="hero__stats">
-          <li><strong>360°</strong><span data-i18n="hero.stat2">digital solution</span></li>
-          <li><strong data-i18n="hero.stat3num">Israel, Europe, US, Mexico & Thailand</strong><span data-i18n="hero.stat3">markets we have worked in</span></li>
-        </ul>
+      </div>
+      <div class="hero__map" id="results">
+        <h2 class="hero__map-title" data-i18n="results.h2">From the United States to Thailand.</h2>
+      <div class="map" id="expMap" data-view="world">
+        <div class="map__layer">
+          <img src="assets/map-world.svg" alt="" width="1600" height="1023">
+          <button type="button" class="map__label" data-in="world na" data-view="na" style="left:21.88%;top:42.05%" data-i18n="map.us">United States</button>
+          <span class="map__label" data-in="world na" style="left:17.19%;top:54.16%" data-i18n="map.mx">Mexico</span>
+          <button type="button" class="map__label" data-in="world" data-view="eu" style="left:56.88%;top:25.22%" data-i18n="map.eu">Europe and Israel</button>
+          <button type="button" class="map__label" data-in="world as" data-view="as" style="left:81.56%;top:60.66%" data-i18n="map.th">Thailand</button>
+          <span class="map__label" data-in="eu" style="left:52.03%;top:32.43%" data-i18n="map.uk">United Kingdom</span>
+          <span class="map__label" data-in="eu" style="left:55.41%;top:34.37%" data-i18n="map.de">Germany</span>
+          <span class="map__label" data-in="eu" style="left:58.58%;top:32.70%" data-i18n="map.pl">Poland</span>
+          <span class="map__label" data-in="eu" style="left:58.83%;top:36.38%" data-i18n="map.at">Austria</span>
+          <span class="map__label" data-in="eu" style="left:56.44%;top:39.78%" data-i18n="map.it">Italy</span>
+          <span class="map__label" data-in="eu" style="left:51.38%;top:41.61%" data-i18n="map.es">Spain</span>
+          <span class="map__label" data-in="eu" style="left:60.94%;top:41.30%" data-i18n="map.gr">Greece</span>
+          <span class="map__label" data-in="eu" style="left:62.89%;top:43.53%" data-i18n="map.cy">Cyprus</span>
+          <span class="map__label" data-in="eu" style="left:61.75%;top:47.00%" data-i18n="map.il">Israel</span>
+        </div>
+      </div>
+      <p class="map__hint"><span class="map__hint--mouse" data-i18n="map.hintMouse">Move the mouse over the map to zoom in</span><span class="map__hint--touch" data-i18n="map.hintTouch">Tap the map to zoom in</span></p>
+      <p class="map__lead" data-i18n="map.lead">We have worked in Israel, across Europe, and in the United States, Mexico and Thailand, with hotels, apartments, villas, hostels and a holiday village. We know how to learn any new market and work in it, with any type of property.</p>
       </div>
     </div>
   </section>
@@ -115,6 +134,20 @@
         <img src="assets/clients/elisso.png" alt="Elisso Hotel" width="420" height="112" loading="lazy">
         <img src="assets/clients/shellhouse.png" alt="Shell House" width="367" height="120" loading="lazy">
       </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIAL ============ -->
+  <section class="section section--quote">
+    <div class="container">
+      <figure class="quote">
+        <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+        <blockquote class="quote__text" data-i18n="quote.text">Starting to work with Itai increased our revenue by at least 25%. His attention to detail and knowledge of the hospitality market make him special as a revenue and digital marketing manager. Itai, with your hard work and great personal service, you are an asset to any team, and an absolute pleasure to work with.</blockquote>
+        <figcaption class="quote__who">
+          <span class="quote__name">Raed A. Leil</span>
+          <span class="quote__role" data-i18n="quote.role">Hotel General Manager · YMCA Three Arches</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -232,24 +265,9 @@
 
       <div class="tools">
 
-        <!-- Pacer: the text on top, the screenshots full width under it (readable at 1:1),
-             each with a visible caption and a "demo data" label; click to enlarge -->
-        <article class="tool tool--wide">
-          <div class="tool__body">
-            <div class="tool__intro">
-              <span class="tool__tag">Pacer</span>
-              <h3 class="tool__title" data-i18n="tool.1.t">Revenue management that learns.</h3>
-              <p class="tool__desc" data-i18n="tool.1.d">A self-learning revenue system that forecasts demand and recommends pricing for every property, every week, then audits its own recommendations to find where it was wrong.</p>
-            </div>
-            <ul class="tool__points">
-              <li data-i18n="tool.1.p1"><b>Forecasts from your own history:</b> pickup curves built per property from multi-year on-the-books data, not generic market averages.</li>
-              <li data-i18n="tool.1.p2"><b>Regime-aware:</b> it re-weights seasons when the market shifts, so one disrupted year doesn't poison the model.</li>
-              <li data-i18n="tool.1.p3"><b>It critiques itself:</b> a dedicated audit layer scores past recommendations and recalibrates automatically.</li>
-              <li data-i18n="tool.1.p4"><b>Runs on schedule:</b> the weekly pipeline runs in the cloud and arrives as a decision-ready dashboard.</li>
-            </ul>
-          </div>
-
-          <div class="tool__gallery">
+        <!-- Each tool: text beside one screenshot (click to enlarge); the rest opens on click -->
+        <article class="tool">
+          <div class="tool__media">
             <figure class="shotfig">
               <button class="shotfig__zoom" type="button" data-zoom>
                 <img class="shot" src="assets/tools/pacer-overview.webp" width="1600" height="978" loading="lazy"
@@ -260,25 +278,24 @@
               <figcaption class="shotfig__cap"><span class="shotfig__demo" data-i18n="shot.demo">Demo data</span> <span data-i18n="shot.1">Pacer first screen: the month against target, what this week added, and the recommendations for the week.</span></figcaption>
             </figure>
           </div>
+          <div class="tool__body">
+              <span class="tool__tag">Pacer</span>
+              <h3 class="tool__title" data-i18n="tool.1.t">Revenue management that learns.</h3>
+              <p class="tool__desc" data-i18n="tool.1.d">A self-learning revenue system that forecasts demand and recommends pricing for every property, every week, then audits its own recommendations to find where it was wrong.</p>
+            <details class="tool__more"><summary data-i18n="tool.more">More details</summary>
+            <ul class="tool__points">
+              <li data-i18n="tool.1.p1"><b>Forecasts from your own history:</b> pickup curves built per property from multi-year on-the-books data, not generic market averages.</li>
+              <li data-i18n="tool.1.p2"><b>Regime-aware:</b> it re-weights seasons when the market shifts, so one disrupted year doesn't poison the model.</li>
+              <li data-i18n="tool.1.p3"><b>It critiques itself:</b> a dedicated audit layer scores past recommendations and recalibrates automatically.</li>
+              <li data-i18n="tool.1.p4"><b>Runs on schedule:</b> the weekly pipeline runs in the cloud and arrives as a decision-ready dashboard.</li>
+            </ul>
+            </details>
+          </div>
         </article>
 
         <!-- OpenBook -->
-        <article class="tool tool--wide">
-          <div class="tool__body">
-            <div class="tool__intro">
-              <span class="tool__tag">OpenBook</span>
-              <h3 class="tool__title" data-i18n="tool.2.t">Your booking history already holds the answers.</h3>
-              <p class="tool__desc" data-i18n="tool.2.d">Reservation analytics that reads an export from virtually any property-management system or channel, and turns it into the picture most owners never get to see.</p>
-            </div>
-            <ul class="tool__points">
-              <li data-i18n="tool.2.p1"><b>Source-agnostic:</b> it detects the format and normalises it, so data from different systems finally becomes comparable.</li>
-              <li data-i18n="tool.2.p2"><b>The questions that matter:</b> channel mix, lead time, length of stay, room-type performance and seasonality.</li>
-              <li data-i18n="tool.2.p3"><b>Cancellations, quantified:</b> where revenue is actually lost, by channel and by booking window.</li>
-              <li data-i18n="tool.2.p4"><b>Runs in your browser:</b> the analysis happens on your machine; the data doesn't go anywhere.</li>
-            </ul>
-          </div>
-
-          <div class="tool__gallery">
+        <article class="tool tool--rev">
+          <div class="tool__media">
             <figure class="shotfig">
               <button class="shotfig__zoom" type="button" data-zoom>
                 <img class="shot shot--dark" src="assets/tools/openbook-overview.webp" width="1600" height="1000" loading="lazy"
@@ -288,6 +305,21 @@
               </button>
               <figcaption class="shotfig__cap"><span class="shotfig__demo" data-i18n="shot.demo">Demo data</span> <span data-i18n="shot.2">OpenBook dashboard: headline figures and the booking calendar, night by night.</span></figcaption>
             </figure>
+          </div>
+          <div class="tool__body">
+              <span class="tool__tag">OpenBook</span>
+              <h3 class="tool__title" data-i18n="tool.2.t">Your booking history already holds the answers.</h3>
+              <p class="tool__desc" data-i18n="tool.2.d">Reservation analytics that reads an export from virtually any property-management system or channel, and turns it into the picture most owners never get to see.</p>
+            <details class="tool__more"><summary data-i18n="tool.more">More details</summary>
+            <ul class="tool__points">
+              <li data-i18n="tool.2.p1"><b>Source-agnostic:</b> it detects the format and normalises it, so data from different systems finally becomes comparable.</li>
+              <li data-i18n="tool.2.p2"><b>The questions that matter:</b> channel mix, lead time, length of stay, room-type performance and seasonality.</li>
+              <li data-i18n="tool.2.p3"><b>Cancellations, quantified:</b> where revenue is actually lost, by channel and by booking window.</li>
+              <li data-i18n="tool.2.p4"><b>Runs in your browser:</b> the analysis happens on your machine; the data doesn't go anywhere.</li>
+            </ul>
+            </details>
+          </div>
+          <div class="tool__gallery">
             <figure class="shotfig">
               <button class="shotfig__zoom" type="button" data-zoom>
                 <img class="shot" src="assets/tools/openbook-calendar.webp" width="1600" height="974" loading="lazy"
@@ -309,16 +341,8 @@
           </div>
         </article>
 
-        <article class="tool tool--wide">
-          <div class="tool__body tool__body--solo">
-            <div class="tool__intro">
-              <span class="tool__tag" data-i18n="tool.4.tag">Pace</span>
-              <h3 class="tool__title" data-i18n="tool.4.t">Every night against the same point last year.</h3>
-              <p class="tool__desc" data-i18n="tool.4.d">A pace screen that compares this year's bookings with where they stood at the same point last year, night by night, and flags the nights where demand is running ahead of normal.</p>
-            </div>
-          </div>
-
-          <div class="tool__gallery">
+        <article class="tool">
+          <div class="tool__media">
             <figure class="shotfig">
               <button class="shotfig__zoom" type="button" data-zoom>
                 <img class="shot" src="assets/tools/pace-screen.webp" width="1600" height="1000" loading="lazy"
@@ -329,18 +353,15 @@
               <figcaption class="shotfig__cap"><span class="shotfig__demo" data-i18n="shot.demo">Demo data</span> <span data-i18n="shot.5">Pace screen: nights where demand runs ahead of normal, and where each month stands today against last year.</span></figcaption>
             </figure>
           </div>
+          <div class="tool__body">
+              <span class="tool__tag" data-i18n="tool.4.tag">Pace</span>
+              <h3 class="tool__title" data-i18n="tool.4.t">Every night against the same point last year.</h3>
+              <p class="tool__desc" data-i18n="tool.4.d">A pace screen that compares this year's bookings with where they stood at the same point last year, night by night, and flags the nights where demand is running ahead of normal.</p>
+          </div>
         </article>
 
-        <article class="tool tool--wide">
-          <div class="tool__body tool__body--solo">
-            <div class="tool__intro">
-              <span class="tool__tag" data-i18n="tool.5.tag">Market check</span>
-              <h3 class="tool__title" data-i18n="tool.5.t">Your terms against the competition.</h3>
-              <p class="tool__desc" data-i18n="tool.5.d">Promotions, cancellation terms and Booking.com conversion for each property, set against its competitors, with what changed since the last check.</p>
-            </div>
-          </div>
-
-          <div class="tool__gallery">
+        <article class="tool tool--rev">
+          <div class="tool__media">
             <figure class="shotfig">
               <button class="shotfig__zoom" type="button" data-zoom>
                 <img class="shot" src="assets/tools/market-check.webp" width="1600" height="1000" loading="lazy"
@@ -350,6 +371,11 @@
               </button>
               <figcaption class="shotfig__cap"><span class="shotfig__demo" data-i18n="shot.demo">Demo data</span> <span data-i18n="shot.6">Market check: what changed since the last check, for every property.</span></figcaption>
             </figure>
+          </div>
+          <div class="tool__body">
+              <span class="tool__tag" data-i18n="tool.5.tag">Market check</span>
+              <h3 class="tool__title" data-i18n="tool.5.t">Your terms against the competition.</h3>
+              <p class="tool__desc" data-i18n="tool.5.d">Promotions, cancellation terms and Booking.com conversion for each property, set against its competitors, with what changed since the last check.</p>
           </div>
         </article>
 
@@ -375,12 +401,14 @@
             <span class="tool__tag" data-i18n="tool.3.tag">Automated reporting</span>
             <h3 class="tool__title" data-i18n="tool.3.t">Every client, the same discipline, every week.</h3>
             <p class="tool__desc" data-i18n="tool.3.d">Weekly pace reports and monthly deep-dives are assembled automatically from live data, then reviewed by a human before they reach you. Consistency is the product.</p>
+            <details class="tool__more"><summary data-i18n="tool.more">More details</summary>
             <ul class="tool__points">
               <li data-i18n="tool.3.p1"><b>Weekly pace:</b> where the month stands against target, and exactly what changed since last week.</li>
               <li data-i18n="tool.3.p2"><b>Monthly deep-dive:</b> channel performance, room-type mix and commission, reconciled to the source data.</li>
               <li data-i18n="tool.3.p3"><b>Written to be read:</b> the numbers arrive with the narrative, not as a raw spreadsheet.</li>
               <li data-i18n="tool.3.p4"><b>Reviewed, never blind-sent:</b> automation does the assembly; the judgement stays human.</li>
             </ul>
+            </details>
           </div>
         </article>
 
@@ -432,51 +460,6 @@
         </div>
         <p class="engage__next"><span data-i18n="engage.next">The first step is a short call about your property and your goals.</span> <a href="#contact" data-i18n="engage.cta">Book a consultation</a></p>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ RESULTS ============ -->
-  <section class="results" id="results">
-    <div class="results__bg" aria-hidden="true"><span class="blob blob--blue"></span><span class="blob blob--gold"></span></div>
-    <div class="container">
-      <div class="section__head section__head--center">
-        <p class="kicker kicker--light" data-i18n="results.kicker">Our experience</p>
-        <h2 class="h2 h2--light" data-i18n="results.h2">From the United States to Thailand.</h2>
-      </div>
-      <p class="map__lead" data-i18n="map.lead">We have worked in Israel, across Europe, and in the United States, Mexico and Thailand, with hotels, apartments, villas, hostels and a holiday village. We know how to learn any new market and work in it, with any type of property.</p>
-      <div class="map" id="expMap" data-view="world">
-        <div class="map__layer">
-          <img src="assets/map-world.svg" alt="" width="1600" height="1023" loading="lazy">
-          <button type="button" class="map__label" data-in="world na" data-view="na" style="left:21.88%;top:42.05%" data-i18n="map.us">United States</button>
-          <span class="map__label" data-in="world na" style="left:17.19%;top:54.16%" data-i18n="map.mx">Mexico</span>
-          <button type="button" class="map__label" data-in="world" data-view="eu" style="left:56.88%;top:25.22%" data-i18n="map.eu">Europe and Israel</button>
-          <button type="button" class="map__label" data-in="world as" data-view="as" style="left:81.56%;top:60.66%" data-i18n="map.th">Thailand</button>
-          <span class="map__label" data-in="eu" style="left:52.03%;top:32.43%" data-i18n="map.uk">United Kingdom</span>
-          <span class="map__label" data-in="eu" style="left:55.41%;top:34.37%" data-i18n="map.de">Germany</span>
-          <span class="map__label" data-in="eu" style="left:58.58%;top:32.70%" data-i18n="map.pl">Poland</span>
-          <span class="map__label" data-in="eu" style="left:58.83%;top:36.38%" data-i18n="map.at">Austria</span>
-          <span class="map__label" data-in="eu" style="left:56.44%;top:39.78%" data-i18n="map.it">Italy</span>
-          <span class="map__label" data-in="eu" style="left:51.38%;top:41.61%" data-i18n="map.es">Spain</span>
-          <span class="map__label" data-in="eu" style="left:60.94%;top:41.30%" data-i18n="map.gr">Greece</span>
-          <span class="map__label" data-in="eu" style="left:62.89%;top:43.53%" data-i18n="map.cy">Cyprus</span>
-          <span class="map__label" data-in="eu" style="left:61.75%;top:47.00%" data-i18n="map.il">Israel</span>
-        </div>
-      </div>
-      <p class="map__hint"><span class="map__hint--mouse" data-i18n="map.hintMouse">Move the mouse over the map to zoom in</span><span class="map__hint--touch" data-i18n="map.hintTouch">Tap the map to zoom in</span></p>
-    </div>
-  </section>
-
-  <!-- ============ TESTIMONIAL ============ -->
-  <section class="section">
-    <div class="container">
-      <figure class="quote">
-        <span class="quote__mark" aria-hidden="true">&ldquo;</span>
-        <blockquote class="quote__text" data-i18n="quote.text">Starting to work with Itai increased our revenue by at least 25%. His attention to detail and knowledge of the hospitality market make him special as a revenue and digital marketing manager. Itai, with your hard work and great personal service, you are an asset to any team, and an absolute pleasure to work with.</blockquote>
-        <figcaption class="quote__who">
-          <span class="quote__name">Raed A. Leil</span>
-          <span class="quote__role" data-i18n="quote.role">Hotel General Manager · YMCA Three Arches</span>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
