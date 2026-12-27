@@ -155,12 +155,12 @@ UI = {
         "qa_updated": "Updated ", "qa_toc": "Questions on this page",
         # the end of the Q&A page: a call to action and the related posts
         "qa_ask_h": "Your question isn't here?",
-        "qa_ask_lead": "A free 30-minute introductory conversation about your question and your property.",
+        "qa_ask_lead": "A 30-minute introductory conversation about your question and your property.",
         "qa_ask_contact": "Book a consultation",
         "qa_related": "Related articles",
         # the fixed asks block (P2-16, P2-13, P2-8; playbook 7)
         "asks_h": "Want to check this against your property?",
-        "asks_lead": "A free 30-minute introductory conversation about this post's topic and your property.",
+        "asks_lead": "A 30-minute introductory conversation about this post's topic and your property.",
         "btn_email": "Email me",
         "btn_wa": "Send me a WhatsApp message",
         "wa_text": "Hi Itai, I read your post: ",
@@ -206,11 +206,11 @@ UI = {
         "n_cta": "דברו איתנו", "other": "English", "n_qa": "שאלות ותשובות",
         "qa_updated": "עודכן ב-", "qa_toc": "השאלות בדף",
         "qa_ask_h": "השאלה שלכם לא כאן?",
-        "qa_ask_lead": "שיחת היכרות של 30 דקות, ללא עלות, על השאלה שלכם ועל הנכס שלכם.",
+        "qa_ask_lead": "שיחת היכרות של 30 דקות על השאלה שלכם ועל הנכס שלכם.",
         "qa_ask_contact": "קבעו שיחת ייעוץ",
         "qa_related": "מאמרים בנושא",
         "asks_h": "רוצים לבדוק את זה בנכס שלכם?",
-        "asks_lead": "שיחת היכרות של 30 דקות, ללא עלות, על נושא הפוסט ועל הנכס שלכם.",
+        "asks_lead": "שיחת היכרות של 30 דקות על נושא הפוסט ועל הנכס שלכם.",
         "btn_wa": "שלחו לי הודעה בוואטסאפ",
         "btn_email": "שלחו לי מייל",
         "wa_text": "שלום איתי, קראתי את הפוסט: ",
@@ -1057,7 +1057,7 @@ def read_qa(lang):
 
 
 def qa_asks_block(lang, posts):
-    """The end of the Q&A page: the free intro call (WhatsApp + the online
+    """The end of the Q&A page: the intro call (WhatsApp + the online
     calendar) and links to the posts in the page's language, newest first.
     Hebrew: WhatsApp first; English: the calendar first (as in asks_block)."""
     u = UI[lang]
