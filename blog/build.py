@@ -32,6 +32,7 @@ posts/, run this, publish. No CMS, no database.
 
 Requires: pip install markdown
 """
+import hashlib
 import html
 import json
 import os
@@ -893,8 +894,8 @@ def _history_available():
     return _git("rev-parse", "--is-shallow-repository") != "true"
 
 
-def _commit_date(rel):
-    """Date of the last commit touching `rel`, validated. None if unavailable.
+def _commit_date(commit):
+    """Date of `commit`, validated. None if unavailable.
 
     AUTHOR date (`%as`), not committer date: a rebase rewrites every committer
     date, which would silently stale every <lastmod> in the committed sitemap
@@ -905,8 +906,30 @@ def _commit_date(rel):
     sitemap: invalid XML, no error, no exit code. The whole point of this field
     is that it can be trusted, so it is checked rather than assumed.
     """
-    v = _git("log", "-1", "--format=%as", "--", rel)
+    v = _git("log", "-1", "--format=%as", commit)
     return v if v and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) else None
+
+
+def _unstamped(page):
+    """The page without the ?v= on its css/js links: a new stylesheet is not a changed page."""
+    return _ASSET_LINK.sub(r'\1\2"', page)
+
+
+def _content_date(rel, content):
+    """Date of the commit that gave `rel` this content, looking past commits that only
+    moved the css/js version. TODAY if the content is not committed yet."""
+    log = _git("log", "--format=%H", "--", rel)
+    if not log:
+        return TODAY                       # not tracked yet: new in the coming commit
+    want, found = _unstamped(content), None
+    for commit in log.split("\n"):
+        old = _git("show", f"{commit}:./{rel}", strip=False)
+        if old is None or _unstamped(old) != want:
+            break
+        found = commit
+    if found is None:
+        return TODAY                       # changing in this commit
+    return _commit_date(found)
 
 
 def lastmod(rel):
@@ -924,16 +947,13 @@ def lastmod(rel):
 
     Note the deliberate difference from the article rule in read_posts(): for a
     hand-maintained page the file IS the source, so ANY byte change counts,
-    including a template-only or comment-only edit. An article is judged on its
+    including a template-only or comment-only edit (all but the ?v= on css/js links). An article is judged on its
     .md instead, because its rendered HTML is rewritten by every template change.
     """
     if not _history_available():
         return None
-    if _git("ls-files", "--error-unmatch", "--", rel) is None:
-        return TODAY                       # not tracked yet: new in the coming commit
-    if _git("diff", "--quiet", "HEAD", "--", rel) is None:
-        return TODAY                       # non-zero exit == the file is dirty
-    return _commit_date(rel)
+    with open(os.path.join(HERE, rel), encoding="utf-8", newline="") as f:
+        return _content_date(rel, f.read())
 
 
 def lastmod_generated(rel, content):
@@ -946,10 +966,7 @@ def lastmod_generated(rel, content):
     """
     if not _history_available():
         return None
-    committed = _git("show", f"HEAD:./{rel}", strip=False)
-    if committed is None or committed != content:
-        return TODAY                       # new, or changing in this commit
-    return _commit_date(rel)
+    return _content_date(rel, content)
 
 
 # ---------------------------------------------------------------------------
@@ -1429,6 +1446,48 @@ def check_no_lang_hreflang(generated):
                    "See INDEX_HREFLANG_NOTE.")
 
 
+_ASSET_LINK = re.compile(r'((?:href|src)="(?:\.\./)*)(styles\.css|extras\.css|script\.js|extras\.js)(?:\?v=[0-9a-f]*)?"')
+_ASSET_VER = {}
+
+
+def stamp(page):
+    """Put ?v=<content hash> on every link to our own css and js.
+
+    GitHub Pages lets a browser keep a file for 10 minutes. On 27.12.2026 a
+    visitor got the new home page with the old styles.css, and the opening
+    screen came out broken. With the hash in the address, a page that needs a
+    new file asks for a new address, so the two can never be mixed.
+    """
+    def one(m):
+        name = m.group(2)
+        if name not in _ASSET_VER:
+            with open(os.path.join(HERE, "..", name), "rb") as f:
+                _ASSET_VER[name] = hashlib.sha256(f.read()).hexdigest()[:10]
+        return f'{m.group(1)}{name}?v={_ASSET_VER[name]}"'
+    return _ASSET_LINK.sub(one, page)
+
+
+def stamp_pages():
+    """Stamp every page on disk. Runs last, so a build that fails a check writes nothing."""
+    n = 0
+    for base, dirs, files in os.walk(os.path.join(HERE, "..")):
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d != "node_modules"]
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(base, name)
+            with open(path, encoding="utf-8", newline="") as f:
+                old = f.read()
+            new = stamp(old)
+            n += bool(_ASSET_LINK.search(old))
+            if new != old:
+                with open(path, "w", encoding="utf-8", newline="") as f:
+                    f.write(new)
+    if not n:
+        sys.exit("FAIL: no page links to styles.css or script.js; the version stamp found nothing.")
+    print(f"  ✓ css/js version stamped in {n} pages")
+
+
 def main():
     if os.environ.get("SOURCE_DATE"):
         print(f"SOURCE_DATE={TODAY} (today pinned)")
@@ -1453,20 +1512,20 @@ def main():
         group = by_base[p["base"]]
         alts = ([(q["lang"], f"{SITE}/blog/{q['slug']}.html") for q in group]
                 if len(group) > 1 else None)
-        out[f"{p['slug']}.html"] = build_article(p, alts)
+        out[f"{p['slug']}.html"] = stamp(build_article(p, alts))
 
-    blog_index = build_index(posts)
+    blog_index = stamp(build_index(posts))
     out["index.html"] = blog_index
     out["feed.xml"] = build_feed(posts)
     check_qa_excluded()
-    home_he = build_home_he(posts)
+    home_he = stamp(build_home_he(posts))
     out[HOME_HE_OUT] = home_he
     qa = {l: q for l in ("en", "he") for q in [read_qa(l)] if q}
     if len(qa) == 2 and qa["en"]["ids"] != qa["he"]["ids"]:
         sys.exit("FAIL: the English and Hebrew Q&A must have the same question ids in the same order:\n  en "
                  + " ".join(qa["en"]["ids"]) + "\n  he " + " ".join(qa["he"]["ids"]))
     qa_alts = [(l, QA_URL[l]) for l in ("en", "he") if l in qa]
-    qa_pages = {l: build_qa(q, qa_alts if len(qa_alts) > 1 else None, posts) for l, q in qa.items()}
+    qa_pages = {l: stamp(build_qa(q, qa_alts if len(qa_alts) > 1 else None, posts)) for l, q in qa.items()}
     for l, page in qa_pages.items():
         out[QA_OUT[l]] = page
     out[os.path.join("..", "sitemap.xml")] = build_sitemap(posts, by_base, blog_index, home_he, qa_pages)
@@ -1477,6 +1536,7 @@ def main():
 
     for rel, content in out.items():
         write(os.path.join(HERE, rel), content)
+    stamp_pages()
     for p in posts:
         print(f"  → blog/{p['slug']}.html   [{p['lang']}] {p['title'][:52]}")
     print("  → blog/index.html\n  → blog/feed.xml\n  → he/index.html (Hebrew homepage)"
