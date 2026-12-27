@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | D Consulting</title>
+<!-- GitHub Pages shows this file for every address that does not exist, at any
+     depth, so every link here starts with "/". -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&family=Heebo:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=30a1ff1db4">
+<link rel="stylesheet" href="/extras.css?v=8f3ec7c450">
+<style>body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;display:flex;flex-direction:column;justify-content:center}.footer{padding-top:22px}
+[data-only="en"] .nf--he,[data-only="he"] .nf--en{display:none}</style>
+<script>
+/* One language: the address first, then the visitor's saved choice. Without JS both show. */
+(function(){
+  var he=false,p=location.pathname;
+  try{he=localStorage.getItem('dc_lang')==='he'}catch(e){}
+  if(/^\/he(\/|$)|-he(\.html)?$|\/he\.html$/.test(p))he=true;
+  var h=document.documentElement;
+  h.setAttribute('data-only',he?'he':'en');
+  if(he){h.lang='he';h.dir='rtl';document.title='העמוד לא נמצא | D Consulting'}
+})();
+</script>
+</head>
+<body>
+
+<div class="legalbar">
+  <div class="container legalbar__inner">
+    <a class="nf--en" href="/" aria-label="D Consulting home"><img src="/assets/logo-dark.png" alt="D Consulting"></a>
+    <a class="nf--he" href="/he/" aria-label="D Consulting, לעמוד הבית"><img src="/assets/logo-dark.png" alt="D Consulting"></a>
+  </div>
+</div>
+
+<main>
+  <div class="notice nf--he" lang="he" dir="rtl">
+    <h1>העמוד לא נמצא</h1>
+    <p>ייתכן שהכתובת השתנתה או שהוקלדה לא נכון.</p>
+    <div class="notice__actions">
+      <a class="btn btn--primary" href="/he/">לעמוד הבית</a>
+      <a class="btn btn--line" href="/he/#contact">צור קשר</a>
+    </div>
+  </div>
+  <div class="notice nf--en" lang="en" dir="ltr">
+    <h1>Page not found</h1>
+    <p>The address may have changed, or it may have been typed incorrectly.</p>
+    <div class="notice__actions">
+      <a class="btn btn--primary" href="/">Go to the home page</a>
+      <a class="btn btn--line" href="/#contact">Contact us</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__bottom" style="border:0">
+    <span>&copy; <span id="year">2026</span> D Consulting.</span>
+    <a class="footer__privacy nf--en" href="/privacy.html">Privacy policy</a>
+    <a class="footer__privacy nf--he" href="/privacy.html?lang=he">מדיניות פרטיות</a>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
