@@ -43,6 +43,8 @@ from datetime import datetime
 from html.parser import HTMLParser
 from urllib.parse import quote
 
+import check_links
+
 try:
     import markdown as md_lib
 except ImportError:
@@ -1446,7 +1448,7 @@ def check_no_lang_hreflang(generated):
                    "See INDEX_HREFLANG_NOTE.")
 
 
-_ASSET_LINK = re.compile(r'((?:href|src)="(?:\.\./)*)(styles\.css|extras\.css|script\.js|extras\.js)(?:\?v=[0-9a-f]*)?"')
+_ASSET_LINK = re.compile(r'((?:href|src)="(?:/|(?:\.\./)*))(styles\.css|extras\.css|script\.js|extras\.js)(?:\?v=[0-9a-f]*)?"')
 _ASSET_VER = {}
 
 
@@ -1537,6 +1539,7 @@ def main():
     for rel, content in out.items():
         write(os.path.join(HERE, rel), content)
     stamp_pages()
+    check_links.main()
     for p in posts:
         print(f"  → blog/{p['slug']}.html   [{p['lang']}] {p['title'][:52]}")
     print("  → blog/index.html\n  → blog/feed.xml\n  → he/index.html (Hebrew homepage)"
