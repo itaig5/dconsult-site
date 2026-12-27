@@ -44,6 +44,12 @@ html[dir="rtl"] .subform__input:not(:placeholder-shown){direction:ltr;text-align
 /* blog index: one line and the form, under the header */
 .blogsub{max-width:640px;margin:-22px auto 46px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft)}
 
+/* booking card: a time in the online calendar; the contact form stays beside it */
+.contact__book{margin:0 0 28px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm)}
+.contact__book-title{margin:0 0 6px;font-size:18px;font-weight:700;color:var(--ink)}
+.contact__book-text{margin:0 0 16px;font-size:16px;line-height:1.6;color:var(--muted)}
+.contact__book-note{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:760px){.contact__book .btn{display:flex;width:100%;min-height:52px}}
 /* homepage contact section: the secondary "not ready for a call" block */
 .contact__subscribe{margin-top:32px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm)}
 .contact__subscribe-title{margin:0 0 6px;font-size:18px;font-weight:700;color:var(--ink)}
