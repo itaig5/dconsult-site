@@ -152,7 +152,7 @@ UI = {
         # the end of the Q&A page: a call to action and the related posts
         "qa_ask_h": "Your question isn't here?",
         "qa_ask_lead": "A free 20-minute introductory conversation about your question and your property.",
-        "qa_ask_contact": "Book a consultation",
+        "qa_ask_contact": "Request a consultation",
         "qa_related": "Related articles",
         # the fixed asks block (P2-16, P2-13, P2-8; playbook 7)
         "asks_h": "Want to check this against your property?",
@@ -203,7 +203,7 @@ UI = {
         "qa_updated": "עודכן ב-", "qa_toc": "השאלות בדף",
         "qa_ask_h": "השאלה שלכם לא כאן?",
         "qa_ask_lead": "שיחת היכרות של 20 דקות, ללא עלות, על השאלה שלכם ועל הנכס שלכם.",
-        "qa_ask_contact": "לתיאום שיחת ייעוץ",
+        "qa_ask_contact": "בקשו שיחת ייעוץ",
         "qa_related": "מאמרים בנושא",
         "asks_h": "רוצים לבדוק את זה בנכס שלכם?",
         "asks_lead": "שיחת היכרות של 20 דקות, ללא עלות, על נושא הפוסט ועל הנכס שלכם.",
