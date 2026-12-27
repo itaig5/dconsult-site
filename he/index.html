@@ -96,9 +96,8 @@
           <a href="#services" class="btn btn--ghost" data-i18n="hero.cta2">לשירותים שלנו</a>
         </div>
         <ul class="hero__stats">
-          <li><strong>+25%</strong><span data-i18n="hero.stat1">גידול ממוצע בהכנסות</span></li>
           <li><strong>360°</strong><span data-i18n="hero.stat2">פתרון דיגיטלי</span></li>
-          <li><strong data-i18n="hero.stat3num">ישראל ואירופה</strong><span data-i18n="hero.stat3">נכסים שאנו מלווים</span></li>
+          <li><strong data-i18n="hero.stat3num">ישראל, אירופה, ארצות הברית, מקסיקו ותאילנד</strong><span data-i18n="hero.stat3">שווקים שבהם עבדנו</span></li>
         </ul>
       </div>
     </div>
@@ -441,15 +440,29 @@
     <div class="results__bg" aria-hidden="true"><span class="blob blob--blue"></span><span class="blob blob--gold"></span></div>
     <div class="container">
       <div class="section__head section__head--center">
-        <p class="kicker kicker--light" data-i18n="results.kicker">במספרים</p>
-        <h2 class="h2 h2--light" data-i18n="results.h2">תוצאות שמדברות בעד עצמן.</h2>
+        <p class="kicker kicker--light" data-i18n="results.kicker">הניסיון שלנו</p>
+        <h2 class="h2 h2--light" data-i18n="results.h2">מארצות הברית ועד תאילנד.</h2>
       </div>
-      <div class="stats">
-        <div class="stat"><div class="stat__num">+25%</div><div class="stat__label" data-i18n="results.s1">גידול ממוצע בהכנסות</div></div>
-        <div class="stat"><div class="stat__num">360°</div><div class="stat__label" data-i18n="results.s2">כיסוי דיגיטלי</div></div>
-        <div class="stat"><div class="stat__num">IL · EU</div><div class="stat__label" data-i18n="results.s3">שווקים שאנו פועלים בהם</div></div>
-        <div class="stat"><div class="stat__num">2016</div><div class="stat__label" data-i18n="results.s4">פועלים מאז</div></div>
+      <p class="map__lead" data-i18n="map.lead">צברנו ניסיון בישראל, ברחבי אירופה, בארצות הברית, במקסיקו ובתאילנד, עם מלונות, דירות, וילות, הוסטלים וכפר נופש. אנחנו יודעים ללמוד כל שוק חדש ולעבוד בו, עם כל סוג של נכס אירוח.</p>
+      <div class="map" id="expMap" data-view="world">
+        <div class="map__layer">
+          <img src="../assets/map-world.svg" alt="" width="1600" height="1023" loading="lazy">
+          <button type="button" class="map__label" data-in="world na" data-view="na" style="left:21.88%;top:42.05%" data-i18n="map.us">ארצות הברית</button>
+          <span class="map__label" data-in="world na" style="left:17.19%;top:54.16%" data-i18n="map.mx">מקסיקו</span>
+          <button type="button" class="map__label" data-in="world" data-view="eu" style="left:56.88%;top:25.22%" data-i18n="map.eu">אירופה וישראל</button>
+          <button type="button" class="map__label" data-in="world as" data-view="as" style="left:81.56%;top:60.66%" data-i18n="map.th">תאילנד</button>
+          <span class="map__label" data-in="eu" style="left:52.03%;top:32.43%" data-i18n="map.uk">בריטניה</span>
+          <span class="map__label" data-in="eu" style="left:55.41%;top:34.37%" data-i18n="map.de">גרמניה</span>
+          <span class="map__label" data-in="eu" style="left:58.58%;top:32.70%" data-i18n="map.pl">פולין</span>
+          <span class="map__label" data-in="eu" style="left:58.83%;top:36.38%" data-i18n="map.at">אוסטריה</span>
+          <span class="map__label" data-in="eu" style="left:56.44%;top:39.78%" data-i18n="map.it">איטליה</span>
+          <span class="map__label" data-in="eu" style="left:51.38%;top:41.61%" data-i18n="map.es">ספרד</span>
+          <span class="map__label" data-in="eu" style="left:60.94%;top:41.30%" data-i18n="map.gr">יוון</span>
+          <span class="map__label" data-in="eu" style="left:62.89%;top:43.53%" data-i18n="map.cy">קפריסין</span>
+          <span class="map__label" data-in="eu" style="left:61.75%;top:47.00%" data-i18n="map.il">ישראל</span>
+        </div>
       </div>
+      <p class="map__hint"><span class="map__hint--mouse" data-i18n="map.hintMouse">העבירו את העכבר על המפה כדי להתקרב</span><span class="map__hint--touch" data-i18n="map.hintTouch">הקישו על המפה כדי להתקרב</span></p>
     </div>
   </section>
 

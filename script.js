@@ -24,10 +24,9 @@
     "hero.lead": "חברת הייעוץ D Consulting עוסקת בניהול תשואה, בניהול ערוצי מכירה ובטכנולוגיית תיירות עבור תעשיית האירוח. אנחנו משלבים הבנה מעמיקה של השוק עם טכנולוגיה ייחודית, כדי לעזור למלונות ולנכסי אירוח להוביל בעולם הדיגיטלי.",
     "hero.cta1": "לתיאום שיחת ייעוץ",
     "hero.cta2": "לשירותים שלנו",
-    "hero.stat1": "גידול ממוצע בהכנסות",
     "hero.stat2": "פתרון דיגיטלי",
-    "hero.stat3num": "ישראל ואירופה",
-    "hero.stat3": "נכסים שאנו מלווים",
+    "hero.stat3num": "ישראל, אירופה, ארצות הברית, מקסיקו ותאילנד",
+    "hero.stat3": "שווקים שבהם עבדנו",
     "hero.card.label": "הכנסות · הרבעון הנוכחי",
     "hero.card.direct": "ישיר",
 
@@ -119,12 +118,24 @@
     "step.4.t": "לדווח ולצמוח",
     "step.4.d": "דיווח שבועי, ניתוח עומק חודשי ועבודה משותפת עם כל הגורמים הרלוונטיים, תמיד בהתאם לאסטרטגיה.",
 
-    "results.kicker": "במספרים",
-    "results.h2": "תוצאות שמדברות בעד עצמן.",
-    "results.s1": "גידול ממוצע בהכנסות",
-    "results.s2": "כיסוי דיגיטלי",
-    "results.s3": "שווקים שאנו פועלים בהם",
-    "results.s4": "פועלים מאז",
+    "results.kicker": "הניסיון שלנו",
+    "results.h2": "מארצות הברית ועד תאילנד.",
+    "map.lead": "צברנו ניסיון בישראל, ברחבי אירופה, בארצות הברית, במקסיקו ובתאילנד, עם מלונות, דירות, וילות, הוסטלים וכפר נופש. אנחנו יודעים ללמוד כל שוק חדש ולעבוד בו, עם כל סוג של נכס אירוח.",
+    "map.hintMouse": "העבירו את העכבר על המפה כדי להתקרב",
+    "map.hintTouch": "הקישו על המפה כדי להתקרב",
+    "map.us": "ארצות הברית",
+    "map.mx": "מקסיקו",
+    "map.eu": "אירופה וישראל",
+    "map.th": "תאילנד",
+    "map.uk": "בריטניה",
+    "map.de": "גרמניה",
+    "map.pl": "פולין",
+    "map.at": "אוסטריה",
+    "map.it": "איטליה",
+    "map.es": "ספרד",
+    "map.gr": "יוון",
+    "map.cy": "קפריסין",
+    "map.il": "ישראל",
 
     "ins.h2": "מהשטח של עולם האירוח וערוצי המכירה.",
     "ins.qa.t": "ניהול תשואה וניהול ערוצי מכירה למלונות",
@@ -273,6 +284,46 @@
     [].slice.call(links.querySelectorAll("a")).forEach(function (a) {
       a.addEventListener("click", closeMenu);
     });
+
+    /* experience map: moves closer to the region under the mouse; a tap or the keyboard does the same */
+    var xmap = document.getElementById("expMap");
+    if (xmap) {
+      var mTimer, mNext = "", mTouch = false, mClosed = false;
+      var mShow = function (v) { clearTimeout(mTimer); mNext = ""; xmap.setAttribute("data-view", v); };
+      var mZone = function (e) {
+        var r = xmap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+        return x < 0.375 ? "na" : x < 0.76 ? "eu" : "as";
+      };
+      xmap.addEventListener("pointerdown", function (e) { mTouch = e.pointerType !== "mouse"; });
+      xmap.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || mClosed) return;
+        var v = mZone(e);
+        if (v === mNext) return;
+        clearTimeout(mTimer);
+        mNext = "";
+        /* the short wait keeps the map still when the page only scrolls past the mouse */
+        if (v !== xmap.getAttribute("data-view")) { mNext = v; mTimer = setTimeout(function () { mShow(v); }, 140); }
+      });
+      xmap.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { mClosed = false; mShow("world"); }
+      });
+      xmap.addEventListener("click", function (e) {
+        var key = e.detail === 0 && e.target.getAttribute("data-view");
+        if (!key && !mTouch) return;
+        var v = key || mZone(e);
+        mShow(xmap.getAttribute("data-view") === "world" || (key && xmap.getAttribute("data-view") !== v) ? v : "world");
+      });
+      xmap.addEventListener("focusin", function (e) {
+        if (e.target.matches(":focus-visible")) mShow(e.target.getAttribute("data-view"));
+      });
+      xmap.addEventListener("focusout", function () { if (!mTouch) mShow("world"); });
+      /* focus must not scroll the drawing inside its frame */
+      xmap.addEventListener("scroll", function () { xmap.scrollLeft = 0; xmap.scrollTop = 0; });
+      document.addEventListener("keydown", function (e) {
+        mTouch = false;
+        if (e.key === "Escape" && xmap.getAttribute("data-view") !== "world") { mClosed = xmap.matches(":hover"); mShow("world"); }
+      });
+    }
 
     /* scrollspy */
     var secs = [].slice.call(document.querySelectorAll("main section[id]"));
