@@ -418,15 +418,15 @@ html[dir="rtl"] .mock{direction:ltr;text-align:left}
   .tool--rev .tool__media{order:0}
   .tools{gap:52px}
 }
-@media (max-width:760px){
-  body{font-size:16px}
-  .nav__links{position:fixed;inset-block-start:0;inset-inline-end:0;height:100vh;width:min(80vw,320px);background:var(--ink-900);flex-direction:column;justify-content:center;gap:8px;padding:40px;transform:translateX(100%);transition:transform .35s var(--ease);box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+/* the full menu needs about 1040px with a scrollbar; below that it opens from the button */
+@media (max-width:1040px){
+  .nav__links{position:fixed;inset-block-start:0;inset-inline-end:0;height:100vh;width:min(80vw,320px);background:var(--ink-900);flex-direction:column;justify-content:center;gap:8px;padding:40px;transform:translateX(100%);transition:transform .35s var(--ease)}
   /* inset-inline-end already flips with dir — only the transform is physical,
      so flip that alone. And .open must out-specify the [dir] rule or it can
      never re-open/close in RTL. */
-  html[dir="rtl"] .nav__links{transform:translateX(-100%);box-shadow:20px 0 60px rgba(0,0,0,.4)}
+  html[dir="rtl"] .nav__links{transform:translateX(-100%)}
   .nav__links.open,
-  html[dir="rtl"] .nav__links.open{transform:translateX(0)}
+  html[dir="rtl"] .nav__links.open{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.4)}
   /* the sliding panel is fixed (so it paints above static siblings) and would
      cover the hamburger — keep the controls on top so the menu can be closed */
   .nav__links{z-index:1}
@@ -437,6 +437,9 @@ html[dir="rtl"] .mock{direction:ltr;text-align:left}
   .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .hamburger.active span:nth-child(2){opacity:0}
   .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media (max-width:760px){
+  body{font-size:16px}
   .nav__actions .btn--sm{display:none}
   .section{padding:70px 0}
 }
@@ -567,15 +570,20 @@ html[dir="rtl"] .field input[type="email"],html[dir="rtl"] .field input[type="te
 }
 
 /* opening screen with the map; tools beside their screenshot */
-.hero--map{display:block;min-height:0;padding:104px 0 56px}
+.hero--map{display:block;min-height:0;padding:96px 0 48px}
 .hero--map .hero__inner{display:block}
-.hero--map .hero__copy{max-width:1112px;margin-inline:auto}
-.hero--map .eyebrow{margin-bottom:12px}
-.hero--map .hero__title{font-size:clamp(42px,6vw,76px);margin-bottom:16px}
-.hero--map .hero__lead{max-width:860px;margin-bottom:24px;font-size:clamp(16px,1.4vw,18px)}
-.hero--map .hero__cta{margin-bottom:26px}
+.hero--map .hero__copy{max-width:960px;margin-inline:auto}
+.hero--map .eyebrow{margin-bottom:8px;font-size:20px}
+.hero--map .hero__title{font-size:clamp(40px,4.3vw,58px);line-height:1.08;margin-bottom:12px}
+/* the two paragraphs share one width, size and colour */
+.hero--map .hero__lead,.hero--map .map__lead{max-width:960px;margin-inline:auto;font-size:16px;line-height:1.6;color:#c4cfe0;text-wrap:balance}
+.hero--map .hero__lead{margin-bottom:18px}
+.hero--map .hero__cta{margin-bottom:20px}
 #results{scroll-margin-top:90px}
-.hero__map-title{font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:var(--gold-bright);text-align:center;margin:0 0 4px}
+.hero__map-title{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.2;color:var(--gold-bright);text-align:center;margin:0 0 4px}
+/* the map is as wide as the screen height allows, so all of it is seen on entry (windows of about 660px and up) */
+.hero--map .map{margin-inline:auto}
+@media (min-width:761px){.hero--map .map{width:min(100%,max(700px,(100vh - 386px)*2.55))}}
 .section--quote{padding:56px 0 0}
 .tool{align-items:start}
 .tool:not(:has(details[open])){align-items:center}
@@ -593,14 +601,16 @@ html[dir="rtl"] .field input[type="email"],html[dir="rtl"] .field input[type="te
   .tool__gallery{grid-template-columns:1fr}
   /* phone: the map comes right after the headline */
   .hero--map{padding:88px 0 40px}
+  .hero--map .map{margin-inline:-14px}
   .hero--map .hero__inner{display:flex;flex-direction:column;align-items:stretch;text-align:center}
   .hero--map .hero__copy,.hero--map .hero__map{display:contents}
   .hero--map .eyebrow{order:1;font-size:16px;margin-bottom:8px}
   .hero--map .hero__title{order:2;font-size:clamp(34px,10vw,42px);margin-bottom:10px}
   .hero--map .hero__map-title{order:3;font-size:20px}
+  .hero--map .hero__lead,.hero--map .map__lead{margin-inline:0}
   .hero--map .map{order:4}
   .hero--map .map__hint{order:5;margin-top:6px}
-  .hero--map .hero__lead{order:6;margin:20px 0}
+  .hero--map .hero__lead{order:6;margin-block:20px}
   .hero--map .hero__cta{order:7;margin-bottom:8px}
   .hero--map .map__lead{order:8;margin-top:16px}
 }
