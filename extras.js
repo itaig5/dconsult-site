@@ -48,7 +48,7 @@
   }
 
   /* where this visit came from: the campaign (utm), the site that linked here and
-     the first page seen after consent. Kept only after consent and only in this
+     the page where consent was given. Kept only after consent and only in this
      tab; script.js adds it to a contact-form enquiry. The privacy page says so. */
   function saveSource() {
     try {
@@ -60,8 +60,9 @@
       });
       var from = "";
       try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
-      if (from === location.hostname) from = "";
-      parts.push("from: " + (from || "direct or unknown"), "first page: " + location.pathname);
+      /* our own address: the visitor accepted on a later page, and the origin is gone */
+      from = from === location.hostname ? "not known" : from || "direct or unknown";
+      parts.push("from: " + from, "page at consent: " + location.pathname);
       sessionStorage.setItem("dc_source", parts.join(" | "));
     } catch (e) {}
   }

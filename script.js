@@ -284,13 +284,21 @@
 
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
+    /* the campaign (utm) stays in the address when the visitor moves to the other language */
+    function keepQuery() {
+      var q = new URLSearchParams(location.search);
+      q.delete("lang");
+      q = q.toString();
+      return q ? "?" + q : "";
+    }
     var saved = "en";
     try { saved = localStorage.getItem("dc_lang") || "en"; } catch (e) {}
     var qp = new URLSearchParams(location.search).get("lang");
     if (PAGE_LANG === "he") {
       apply("he");                    /* already Hebrew in the markup: nothing to swap */
     } else if (PAGE_LANG === "en" && (qp === "he" || (!qp && saved === "he"))) {
-      location.replace("he/" + location.hash);   /* old ?lang=he links and a saved choice */
+      try { if (localStorage.getItem("dc_consent") === "yes" && window.DC && DC.saveSource) DC.saveSource(); } catch (e) {}
+      location.replace("he/" + keepQuery() + location.hash);   /* old ?lang=he links and a saved choice */
       return;
     } else {
       captureEN();
@@ -306,7 +314,7 @@
       if (PAGE_LANG) {
         var to = PAGE_LANG === "he" ? "en" : "he";
         try { localStorage.setItem("dc_lang", to); } catch (e) {}
-        location.href = (PAGE_LANG === "he" ? "../" : "he/") + location.hash;
+        location.href = (PAGE_LANG === "he" ? "../" : "he/") + keepQuery() + location.hash;
         return;
       }
       apply(lang === "en" ? "he" : "en");
@@ -558,7 +566,7 @@
           body: data
         }).then(function (r) {
           if (r.ok) {
-            form.reset(); syncForm();
+            form.reset(); syncForm(); statusEl.textContent = "";
             /* credited to the last post read in this tab (extras.js), only with consent */
             if (window.__dcGaLoaded) {
               var from = ""; try { from = sessionStorage.getItem("dc_from_post") || ""; } catch (e) {}
