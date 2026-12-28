@@ -44,6 +44,7 @@ from html.parser import HTMLParser
 from urllib.parse import quote
 
 import check_links
+import landing
 
 try:
     import markdown as md_lib
@@ -1218,6 +1219,7 @@ def build_home_he(posts=()):
         raise SystemExit("he/index.html: expected 3 booking links in index.html")
     out = out.replace(BOOKING["en"], BOOKING["he"])
     out = out.replace('href="qa/"', 'href="qa/he.html"')
+    out = out.replace('href="independent-hotels/"', 'href="independent-hotels/he.html"')
     if posts:
         check_home_insights(posts, src, he)
     out = re.sub(r'(<a class="ins__card" href="blog/[a-z0-9-]+)\.html"', r'\1-he.html"', out)
@@ -1250,7 +1252,7 @@ def _author_pages():
     return out
 
 
-def build_sitemap(posts, by_base, blog_index_html, home_he_html=None, qa_pages=None):
+def build_sitemap(posts, by_base, blog_index_html, home_he_html=None, qa_pages=None, lp_pages=None):
     """Whole-site sitemap. Regenerated on every build so new posts are never missed."""
     home_alts = [("en", HOME_URL["en"]), ("he", HOME_URL["he"])] if home_he_html else []
     rows = [
@@ -1267,6 +1269,10 @@ def build_sitemap(posts, by_base, blog_index_html, home_he_html=None, qa_pages=N
         if l in qa_pages:
             rows.append((QA_URL[l], lastmod_generated(QA_OUT[l], qa_pages[l]), "monthly", "0.8",
                          qa_alts if len(qa_alts) > 1 else []))
+    lp_url = {"en": f"{SITE}/{landing.SLUG}/", "he": f"{SITE}/{landing.SLUG}/he.html"}
+    for l, page in (lp_pages or {}).items():
+        rows.append((lp_url[l], lastmod_generated(landing.OUT[l], page), "monthly", "0.8",
+                     [("en", lp_url["en"]), ("he", lp_url["he"])]))
     # The author pages have one real URL per language, so their pair is valid
     # hreflang. A page that is not on disk is not listed: a sitemap row for a
     # 404 is worse than no row.
@@ -1338,6 +1344,8 @@ Contact: itai@dconsult.me · +972-52-889-5995
 - Channel setup (one-time project): the property set up on Booking.com, or on Booking.com,
   Airbnb and Expedia, with room types, rate plans, content and full PMS / channel-manager
   sync; delivered within 7 business days of receiving the content and access.
+- For independent hotels without a revenue manager: {SITE}/independent-hotels/
+  (Hebrew: {SITE}/independent-hotels/he.html)
 - First step: a short call. Contact by email, phone or WhatsApp (+972-52-889-5995), or the
   form at {SITE}/#contact
 
@@ -1536,7 +1544,13 @@ def main():
     qa_pages = {l: stamp(build_qa(q, qa_alts if len(qa_alts) > 1 else None, posts)) for l, q in qa.items()}
     for l, page in qa_pages.items():
         out[QA_OUT[l]] = page
-    out[os.path.join("..", "sitemap.xml")] = build_sitemap(posts, by_base, blog_index, home_he, qa_pages)
+    with open(os.path.join(HERE, "..", "index.html"), encoding="utf-8") as fh:
+        home_en = fh.read()
+    lp_pages = {l: stamp(landing.build(l, page, SITE, BOOKING, head, foot, ORG_ID))
+                for l, page in (("en", home_en), ("he", home_he))}
+    for l, page in lp_pages.items():
+        out[landing.OUT[l]] = page
+    out[os.path.join("..", "sitemap.xml")] = build_sitemap(posts, by_base, blog_index, home_he, qa_pages, lp_pages)
     out[os.path.join("..", "llms.txt")] = build_llms(posts, qa)
 
     check_no_lang_hreflang(out)
