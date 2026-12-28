@@ -418,8 +418,8 @@ html[dir="rtl"] .mock{direction:ltr;text-align:left}
   .tool--rev .tool__media{order:0}
   .tools{gap:52px}
 }
-/* the full menu needs about 1040px with a scrollbar; below that it opens from the button */
-@media (max-width:1040px){
+/* the full menu (8 links) needs about 1160px with a scrollbar; below that it opens from the button */
+@media (max-width:1160px){
   .nav__links{position:fixed;inset-block-start:0;inset-inline-end:0;height:100vh;width:min(80vw,320px);background:var(--ink-900);flex-direction:column;justify-content:center;gap:8px;padding:40px;transform:translateX(100%);transition:transform .35s var(--ease)}
   /* inset-inline-end already flips with dir — only the transform is physical,
      so flip that alone. And .open must out-specify the [dir] rule or it can
@@ -583,7 +583,8 @@ html[dir="rtl"] .field input[type="email"],html[dir="rtl"] .field input[type="te
 .hero__map-title{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.2;color:var(--gold-bright);text-align:center;margin:0 0 4px}
 /* the map is as wide as the screen height allows, so all of it is seen on entry (windows of about 660px and up) */
 .hero--map .map{margin-inline:auto}
-@media (min-width:761px){.hero--map .map{width:min(100%,max(700px,(100vh - 386px)*2.55))}}
+@media (min-width:761px){.hero--map .map{width:min(100%,max(700px,(100vh - 386px)*2.55))}
+  html:not([dir="rtl"]) .hero--map .map{width:min(100%,max(700px,(100vh - 412px)*2.55))}} /* English lead is three lines */
 .section--quote{padding:56px 0 0}
 .tool{align-items:start}
 .tool:not(:has(details[open])){align-items:center}
@@ -664,3 +665,5 @@ html[dir="rtl"] .case::before{background:linear-gradient(270deg,var(--blue),var(
   .case__bar i::before{inset-inline:8px}
   .case__fig--big b{font-size:50px}
 }
+.hero__lead a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.hero--map .eyebrow{text-wrap:balance}
