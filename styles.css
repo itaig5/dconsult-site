@@ -689,3 +689,42 @@ html[dir="rtl"] .field select{background-position:left 15px center;padding:11px 
 .contact__form .field input:not([type="checkbox"]),.contact__form .field select{height:50px;padding-block:0}
 .is-other .field__row .field:has(+ .field[hidden]){grid-column:1/-1}
 @media (max-width:420px){.contact__form{padding:22px 18px}.contact__form .field__row{grid-template-columns:1fr}.field--checks{gap:8px}.field label.check{padding:0 9px;gap:7px;font-size:14.5px;white-space:nowrap}}
+
+/* ---------- page for one kind of hotel (independent-hotels/) ---------- */
+.lp__top{padding:44px 0 88px}
+.lp__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:center}
+.lp__title{font-family:var(--serif);font-weight:700;font-size:clamp(36px,4.6vw,56px);line-height:1.1;letter-spacing:-.015em;color:var(--ink);margin:0 0 22px;text-wrap:balance}
+.lp__lead{font-size:18px;line-height:1.65;color:#3a465c;margin:0 0 30px;max-width:60ch;text-wrap:pretty}
+.lp__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.lp__note{font-size:15px;color:var(--muted)}
+.lp__signs{background:var(--ink-900);color:#fff;border-radius:var(--radius);padding:34px 32px}
+.lp__signs-h{font-family:var(--serif);font-weight:700;font-size:27px;line-height:1.2;margin:0 0 10px;color:var(--gold-bright)}
+.lp__signs ul{list-style:none;margin:0;padding:0}
+.lp__signs li{padding:15px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16px;line-height:1.55;color:#dfe6f1;text-wrap:pretty}
+.lp__signs li:first-child{border-top:0}
+.lp__signs li:last-child{padding-bottom:0}
+.lp__work{list-style:none;margin:0;padding:0;border-top:1px solid #d5deea}
+.lp__row{display:grid;grid-template-columns:200px 230px minmax(0,1fr);gap:0 28px;align-items:baseline;padding:24px 0;border-bottom:1px solid #d5deea}
+.lp__when{margin:0;font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.25;color:var(--blue)}
+.lp__what{margin:0;font-family:var(--sans);font-weight:700;font-size:19px;line-height:1.35;color:var(--ink)}
+.lp__how{margin:0;font-size:16px;line-height:1.6;color:#3a465c;text-wrap:pretty}
+.lp__start{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:center}
+.lp__start .h2{margin-bottom:18px}
+.lp__fee{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px}
+.lp__fee .lp__what{margin-bottom:8px}
+@media (max-width:960px){
+  .lp__grid,.lp__start{grid-template-columns:1fr;gap:36px}
+  .lp__row{grid-template-columns:170px minmax(0,1fr);gap:4px 24px}
+  .lp__row .lp__how{grid-column:2}
+}
+@media (max-width:760px){
+  .lp__top{padding:26px 0 56px}
+  .lp__title{font-size:34px}
+  .lp__lead{font-size:17px}
+  .lp__signs,.lp__fee{padding:26px 22px}
+  .lp__cta .btn,.lp__start .btn{display:flex;width:100%;min-height:52px}
+  .lp__row{grid-template-columns:1fr;padding:20px 0}
+  .lp__row .lp__how{grid-column:auto}
+  .lp__when{font-size:23px}
+}
+.lp__nw{white-space:nowrap}

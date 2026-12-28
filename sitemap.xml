@@ -46,6 +46,22 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://dconsult.me/qa/he.html"/>
   </url>
   <url>
+    <loc>https://dconsult.me/independent-hotels/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dconsult.me/independent-hotels/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dconsult.me/independent-hotels/he.html"/>
+  </url>
+  <url>
+    <loc>https://dconsult.me/independent-hotels/he.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dconsult.me/independent-hotels/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dconsult.me/independent-hotels/he.html"/>
+  </url>
+  <url>
     <loc>https://dconsult.me/about/itai-gal.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
