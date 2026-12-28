@@ -48,7 +48,7 @@
   }
 
   /* where this visit came from: the campaign (utm), the site that linked here and
-     the page where consent was given. Kept only after consent and only in this
+     the page where it was recorded (at consent, or the first page of a later visit). Kept only after consent and only in this
      tab; script.js adds it to a contact-form enquiry. The privacy page says so. */
   function saveSource() {
     try {
@@ -62,7 +62,7 @@
       try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
       /* our own address: the visitor accepted on a later page, and the origin is gone */
       from = from === location.hostname ? "not known" : from || "direct or unknown";
-      parts.push("from: " + from, "page at consent: " + location.pathname);
+      parts.push("from: " + from, "page when recorded: " + location.pathname);
       sessionStorage.setItem("dc_source", parts.join(" | "));
     } catch (e) {}
   }
