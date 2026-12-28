@@ -157,6 +157,8 @@ UI = {
         # the end of the Q&A page: a call to action and the related posts
         "qa_ask_h": "Your question isn't here?",
         "qa_ask_lead": "A 30-minute introductory conversation about your question and your property.",
+        "indep_q": "Run an independent hotel without a revenue manager?",
+        "indep_a": "See how we work with hotels like yours",
         "qa_ask_contact": "Book a consultation",
         "qa_related": "Related articles",
         # the fixed asks block (P2-16, P2-13, P2-8; playbook 7)
@@ -208,6 +210,8 @@ UI = {
         "qa_updated": "עודכן ב-", "qa_toc": "השאלות בדף",
         "qa_ask_h": "השאלה שלכם לא כאן?",
         "qa_ask_lead": "שיחת היכרות של 30 דקות על השאלה שלכם ועל הנכס שלכם.",
+        "indep_q": "מנהלים מלון עצמאי בלי מנהל תשואה?",
+        "indep_a": "ראו איך אנחנו עובדים עם מלונות כאלה",
         "qa_ask_contact": "קבעו שיחת ייעוץ",
         "qa_related": "מאמרים בנושא",
         "asks_h": "רוצים לבדוק את זה בנכס שלכם?",
@@ -631,6 +635,9 @@ def asks_block(p, url):
               f'data-cta="whatsapp">{html.escape(u["btn_wa"])}</a>')
     mail_btn = f'<a class="btn {mail_cls}" href="{html.escape(mail)}" data-cta="email">{html.escape(u["btn_email"])}</a>'
     btns = f"{wa_btn}\n        {mail_btn}" if lang == "he" else f"{mail_btn}\n        {wa_btn}"
+    btns += (f'\n        <a class="btn btn--line" href="{BOOKING[lang]}" target="_blank" rel="noopener" '
+             f'data-cta="booking">{html.escape(u["qa_ask_contact"])}</a>')
+    indep = "../independent-hotels/he.html" if lang == "he" else "../independent-hotels/"
     form = subscribe_form(lang, url, p["base"], "post", u["sub_lead_post"])
     return f"""<section class="asks" aria-labelledby="asks-title">
       <h2 class="asks__title" id="asks-title">{html.escape(u['asks_h'])}</h2>
@@ -638,6 +645,7 @@ def asks_block(p, url):
       <div class="asks__btns">
         {btns}
       </div>
+      <p class="asks__indep">{html.escape(u['indep_q'])} <a href="{indep}">{html.escape(u['indep_a'])}</a>.</p>
       <div class="asks__sub">
     {form}
       </div>

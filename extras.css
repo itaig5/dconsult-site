@@ -122,3 +122,6 @@ html[dir="rtl"] .subform__input:not(:placeholder-shown){direction:ltr;text-align
 .asks__related ul{margin:0;padding-inline-start:20px;display:grid;gap:8px}
 .asks__related a{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-size:16px;line-height:1.5}
 .asks__btns .btn{min-height:48px}
+
+.asks__indep{margin:16px 0 0;font-size:16px;line-height:1.6}
+.asks__indep a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
