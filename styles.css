@@ -668,3 +668,24 @@ html[dir="rtl"] .case::before{background:linear-gradient(270deg,var(--blue),var(
 .hero__lead a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .hero--map .eyebrow{text-wrap:balance}
 .engage__desc+.engage__price{margin-top:10px}
+/* contact form: short questions about the property */
+.field__row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}
+.field select{width:100%;font-family:var(--sans);font-size:16px;min-height:48px;color:var(--ink);background:var(--bg-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235b6b82' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center;border:1.5px solid var(--line);border-radius:11px;padding:11px 38px 11px 15px;appearance:none;-webkit-appearance:none}
+html[dir="rtl"] .field select{background-position:left 15px center;padding:11px 15px 11px 38px}
+.field select:focus{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:1px}
+.contact__form .field [aria-invalid="true"]{border-color:#c0392b;outline-color:#c0392b}
+.needs-msg .msg-opt{display:none}
+.field label.check--wide{grid-column:1/-1}
+.field__opt{font-weight:400;color:var(--muted)}
+.field--checks{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;min-width:0}
+.field--checks legend{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:7px;padding:0}
+.field label.check{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:400;margin:0;min-height:44px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg-soft);padding:0 13px;cursor:pointer}
+.field label.check:has(:checked){border-color:var(--blue);background:#fff}
+.field .check input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--blue)}
+.field[hidden]{display:none}
+.msg-other,.is-other .msg-prop{display:none}
+.is-other .msg-other{display:inline}
+.form__status a{text-decoration:underline}
+.contact__form .field input:not([type="checkbox"]),.contact__form .field select{height:50px;padding-block:0}
+.is-other .field__row .field:has(+ .field[hidden]){grid-column:1/-1}
+@media (max-width:420px){.contact__form{padding:22px 18px}.contact__form .field__row{grid-template-columns:1fr}.field--checks{gap:8px}.field label.check{padding:0 9px;gap:7px;font-size:14.5px;white-space:nowrap}}
