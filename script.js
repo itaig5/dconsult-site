@@ -104,6 +104,23 @@
 
     "quote.text": "העבודה עם איתי הגדילה את ההכנסות שלנו בלפחות 25%. תשומת הלב שלו לפרטים והידע שלו בשוק האירוח הופכים אותו למיוחד כמנהל הכנסות ושיווק דיגיטלי. איתי, עם העבודה הקשה והשירות האישי המצוין שלך, אתה נכס לכל צוות, ותענוג אמיתי לעבוד איתך.",
     "quote.role": "מנהל מלון · YMCA Three Arches",
+    "examples.h2": "דוגמאות מהעבודה שלנו",
+    "examples.l.goal": "המטרה",
+    "examples.l.did": "מה עשינו",
+    "examples.1.w1": "הכנסה כוללת",
+    "examples.1.w2": "לילות חדר שנמכרו",
+    "examples.2.n1": "פי 4",
+    "examples.2.w1": "הכנסה מהזמנות און ליין, מבסיס נמוך",
+    "examples.2.w2": "הכנסה כוללת של המלון, כולל מזון ומשקאות",
+    "examples.l.per": "התקופה",
+    "examples.1.t": "מלון עם פחות מ-20 חדרים ביוון",
+    "examples.1.goal": "להגדיל את ההכנסה בעונה השנייה של המלון.",
+    "examples.1.did": "קבענו יעד הכנסה לכל חודש, עקבנו אחרי ההזמנות בכל שבוע ועדכנו את המחירים בהתאם.",
+    "examples.1.per": "1 במאי עד 10 באוקטובר 2026, לעומת אותם תאריכים ב-2025, העונה הראשונה של המלון.",
+    "examples.2.t": "מלון עם כ-50 חדרים בקפריסין",
+    "examples.2.goal": "להגדיל את מכירות האון ליין.",
+    "examples.2.did": "עדכנו מחירים ובנינו מבצעים באתרי ההזמנות.",
+    "examples.2.per": "ספטמבר ואוקטובר 2026, לעומת אותם חודשים ב-2025. העבודה התחילה במאי 2026, וכ-90% מההכנסה מהזמנות און ליין לחודשים האלה נוספו מסוף מאי ואילך.",
 
     "approach.kicker": "איך אנחנו עובדים",
     "approach.h2": "מהאסטרטגיה ועד הביצוע.",
@@ -324,6 +341,18 @@
       document.addEventListener("keydown", function (e) {
         mTouch = false;
         if (e.key === "Escape" && xmap.getAttribute("data-view") !== "world") { mClosed = xmap.matches(":hover"); mShow("world"); }
+      });
+    }
+
+    /* result examples: the bars rise once, when they come into view */
+    if ("IntersectionObserver" in window) {
+      var cio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.remove("is-waiting"); cio.unobserve(e.target); }
+        });
+      }, { threshold: 0.35 });
+      [].slice.call(document.querySelectorAll(".case__chart")).forEach(function (c) {
+        c.classList.add("is-waiting"); cio.observe(c);
       });
     }
 

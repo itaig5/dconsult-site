@@ -614,3 +614,53 @@ html[dir="rtl"] .field input[type="email"],html[dir="rtl"] .field input[type="te
   .hero--map .hero__cta{order:7;margin-bottom:8px}
   .hero--map .map__lead{order:8;margin-top:16px}
 }
+
+/* ---- result examples (home page) ----
+   Same scale as the rest of the page: white cards on the soft background, one type family inside the cards. */
+.section--quote{padding-bottom:80px}
+.cases__h2{margin-bottom:40px}
+.cases__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.case{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:32px}
+.case__title{font-size:22px;line-height:1.3;margin:0 0 28px}
+.case__proof{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:20px;align-items:end;padding-bottom:28px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.case__figures{order:1;display:grid;gap:24px}
+.case__chart{order:2;display:grid;grid-template-columns:1fr 1fr;gap:0;height:176px;position:relative}
+.case__chart::after{content:"";position:absolute;inset-inline:0;bottom:27px;height:1px;background:#c5d0e0}
+.case__bar{display:flex;flex-direction:column;min-height:0}
+.case__bar i{display:block;flex:1;min-height:0;position:relative}
+.case__bar i::before{content:"";position:absolute;inset-inline:12px;bottom:0;height:var(--h);border-radius:4px 4px 0 0;transform-origin:bottom;transition:transform .9s var(--ease)}
+.case__bar--before i::before{background:#9fb1cc}
+.case__bar--after i::before{background:var(--blue);transition-delay:.2s}
+.case__chart.is-waiting i::before{transform:scaleY(0)}
+.case__bar span{padding-top:7px;text-align:center;font-size:14px;line-height:20px;color:var(--muted)}
+.case__bar--after span{color:var(--ink);font-weight:600}
+.case__fig{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.case__fig b{display:block;font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+.case__fig b[dir="ltr"]{width:fit-content}
+.case__fig--big{font-size:16px;font-weight:600;color:var(--ink)}
+.case__fig--big b{font-size:60px;line-height:1;letter-spacing:-.035em;color:var(--blue);white-space:nowrap}
+.case__what{display:block;margin-top:3px;text-wrap:balance}
+.case__fig--big .case__what{margin-top:8px}
+.case__rows{margin:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px}
+.case,.case:hover{box-shadow:var(--shadow-sm)}
+.case:hover{transform:none;border-color:var(--line)}
+.case::before,.case:hover::before{transform:none}
+html[dir="rtl"] .case::before{background:linear-gradient(270deg,var(--blue),var(--gold))}
+.case__row dt{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:1px}
+.case__row dd{margin:0;font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+@media (max-width:860px){
+  .case__proof{grid-template-columns:minmax(0,1fr) 200px}
+  .case__bar i::before{inset-inline:18px}
+  .cases__list{grid-template-columns:1fr;gap:18px}
+  .case,.case__rows{grid-row:auto;grid-template-rows:none}
+}
+@media (max-width:760px){
+  .section--quote{padding-bottom:56px}
+  .cases__h2{margin-bottom:26px}
+  .case{padding:26px 22px}
+  .case__title{font-size:20px}
+  .case__proof{grid-template-columns:minmax(0,1fr) 100px;gap:18px}
+  .case__chart{height:auto;min-height:164px;align-self:stretch}
+  .case__bar i::before{inset-inline:8px}
+  .case__fig--big b{font-size:50px}
+}
