@@ -47,9 +47,32 @@
     window.gtag("event", name, params);
   }
 
+  /* where this visit came from: the campaign (utm), the site that linked here and
+     the first page seen after consent. Kept only after consent and only in this
+     tab; script.js adds it to a contact-form enquiry. The privacy page says so. */
+  function saveSource() {
+    try {
+      if (sessionStorage.getItem("dc_source")) return;
+      var q = new URLSearchParams(location.search), parts = [];
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+        var v = (q.get(k) || "").slice(0, 80);
+        if (v) parts.push(k + "=" + v);
+      });
+      var from = "";
+      try { from = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+      if (from === location.hostname) from = "";
+      parts.push("from: " + (from || "direct or unknown"), "first page: " + location.pathname);
+      sessionStorage.setItem("dc_source", parts.join(" | "));
+    } catch (e) {}
+  }
+  function source() {
+    try { return localStorage.getItem("dc_consent") === "yes" ? sessionStorage.getItem("dc_source") || "" : ""; } catch (e) { return ""; }
+  }
+
   function loadGA() {
     if (!window.DC_GA_ID || window.__dcGaLoaded) return;
     window.__dcGaLoaded = true;
+    saveSource();
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.DC_GA_ID;
@@ -121,5 +144,5 @@
     });
   });
 
-  window.DC = { track: track, initConsent: initConsent, loadGA: loadGA };
+  window.DC = { track: track, initConsent: initConsent, loadGA: loadGA, saveSource: saveSource, source: source };
 })();
