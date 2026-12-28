@@ -42,7 +42,7 @@
 <link rel="alternate" type="application/rss+xml" title="D Consulting Insights" href="https://dconsult.me/blog/feed.xml">
 <!-- llms.txt: a plain-text map of the site for AI assistants -->
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://dconsult.me/llms.txt">
-<link rel="stylesheet" href="../styles.css?v=f879da4e8a">
+<link rel="stylesheet" href="../styles.css?v=5d34b1382f">
 <link rel="stylesheet" href="../extras.css?v=7cded02191">
 </head>
 <body data-post="(home)">
@@ -632,22 +632,71 @@
 
       <!-- action/method: without JavaScript the form posts to Formspree instead of putting
            the fields in this page's URL; with JavaScript, script.js handles the submit. -->
-      <form class="contact__form" id="contactForm" data-formspree="mykrpwba" action="https://formspree.io/f/mykrpwba" method="POST" novalidate>
+      <form class="contact__form" id="contactForm" data-formspree="mykrpwba" action="https://formspree.io/f/mykrpwba" method="POST">
         <div class="field">
           <label for="cf-name" data-i18n="form.name">שם</label>
           <input id="cf-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
         </div>
+        <div class="field__row">
         <div class="field">
           <label for="cf-email" data-i18n="form.email">אימייל</label>
           <input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required>
         </div>
         <div class="field">
-          <label for="cf-phone" data-i18n="form.phone">טלפון</label>
+          <label for="cf-phone"><span data-i18n="form.phone">טלפון</span> <span class="field__opt" data-i18n="form.opt">(לא חובה)</span></label>
           <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
         </div>
+        </div>
+        <div class="field__row">
+          <div class="field">
+            <label for="cf-type" data-i18n="form.type">סוג הנכס</label>
+            <select id="cf-type" name="property_type" required>
+              <option value="" data-i18n="form.pick">בחרו</option>
+              <option data-i18n="form.type.1">מלון</option>
+              <option data-i18n="form.type.2">מלון דירות</option>
+              <option data-i18n="form.type.3">דירות נופש או וילות</option>
+              <option data-i18n="form.type.4">מקום אירוח אחר</option>
+              <option data-other data-i18n="form.type.5">הפנייה לא קשורה לנכס</option>
+            </select>
+          </div>
+          <div class="field" data-prop>
+            <label for="cf-rooms" data-i18n="form.rooms">מספר חדרים או יחידות</label>
+            <select id="cf-rooms" name="rooms">
+              <option value="" data-i18n="form.pick">בחרו</option>
+              <option data-i18n="form.rooms.1">עד 10</option>
+              <option data-i18n="form.rooms.2">11-20</option>
+              <option data-i18n="form.rooms.3">21-50</option>
+              <option data-i18n="form.rooms.4">51-100</option>
+              <option data-i18n="form.rooms.5">יותר מ-100</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" data-prop>
+          <label for="cf-loc" data-i18n="form.loc">עיר ומדינה</label>
+          <input id="cf-loc" name="location" type="text" enterkeyhint="next">
+        </div>
+        <fieldset class="field field--checks" data-prop>
+          <legend><span data-i18n="form.ch">איפה אתם מוכרים היום?</span> <span class="field__opt" data-i18n="form.opt">(לא חובה)</span></legend>
+          <label class="check"><input type="checkbox" name="channels" value="Booking.com"><span>Booking.com</span></label>
+          <label class="check"><input type="checkbox" name="channels" value="Airbnb"><span>Airbnb</span></label>
+          <label class="check"><input type="checkbox" name="channels" value="Expedia"><span>Expedia</span></label>
+          <label class="check"><input type="checkbox" name="channels" value="Direct bookings"><span data-i18n="form.ch.d">הזמנות ישירות</span></label>
+          <label class="check check--wide"><input type="checkbox" name="channels" value="Not selling online yet"><span data-i18n="form.ch.n">עדיין לא מוכרים און ליין</span></label>
+        </fieldset>
+        <div class="field" data-prop>
+          <label for="cf-goal" data-i18n="form.goal">מה הכי חשוב לכם לשפר?</label>
+          <select id="cf-goal" name="goal">
+            <option value="" data-i18n="form.pick">בחרו</option>
+            <option data-i18n="form.goal.1">תפוסה גבוהה יותר</option>
+            <option data-i18n="form.goal.2">מחיר ממוצע גבוה יותר ללילה (ADR)</option>
+            <option data-i18n="form.goal.3">יותר הזמנות ישירות</option>
+            <option data-i18n="form.goal.4">הקמה או ניהול של ערוצי מכירה</option>
+            <option data-more data-i18n="form.goal.5">משהו אחר</option>
+          </select>
+        </div>
         <div class="field">
-          <label for="cf-msg" data-i18n="form.msg">איך נוכל לעזור?</label>
-          <textarea id="cf-msg" name="message" rows="4" required></textarea>
+          <label for="cf-msg"><span class="msg-prop"><span data-i18n="form.more">משהו נוסף שכדאי שנדע?</span> <span class="field__opt msg-opt" data-i18n="form.opt">(לא חובה)</span></span><span class="msg-other" data-i18n="form.msg">איך נוכל לעזור?</span></label>
+          <textarea id="cf-msg" name="message" rows="3"></textarea>
         </div>
         <button class="btn btn--primary btn--block" type="submit" data-i18n="form.send">שליחת הודעה</button>
         <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
@@ -836,7 +885,7 @@
 }
 </script>
 
-<script src="../script.js?v=4793a64033"></script>
+<script src="../script.js?v=652f944f2d"></script>
 <script src="../extras.js?v=494de5a8c6"></script>
 </body>
 </html>

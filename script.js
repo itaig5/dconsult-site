@@ -178,6 +178,31 @@
     "form.phone": "טלפון",
     "form.msg": "איך נוכל לעזור?",
     "form.send": "שליחת הודעה",
+    "form.pick": "בחרו",
+    "form.opt": "(לא חובה)",
+    "form.type": "סוג הנכס",
+    "form.rooms": "מספר חדרים או יחידות",
+    "form.loc": "עיר ומדינה",
+    "form.ch": "איפה אתם מוכרים היום?",
+    "form.ch.d": "הזמנות ישירות",
+    "form.ch.n": "עדיין לא מוכרים און ליין",
+    "form.goal": "מה הכי חשוב לכם לשפר?",
+    "form.more": "משהו נוסף שכדאי שנדע?",
+    "form.type.1": "מלון",
+    "form.type.2": "מלון דירות",
+    "form.type.3": "דירות נופש או וילות",
+    "form.type.4": "מקום אירוח אחר",
+    "form.type.5": "הפנייה לא קשורה לנכס",
+    "form.rooms.1": "עד 10",
+    "form.rooms.2": "11-20",
+    "form.rooms.3": "21-50",
+    "form.rooms.4": "51-100",
+    "form.rooms.5": "יותר מ-100",
+    "form.goal.1": "תפוסה גבוהה יותר",
+    "form.goal.2": "מחיר ממוצע גבוה יותר ללילה (ADR)",
+    "form.goal.3": "יותר הזמנות ישירות",
+    "form.goal.4": "הקמה או ניהול של ערוצי מכירה",
+    "form.goal.5": "משהו אחר",
 
     "sub.title": "עוד לא מוכנים לשיחה?",
     "sub.lead": "אפשר לקבל ניתוח חדש במייל, בערך פעם בשבועיים.",
@@ -203,11 +228,11 @@
   };
 
   var STATUS = {
-    en: { sending: "Sending…", ok: "Thanks! Your message is on its way. We'll be in touch shortly.",
-          mail: "Opening your email app…", err: "Please fill in your name, a valid email and a message.",
+    en: { sending: "Sending…", ok: "Thank you, your message has arrived. We'll get back to you within one business day.", next: "You can also choose a time for a call now",
+          mail: "Opening your email app…", err: "Please fill in the marked fields.", mailErr: "Please enter a valid email address.",
           fail: "The message did not go through. Please write to itai@dconsult.me or send us a WhatsApp message." },
-    he: { sending: "שולח…", ok: "תודה! ההודעה נשלחה, ונחזור אליכם בהקדם.",
-          mail: "פותח את אפליקציית המייל…", err: "נא למלא שם, אימייל תקין והודעה.",
+    he: { sending: "שולח…", ok: "תודה, הפנייה התקבלה. נחזור אליכם תוך יום עסקים אחד.", next: "אפשר גם לבחור כבר עכשיו מועד לשיחה",
+          mail: "פותח את אפליקציית המייל…", err: "נא למלא את השדות המסומנים.", mailErr: "נא להזין כתובת אימייל תקינה.",
           fail: "ההודעה לא נשלחה. אפשר לכתוב לנו ל-itai@dconsult.me או לשלוח הודעה בוואטסאפ." }
   };
 
@@ -458,6 +483,48 @@
     /* contact form: Formspree if configured, else mailto fallback */
     var form = document.getElementById("contactForm");
     var statusEl = document.getElementById("formStatus");
+    /* an enquiry that is not about a property needs only the message */
+    var typeEl = document.getElementById("cf-type");
+    function aboutProperty() { var o = typeEl.options[typeEl.selectedIndex]; return !(o && o.hasAttribute("data-other")); }
+    function syncForm() {
+      var on = aboutProperty();
+      form.classList.toggle("is-other", !on);
+      [].slice.call(form.querySelectorAll("[data-prop]")).forEach(function (b) {
+        b.hidden = !on;
+        [].slice.call(b.querySelectorAll("input, select")).forEach(function (el) {
+          el.disabled = !on;
+          if (el.type !== "checkbox") el.required = on;
+        });
+      });
+      /* "something else" says nothing by itself, so it needs a few words */
+      var g = document.getElementById("cf-goal"), go = g.options[g.selectedIndex];
+      form.message.required = !on || !!(go && go.hasAttribute("data-more"));
+      form.classList.toggle("needs-msg", form.message.required);
+      if (!form.message.required) unmark(form.message);
+    }
+    function unmark(el) { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
+    form.noValidate = true;   /* with JavaScript the messages below replace the browser's */
+    form.addEventListener("change", syncForm);
+    form.addEventListener("input", function (e) { unmark(e.target); });
+    /* the language button opens the other address: keep what was already typed */
+    var DRAFT = "dc_form_draft";
+    var fields = [].slice.call(form.querySelectorAll("input, select, textarea"));
+    document.getElementById("langToggle").addEventListener("click", function () {
+      try {
+        sessionStorage.setItem(DRAFT, JSON.stringify(fields.map(function (el) {
+          return el.type === "checkbox" ? el.checked : el.tagName === "SELECT" ? el.selectedIndex : el.value;
+        })));
+      } catch (e) {}
+    }, true);
+    try {
+      var draft = JSON.parse(sessionStorage.getItem(DRAFT) || "null");
+      sessionStorage.removeItem(DRAFT);
+      if (draft && draft.length === fields.length) fields.forEach(function (el, i) {
+        if (el.type === "checkbox") el.checked = draft[i]; else if (el.tagName === "SELECT") el.selectedIndex = draft[i]; else el.value = draft[i];
+      });
+    } catch (e) {}
+    syncForm();
+    window.addEventListener("pageshow", function () { setTimeout(syncForm, 0); });   /* Back restores the answers late */
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var t = STATUS[lang];
@@ -467,17 +534,33 @@
       var msg = form.message.value.trim();
       var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       statusEl.className = "form__status";
-      if (!name || !emailOk || !msg) { statusEl.textContent = t.err; statusEl.classList.add("err"); return; }
+      var bad = [].slice.call(form.querySelectorAll("[required]:not(:disabled)")).filter(function (el) {
+        var ok = el === form.email ? emailOk : !!el.value.trim();
+        if (ok) unmark(el); else { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", "formStatus"); }
+        return !ok;
+      });
+      if (bad.length) { statusEl.textContent = (bad.length === 1 && bad[0] === form.email && email) ? t.mailErr : t.err; statusEl.classList.add("err"); bad[0].focus(); return; }
+      /* one line per answer in the mail: the ticked channels are joined */
+      var data = new FormData(form);
+      var ch = data.getAll("channels");
+      data.delete("channels");
+      if (aboutProperty()) data.append("channels", ch.join(", ") || "-");
 
       var endpoint = (form.getAttribute("data-formspree") || "").trim();
       if (endpoint) {
         statusEl.textContent = t.sending;
         fetch("https://formspree.io/f/" + endpoint, {
           method: "POST", headers: { "Accept": "application/json" },
-          body: new FormData(form)
+          body: data
         }).then(function (r) {
           if (r.ok) {
-            statusEl.textContent = t.ok; statusEl.classList.add("ok"); form.reset();
+            statusEl.textContent = t.ok + " "; statusEl.classList.add("ok"); form.reset(); syncForm();
+            var cal = document.querySelector('a[href*="calendar.google.com"]');
+            if (cal) {
+              var a = document.createElement("a");
+              a.href = cal.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = t.next;
+              statusEl.appendChild(a);
+            }
             /* credited to the last post read in this tab (extras.js), only with consent */
             if (window.__dcGaLoaded) {
               var from = ""; try { from = sessionStorage.getItem("dc_from_post") || ""; } catch (e) {}
@@ -491,7 +574,9 @@
       } else {
         /* no backend yet → open email client pre-filled */
         var subj = "Website enquiry: " + name;
-        var body = "Name: " + name + "\nEmail: " + email + "\nPhone: " + phone + "\n\n" + msg;
+        var body = "Name: " + name + "\nEmail: " + email + "\nPhone: " + phone + "\n";
+        ["property_type", "rooms", "location", "channels", "goal"].forEach(function (k) { if (data.get(k)) body += k + ": " + data.get(k) + "\n"; });
+        body += "\n" + msg;
         statusEl.textContent = t.mail; statusEl.classList.add("ok");
         window.location.href = "mailto:itai@dconsult.me?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
       }

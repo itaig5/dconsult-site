@@ -42,7 +42,7 @@
 <link rel="alternate" type="application/rss+xml" title="D Consulting Insights" href="https://dconsult.me/blog/feed.xml">
 <!-- llms.txt: a plain-text map of the site for AI assistants -->
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://dconsult.me/llms.txt">
-<link rel="stylesheet" href="styles.css?v=f879da4e8a">
+<link rel="stylesheet" href="styles.css?v=5d34b1382f">
 <link rel="stylesheet" href="extras.css?v=7cded02191">
 </head>
 <body data-post="(home)">
@@ -632,22 +632,71 @@
 
       <!-- action/method: without JavaScript the form posts to Formspree instead of putting
            the fields in this page's URL; with JavaScript, script.js handles the submit. -->
-      <form class="contact__form" id="contactForm" data-formspree="mykrpwba" action="https://formspree.io/f/mykrpwba" method="POST" novalidate>
+      <form class="contact__form" id="contactForm" data-formspree="mykrpwba" action="https://formspree.io/f/mykrpwba" method="POST">
         <div class="field">
           <label for="cf-name" data-i18n="form.name">Name</label>
           <input id="cf-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
         </div>
+        <div class="field__row">
         <div class="field">
           <label for="cf-email" data-i18n="form.email">Email</label>
           <input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required>
         </div>
         <div class="field">
-          <label for="cf-phone" data-i18n="form.phone">Phone</label>
+          <label for="cf-phone"><span data-i18n="form.phone">Phone</span> <span class="field__opt" data-i18n="form.opt">(optional)</span></label>
           <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
         </div>
+        </div>
+        <div class="field__row">
+          <div class="field">
+            <label for="cf-type" data-i18n="form.type">Type of property</label>
+            <select id="cf-type" name="property_type" required>
+              <option value="" data-i18n="form.pick">Choose</option>
+              <option data-i18n="form.type.1">Hotel</option>
+              <option data-i18n="form.type.2">Apart-hotel</option>
+              <option data-i18n="form.type.3">Holiday apartments or villas</option>
+              <option data-i18n="form.type.4">Other property</option>
+              <option data-other data-i18n="form.type.5">Not about a property</option>
+            </select>
+          </div>
+          <div class="field" data-prop>
+            <label for="cf-rooms" data-i18n="form.rooms">Number of rooms or units</label>
+            <select id="cf-rooms" name="rooms">
+              <option value="" data-i18n="form.pick">Choose</option>
+              <option data-i18n="form.rooms.1">Up to 10</option>
+              <option data-i18n="form.rooms.2">11-20</option>
+              <option data-i18n="form.rooms.3">21-50</option>
+              <option data-i18n="form.rooms.4">51-100</option>
+              <option data-i18n="form.rooms.5">More than 100</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" data-prop>
+          <label for="cf-loc" data-i18n="form.loc">City and country</label>
+          <input id="cf-loc" name="location" type="text" enterkeyhint="next">
+        </div>
+        <fieldset class="field field--checks" data-prop>
+          <legend><span data-i18n="form.ch">Where do you sell today?</span> <span class="field__opt" data-i18n="form.opt">(optional)</span></legend>
+          <label class="check"><input type="checkbox" name="channels" value="Booking.com"><span>Booking.com</span></label>
+          <label class="check"><input type="checkbox" name="channels" value="Airbnb"><span>Airbnb</span></label>
+          <label class="check"><input type="checkbox" name="channels" value="Expedia"><span>Expedia</span></label>
+          <label class="check"><input type="checkbox" name="channels" value="Direct bookings"><span data-i18n="form.ch.d">Direct bookings</span></label>
+          <label class="check check--wide"><input type="checkbox" name="channels" value="Not selling online yet"><span data-i18n="form.ch.n">Not selling online yet</span></label>
+        </fieldset>
+        <div class="field" data-prop>
+          <label for="cf-goal" data-i18n="form.goal">What matters most to improve?</label>
+          <select id="cf-goal" name="goal">
+            <option value="" data-i18n="form.pick">Choose</option>
+            <option data-i18n="form.goal.1">Higher occupancy</option>
+            <option data-i18n="form.goal.2">A higher average rate (ADR)</option>
+            <option data-i18n="form.goal.3">More direct bookings</option>
+            <option data-i18n="form.goal.4">Setting up or managing sales channels</option>
+            <option data-more data-i18n="form.goal.5">Something else</option>
+          </select>
+        </div>
         <div class="field">
-          <label for="cf-msg" data-i18n="form.msg">How can we help?</label>
-          <textarea id="cf-msg" name="message" rows="4" required></textarea>
+          <label for="cf-msg"><span class="msg-prop"><span data-i18n="form.more">Anything else we should know?</span> <span class="field__opt msg-opt" data-i18n="form.opt">(optional)</span></span><span class="msg-other" data-i18n="form.msg">How can we help?</span></label>
+          <textarea id="cf-msg" name="message" rows="3"></textarea>
         </div>
         <button class="btn btn--primary btn--block" type="submit" data-i18n="form.send">Send message</button>
         <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
@@ -836,7 +885,7 @@
 }
 </script>
 
-<script src="script.js?v=4793a64033"></script>
+<script src="script.js?v=652f944f2d"></script>
 <script src="extras.js?v=494de5a8c6"></script>
 </body>
 </html>
