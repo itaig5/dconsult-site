@@ -229,10 +229,10 @@
   };
 
   var STATUS = {
-    en: { sending: "Sending…", ok: "Thank you, your message has arrived. We'll get back to you within one business day.", next: "You can also choose a time for a call now",
+    en: { sending: "Sending…",
           mail: "Opening your email app…", err: "Please fill in the marked fields.", mailErr: "Please enter a valid email address.",
           fail: "The message did not go through. Please write to itai@dconsult.me or send us a WhatsApp message." },
-    he: { sending: "שולח…", ok: "תודה, הפנייה התקבלה. נחזור אליכם תוך יום עסקים אחד.", next: "אפשר גם לבחור כבר עכשיו מועד לשיחה",
+    he: { sending: "שולח…",
           mail: "פותח את אפליקציית המייל…", err: "נא למלא את השדות המסומנים.", mailErr: "נא להזין כתובת אימייל תקינה.",
           fail: "ההודעה לא נשלחה. אפשר לכתוב לנו ל-itai@dconsult.me או לשלוח הודעה בוואטסאפ." }
   };
@@ -284,13 +284,21 @@
 
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
+    /* the campaign (utm) stays in the address when the visitor moves to the other language */
+    function keepQuery() {
+      var q = new URLSearchParams(location.search);
+      q.delete("lang");
+      q = q.toString();
+      return q ? "?" + q : "";
+    }
     var saved = "en";
     try { saved = localStorage.getItem("dc_lang") || "en"; } catch (e) {}
     var qp = new URLSearchParams(location.search).get("lang");
     if (PAGE_LANG === "he") {
       apply("he");                    /* already Hebrew in the markup: nothing to swap */
     } else if (PAGE_LANG === "en" && (qp === "he" || (!qp && saved === "he"))) {
-      location.replace("he/" + location.hash);   /* old ?lang=he links and a saved choice */
+      try { if (localStorage.getItem("dc_consent") === "yes" && window.DC && DC.saveSource) DC.saveSource(); } catch (e) {}
+      location.replace("he/" + keepQuery() + location.hash);   /* old ?lang=he links and a saved choice */
       return;
     } else {
       captureEN();
@@ -306,7 +314,7 @@
       if (PAGE_LANG) {
         var to = PAGE_LANG === "he" ? "en" : "he";
         try { localStorage.setItem("dc_lang", to); } catch (e) {}
-        location.href = (PAGE_LANG === "he" ? "../" : "he/") + location.hash;
+        location.href = (PAGE_LANG === "he" ? "../" : "he/") + keepQuery() + location.hash;
         return;
       }
       apply(lang === "en" ? "he" : "en");
@@ -412,6 +420,7 @@
       function loadGA() {
         if (!window.DC_GA_ID || window.__dcGaLoaded) return;
         window.__dcGaLoaded = true;
+        if (window.DC && DC.saveSource) DC.saveSource();
         var s = document.createElement("script");
         s.async = true;
         s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.DC_GA_ID;
@@ -546,6 +555,8 @@
       var ch = data.getAll("channels");
       data.delete("channels");
       if (aboutProperty()) data.append("channels", ch.join(", ") || "-");
+      var src = window.DC && DC.source ? DC.source() : "";   /* empty without consent */
+      if (src) data.append("source", src);
 
       var endpoint = (form.getAttribute("data-formspree") || "").trim();
       if (endpoint) {
@@ -555,18 +566,15 @@
           body: data
         }).then(function (r) {
           if (r.ok) {
-            statusEl.textContent = t.ok + " "; statusEl.classList.add("ok"); form.reset(); syncForm();
-            var cal = document.querySelector('a[href*="calendar.google.com"]');
-            if (cal) {
-              var a = document.createElement("a");
-              a.href = cal.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = t.next;
-              statusEl.appendChild(a);
-            }
+            form.reset(); syncForm(); statusEl.textContent = "";
             /* credited to the last post read in this tab (extras.js), only with consent */
             if (window.__dcGaLoaded) {
               var from = ""; try { from = sessionStorage.getItem("dc_from_post") || ""; } catch (e) {}
               gtag("event", "contact_submit", { post_slug: from || "(none)", lang: lang, transport_type: "beacon" });
             }
+            /* the thank-you page: the confirmation, and the next step */
+            window.location.href = (document.documentElement.getAttribute("data-page-lang") === "he" ? "../" : "") +
+              (lang === "he" ? "thanks/he.html" : "thanks/");
           }
           else { throw new Error("bad"); }
         }).catch(function () {
