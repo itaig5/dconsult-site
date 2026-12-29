@@ -291,19 +291,18 @@
       q = q.toString();
       return q ? "?" + q : "";
     }
-    var saved = "en";
-    try { saved = localStorage.getItem("dc_lang") || "en"; } catch (e) {}
+    /* the address alone decides the language: / is English and /he/ is Hebrew, whatever was
+       read before (Itai, 29.12.2026). dc_lang is only a hint for the "page not found" page. */
     var qp = new URLSearchParams(location.search).get("lang");
     if (PAGE_LANG === "he") {
       apply("he");                    /* already Hebrew in the markup: nothing to swap */
-    } else if (PAGE_LANG === "en" && (qp === "he" || (!qp && saved === "he"))) {
+    } else if (PAGE_LANG === "en" && qp === "he") {
       try { if (localStorage.getItem("dc_consent") === "yes" && window.DC && DC.saveSource) DC.saveSource(); } catch (e) {}
-      location.replace("he/" + keepQuery() + location.hash);   /* old ?lang=he links and a saved choice */
+      location.replace("he/" + keepQuery() + location.hash);   /* old ?lang=he links */
       return;
     } else {
       captureEN();
-      if (qp === "he" || qp === "en") saved = qp;
-      apply(PAGE_LANG === "en" ? "en" : saved);
+      apply("en");
     }
 
     var yr = document.getElementById("year");

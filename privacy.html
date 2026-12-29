@@ -57,7 +57,7 @@
     <li><strong>Details you send us.</strong> If you use the contact form or email us, we receive your name, email address, phone number (if provided), your answers about the property (its type, number of rooms, location, sales channels and what you want to improve) and your message. Enquiries sent through the form are recorded in a private file in our Google account, and you receive an automatic confirmation by email.</li>
     <li><strong>Booking a call.</strong> If you book a call in our online calendar, we receive your name, email address and the time you chose. The booking page is run by Google Calendar, so Google also processes these details, and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> also applies to that page.</li>
     <li><strong>Usage data.</strong> We use Google Analytics 4 to understand how the site is used: pages viewed, approximate region, device and browser type, and referring source. This is collected via cookies and similar technologies. If you accepted analytics cookies and then send us the contact form, the enquiry also tells us how you reached the site: the site or campaign that led you here, if known, and the page where you accepted the cookies or, if you accepted on an earlier visit, the first page you opened in that tab. The copy we add to the enquiry is kept in your browser, for that tab only.</li>
-    <li><strong>Your language choice.</strong> Stored locally in your browser so the site remembers English or Hebrew. This never leaves your device.</li>
+    <li><strong>The last language you read.</strong> Stored locally in your browser, only to show the "page not found" page in your language. This never leaves your device.</li>
     <li><strong>Email updates.</strong> If you subscribe to updates, see <a href="#email-updates">Email updates</a> below.</li>
   </ul>
 
@@ -113,7 +113,7 @@
     <li><strong>פרטים שאתם שולחים לנו.</strong> אם תשתמשו בטופס יצירת הקשר או תשלחו מייל, נקבל את השם, כתובת המייל, מספר הטלפון (אם מולא), התשובות על הנכס (סוג הנכס, מספר החדרים, המיקום, ערוצי המכירה ומה חשוב לכם לשפר) ותוכן ההודעה. פניות מהטופס נרשמות בקובץ פרטי בחשבון Google שלנו, ואתם מקבלים מייל אישור אוטומטי.</li>
     <li><strong>קביעת שיחה.</strong> אם תקבעו שיחה ביומן המקוון שלנו, נקבל את השם, כתובת המייל והמועד שבחרתם. דף קביעת השיחה מופעל על ידי יומן Google, ולכן גם Google מעבדת את הפרטים האלה, ועל השימוש בדף הזה חלה גם <a href="https://policies.google.com/privacy?hl=iw" target="_blank" rel="noopener">מדיניות הפרטיות של Google</a>.</li>
     <li><strong>נתוני שימוש.</strong> אנחנו משתמשים ב-Google Analytics 4 כדי להבין איך משתמשים באתר: אילו עמודים נצפו, אזור גיאוגרפי משוער, סוג מכשיר ודפדפן ומקור ההפניה. הנתונים נאספים באמצעות עוגיות וטכנולוגיות דומות. אם אישרתם עוגיות אנליטיקס ואחר כך שלחתם את טופס יצירת הקשר, נקבל עם הפנייה גם מידע על הדרך שבה הגעתם לאתר: האתר או הקמפיין שהפנה אתכם, אם ידוע, והעמוד שבו אישרתם את העוגיות, או העמוד הראשון שפתחתם באותה לשונית אם אישרתם אותן בביקור קודם. העותק שמצורף לפנייה נשמר בדפדפן שלכם, באותה לשונית בלבד.</li>
-    <li><strong>בחירת השפה שלכם.</strong> נשמרת מקומית בדפדפן כדי שהאתר יזכור עברית או אנגלית. המידע הזה לא עוזב את המכשיר שלכם.</li>
+    <li><strong>השפה האחרונה שקראתם.</strong> נשמרת מקומית בדפדפן, רק כדי להציג בשפה שלכם את ההודעה "העמוד לא נמצא". המידע הזה לא עוזב את המכשיר שלכם.</li>
     <li><strong>עדכונים במייל.</strong> אם נרשמתם לעדכונים, כל הפרטים בסעיף <a href="#email-updates-he">"עדכונים במייל"</a> בהמשך העמוד.</li>
   </ul>
 
@@ -172,18 +172,25 @@
     html.setAttribute('lang',lang); html.setAttribute('dir', lang==='he'?'rtl':'ltr');
     btn.textContent = (lang==='he') ? 'English' : 'עברית';
     back.textContent = (lang==='he') ? '← חזרה לאתר' : '← Back to site';
+    [].forEach.call(document.querySelectorAll('a[href="./"], a[href="he/"]'), function(a){ a.setAttribute('href', lang==='he' ? 'he/' : './'); });
     try{ localStorage.setItem('dc_lang',lang); }catch(e){}
   }
-  var saved='en'; try{ saved=localStorage.getItem('dc_lang')||'en'; }catch(e){}
-  /* ?lang= wins, so a link from a Hebrew page opens the Hebrew text */
-  var qp=new URLSearchParams(location.search).get('lang'); if(qp==='he'||qp==='en') saved=qp;
-  apply(saved);
+  /* the address alone decides the language, never an earlier visit */
+  apply(new URLSearchParams(location.search).get('lang'));
   /* the target section was hidden while the page parsed; scroll to it now */
   if (location.hash.length > 1) {
     var t=document.getElementById(location.hash.slice(1));
     if (t && t.scrollIntoView) setTimeout(function(){ t.scrollIntoView({ block: 'start', behavior: 'instant' }); }, 0);
   }
-  btn.addEventListener('click',function(){ apply(lang==='en'?'he':'en'); });
+  btn.addEventListener('click',function(){
+    apply(lang==='en'?'he':'en');
+    var q=new URLSearchParams(location.search);          /* refresh and share keep the choice */
+    if(lang==='he') q.set('lang','he'); else q.delete('lang');
+    q=q.toString();
+    var h=location.hash.replace(/-he$/,'');              /* the same section in the other language */
+    if(h && lang==='he' && document.getElementById(h.slice(1)+'-he')) h+='-he';
+    history.replaceState(null,'',location.pathname+(q?'?'+q:'')+h);
+  });
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
