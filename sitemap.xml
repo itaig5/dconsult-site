@@ -22,6 +22,16 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dconsult.me/blog/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dconsult.me/blog/he.html"/>
+  </url>
+  <url>
+    <loc>https://dconsult.me/blog/he.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dconsult.me/blog/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://dconsult.me/blog/he.html"/>
   </url>
   <url>
     <loc>https://dconsult.me/privacy.html</loc>

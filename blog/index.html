@@ -6,9 +6,9 @@
 <title>Insights | D Consulting</title>
 <meta name="description" content="What we&#x27;re seeing in the market, in the channels and in the data. Written for people who run properties.">
 <link rel="canonical" href="https://dconsult.me/blog/">
-<!-- No hreflang: the index switches language client-side via ?lang=, so those
-     URLs are not canonical and the cluster was invalid. See ../index.html
-     (site root) for the full reasoning. -->
+<link rel="alternate" hreflang="en" href="https://dconsult.me/blog/">
+<link rel="alternate" hreflang="he" href="https://dconsult.me/blog/he.html">
+<link rel="alternate" hreflang="x-default" href="https://dconsult.me/blog/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Insights | D Consulting">
 <meta property="og:description" content="What we&#x27;re seeing in the market, in the channels and in the data. Written for people who run properties.">
@@ -45,11 +45,12 @@
       <a href="../#platform" data-en="Platform" data-he="הפלטפורמה">Platform</a>
       <a href="../#approach" data-en="Approach" data-he="הגישה">Approach</a>
       <a href="./" class="active" data-en="Insights" data-he="תובנות">Insights</a>
+      <a href="../qa/" data-en="Q&amp;A" data-he="שאלות ותשובות">Q&amp;A</a>
       <a href="../jobs/analyst/en.html" data-en="Careers" data-he="דרושים">Careers</a>
       <a href="../#contact" data-en="Contact" data-he="צור קשר">Contact</a>
     </nav>
     <div class="nav__actions">
-      <a class="langtoggle" href="?lang=he" aria-label="Switch language">עברית</a>
+      <a class="langtoggle" href="he.html" aria-label="Switch language">עברית</a>
       <a href="../#contact" class="btn btn--sm btn--primary" data-en="Let&#x27;s talk" data-he="דברו איתנו">Let&#x27;s talk</a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -59,6 +60,12 @@
 </header>
 
 <p class="crumbs"><a href="../">D Consulting</a> <span>/</span> <a href="./" data-en="Insights" data-he="תובנות">Insights</a></p>
+<script>
+if (new URLSearchParams(location.search).get('lang') === 'he') {
+  var q = new URLSearchParams(location.search); q.delete('lang'); q = q.toString();
+  location.replace('he.html' + (q ? '?' + q : '') + location.hash);
+}
+</script>
 <main class="section">
   <div class="container">
   <section class="bloglang" data-lang="en">
@@ -118,120 +125,15 @@
       </article>
     </div>
   </section>
-  <section class="bloglang" data-lang="he" hidden>
-    <div class="section__head section__head--center">
-      <p class="kicker">תובנות</p>
-      <h1 class="h2">מהשטח של עולם האירוח וערוצי המכירה.</h1>
-      <p class="section__sub">מה שאנחנו רואים בשוק, בערוצים ובנתונים, למי שמנהל נכסים בפועל.</p>
-    </div>
-    <div class="blogsub">
-    <form class="subform" id="sf-index-he" action="https://script.google.com/macros/s/AKfycbw1tjFNa6dotgBkJpKJhEc2YiJhmEP4S5d2hs0eMZj7iPAMEdsbx7KnRgFQcQfiSDDGhQ/exec" method="post" data-subscribe data-slug="(index)">
-      <p class="subform__lead">ניתוח חדש במייל, בערך פעם בשבועיים.</p>
-      <div class="subform__row">
-        <label class="vh" for="sf-index-he-email">כתובת המייל שלכם</label>
-        <input class="subform__input" id="sf-index-he-email" name="email" type="email" autocomplete="email" required placeholder="כתובת המייל שלכם">
-        <button class="btn btn--primary subform__btn" type="submit">הרשמה לעדכונים</button>
-      </div>
-      <input type="hidden" name="lang" value="he">
-      <input type="hidden" name="page" value="https://dconsult.me/blog/">
-      <input type="hidden" name="consent_version" value="he-1">
-      <input type="hidden" name="redirect" value="1">
-      <div class="vh" aria-hidden="true"><label>השאירו את השדה הזה ריק <input type="text" name="hp" value="" tabindex="-1" autocomplete="off"></label></div>
-      <p class="subform__consent">אין חובה להירשם, אבל בלי כתובת מייל לא תקבלו את העדכונים. בערך פעם בשבועיים יגיע אליכם פוסט חדש, ומדי פעם גם פרסומת לשירותים של D Consulting. את הרשימה מנהל איתי גל, ואפשר לפנות אליו בכתובת itai@dconsult.me. הרשימה נשמרת אצל Resend בארה"ב, ותיעוד ההסכמה נשמר אצל Google. אתם זכאים לעיין בפרטים שלכם ולבקש לתקן אותם, ובכל מייל יש קישור להסרה מהרשימה. שאר הפרטים ב<a href="../privacy.html?lang=he#email-updates-he">מדיניות הפרטיות</a>.</p>
-      <p class="subform__status" role="status" aria-live="polite"></p>
-    </form>
-    </div>
-    <div class="pgrid">
-      <article class="pcard">
-        <a class="pcard__link" href="sponsored-discount-he.html">
-          <img class="pcard__img" src="../assets/blog/sponsored-discount-he.webp" alt="" width="1200" height="630" loading="lazy">
-          <div class="pcard__body">
-            <p class="pcard__meta"><time datetime="2026-11-11">11 בנובמבר 2026</time> · 6 דק&#x27; קריאה</p>
-            <h2 class="pcard__title">את ההנחה הזאת Booking.com מממנת. כדאי לכם לספור אותה בכל זאת</h2>
-            <p class="pcard__excerpt">כש-Booking.com מוזילה את החדר שלכם מכספה, אתם מקבלים את מלוא הסכום, ולכן קל לא לבדוק את זה אף פעם. רשות התחרות ביוון רואה באותה הנחה חלק מתיק של ניצול לרעה של מעמד דומיננטי, ו-Booking.com הציעה להראות למלונות שם כמה פעמים זה קורה. ככה זה עובד, וזה מה שכדאי לבקש.</p>
-            <div class="post__tags"><span class="ptag">ניהול ערוצי מכירה</span><span class="ptag">Booking.com</span><span class="ptag">מחיר זהה</span><span class="ptag">יוון</span></div>
-          </div>
-        </a>
-      </article>      <article class="pcard">
-        <a class="pcard__link" href="parity-split-he.html">
-          <img class="pcard__img" src="../assets/blog/parity-split-he.webp" alt="" width="1200" height="630" loading="lazy">
-          <div class="pcard__body">
-            <p class="pcard__meta"><time datetime="2026-10-14">14 באוקטובר 2026</time> · 5 דק&#x27; קריאה</p>
-            <h2 class="pcard__title">המחיר הזהה לא נעלם. הוא התפצל.</h2>
-            <p class="pcard__excerpt">כותרת מאירופה נשמעה בסתיו הזה כמו סוף המחיר הזהה. קראתי את החוזים שמאחוריה. למלון באתונה, ב-Booking.com, זה כמעט נכון. למלון בתל אביב, ולפי רוב החוזים של Expedia שקראתי, זה לא. מה כתוב במסמכים, ומה עדיין אפשר לעשות.</p>
-            <div class="post__tags"><span class="ptag">ניהול ערוצי מכירה</span><span class="ptag">מחיר זהה</span><span class="ptag">Booking.com</span><span class="ptag">Expedia</span></div>
-          </div>
-        </a>
-      </article>      <article class="pcard">
-        <a class="pcard__link" href="direct-is-a-different-guest-he.html">
-          
-          <div class="pcard__body">
-            <p class="pcard__meta"><time datetime="2026-07-21">21 ביולי 2026</time> · 3 דק&#x27; קריאה</p>
-            <h2 class="pcard__title">האורח הישיר שלכם הוא לא האורח של ה-OTA</h2>
-            <p class="pcard__excerpt">רוב מקומות האירוח מתייחסים להזמנה ישירה כאל &quot;אותה הזמנה, פחות עמלה&quot;. המסגור הזה עולה כסף, כי שני האורחים מתנהגים אחרת הרבה לפני רגע ההזמנה.</p>
-            <div class="post__tags"><span class="ptag">הזמנות ישירות</span><span class="ptag">ניהול ערוצי מכירה</span><span class="ptag">ניהול תשואה</span></div>
-          </div>
-        </a>
-      </article>
-    </div>
-  </section>
   </div>
 </main>
 <script>
-(function(){
-  /* the address alone decides the language, never an earlier visit */
-  var saved = new URLSearchParams(location.search).get('lang') === 'he' ? 'he' : 'en';
-  function apply(l){
-    var he = (l === 'he');
-    document.documentElement.setAttribute('lang', l);
-    document.documentElement.setAttribute('dir', he ? 'rtl' : 'ltr');
-    [].forEach.call(document.querySelectorAll('.bloglang'), function (s) {
-      s.hidden = (s.getAttribute('data-lang') !== l);
-    });
-    /* blocks that carry markup (the cookie banner text), one per language */
-    [].forEach.call(document.querySelectorAll('[data-langblock]'), function (s) {
-      s.hidden = (s.getAttribute('data-langblock') !== l);
-    });
-    /* nav + breadcrumb + banner button labels */
-    [].forEach.call(document.querySelectorAll('[data-en][data-he]'), function (a) {
-      var t = a.getAttribute(he ? 'data-he' : 'data-en');
-      if (t) a.textContent = t;
-    });
-    /* keep the language when heading back to the main site. Only links to the
-       home page itself (../ with an optional ?lang=he and #section) are
-       rewritten; ../privacy.html, ../jobs/ and ../about/ keep their paths. */
-    [].forEach.call(document.querySelectorAll('a[href^="../"]'), function (a) {
-      var h = a.getAttribute('href');
-      var m = h.match(/^\.\.\/(\?lang=he|he\/)?(#.*)?$/);
-      if (m) { a.setAttribute('href', '../' + (he ? 'he/' : '') + (m[2] || '')); return; }
-      if (h === '../qa/' || h === '../qa/he.html') { a.setAttribute('href', he ? '../qa/he.html' : '../qa/'); return; }
-      if (h.indexOf('../jobs/analyst/') === 0) a.setAttribute('href', he ? '../jobs/analyst/' : '../jobs/analyst/en.html');
-    });
-    [].forEach.call(document.querySelectorAll('a[href="./"]:not(.langtoggle), a[href="./?lang=he"]'), function (a) {
-      a.setAttribute('href', he ? './?lang=he' : './');
-    });
-    [].forEach.call(document.querySelectorAll('a.js-privacy'), function (a) {
-      a.setAttribute('href', he ? '../privacy.html?lang=he' : '../privacy.html');
-    });
-    var sw = document.querySelector('.langtoggle');
-    if (sw) { sw.textContent = he ? 'English' : 'עברית'; sw.setAttribute('href', he ? './' : '?lang=he'); }
-    try { localStorage.setItem('dc_lang', l); } catch (e) {}
-  }
-  apply(saved);
-  /* the footer and the cookie banner come after this script in the page, so
-     apply again once they exist (apply is idempotent) */
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { apply(saved); });
-  var sw = document.querySelector('.langtoggle');
-  if (sw) sw.addEventListener('click', function (e) {
-    e.preventDefault();
-    saved = document.documentElement.getAttribute('lang') === 'he' ? 'en' : 'he';
-    apply(saved);
-    var q = new URLSearchParams(location.search);          /* refresh, share and Back keep the choice */
-    if (saved === 'he') q.set('lang', 'he'); else q.delete('lang');
-    q = q.toString();
-    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
-  });
-})();
+try { localStorage.setItem('dc_lang', 'en'); } catch (e) {}
+/* a campaign address keeps its source when the reader switches language */
+(function (a) {
+  var q = new URLSearchParams(location.search); q.delete('lang'); q = q.toString();
+  if (a && q) a.href += '?' + q;
+})(document.querySelector('.langtoggle'));
 </script>
 <script type="application/ld+json">
 {
@@ -241,10 +143,7 @@
  "name": "D Consulting Insights",
  "description": "What we're seeing in the market, in the channels and in the data. Written for people who run properties.",
  "url": "https://dconsult.me/blog/",
- "inLanguage": [
-  "en",
-  "he"
- ],
+ "inLanguage": "en",
  "publisher": {
   "@type": "Organization",
   "@id": "https://dconsult.me/#org",
@@ -261,13 +160,6 @@
   },
   {
    "@type": "BlogPosting",
-   "headline": "את ההנחה הזאת Booking.com מממנת. כדאי לכם לספור אותה בכל זאת",
-   "url": "https://dconsult.me/blog/sponsored-discount-he.html",
-   "datePublished": "2026-11-11",
-   "inLanguage": "he"
-  },
-  {
-   "@type": "BlogPosting",
    "headline": "Rate parity did not end. It split.",
    "url": "https://dconsult.me/blog/parity-split.html",
    "datePublished": "2026-10-14",
@@ -275,24 +167,10 @@
   },
   {
    "@type": "BlogPosting",
-   "headline": "המחיר הזהה לא נעלם. הוא התפצל.",
-   "url": "https://dconsult.me/blog/parity-split-he.html",
-   "datePublished": "2026-10-14",
-   "inLanguage": "he"
-  },
-  {
-   "@type": "BlogPosting",
    "headline": "Your direct guest is not your OTA guest",
    "url": "https://dconsult.me/blog/direct-is-a-different-guest.html",
    "datePublished": "2026-07-21",
    "inLanguage": "en"
-  },
-  {
-   "@type": "BlogPosting",
-   "headline": "האורח הישיר שלכם הוא לא האורח של ה-OTA",
-   "url": "https://dconsult.me/blog/direct-is-a-different-guest-he.html",
-   "datePublished": "2026-07-21",
-   "inLanguage": "he"
   }
  ]
 }
@@ -321,10 +199,10 @@
 
 <div class="consent" id="consent" role="dialog" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
-    <p class="consent__text"><span data-langblock="en">We use analytics cookies to understand how this site is used. No advertising, no data selling. See our <a href="../privacy.html?lang=en">privacy policy</a>.</span><span data-langblock="he" hidden>אנחנו משתמשים בעוגיות אנליטיקס כדי להבין איך משתמשים באתר. בלי פרסום ובלי מכירת מידע. ראו את <a href="../privacy.html?lang=he">מדיניות הפרטיות</a>.</span></p>
+    <p class="consent__text">We use analytics cookies to understand how this site is used. No advertising, no data selling. See our <a href="../privacy.html?lang=en">privacy policy</a>.</p>
     <div class="consent__actions">
-      <button class="consent__btn" id="consentNo" type="button" data-en="Decline" data-he="דחייה">Decline</button>
-      <button class="consent__btn consent__btn--yes" id="consentYes" type="button" data-en="Accept" data-he="אישור">Accept</button>
+      <button class="consent__btn" id="consentNo" type="button">Decline</button>
+      <button class="consent__btn consent__btn--yes" id="consentYes" type="button">Accept</button>
     </div>
   </div>
 </div>
