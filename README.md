@@ -19,7 +19,7 @@ node serve.js   # → http://localhost:8129
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Crawler-facing. `sitemap.xml` and `llms.txt` are generated — edit `build.py`, not them |
 | `_config.yml` | **Do not delete.** Stops Jekyll publishing the sources: without it, every post is republished at `/blog/posts/*.html` as a duplicate with its own self-referencing canonical, and `README.md`, `serve.js` and `build.py` are served verbatim. Its own header explains why. |
 | `.github/workflows/site-checks.yml` | Runs the build on every push, so the indexing guards actually fire and the generated files cannot drift from their sources |
-| `assets/og.jpg` | Social-share (Open Graph) image |
+| `assets/share-en.jpg`, `assets/share-he.jpg` | Social-share (Open Graph) images. `assets/og.jpg` is the old address, kept with the new English picture |
 | `CNAME` | Custom domain for GitHub Pages |
 
 ## Notes
