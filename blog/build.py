@@ -419,7 +419,7 @@ def read_posts():
 def head(title, desc, lang, canonical, image="", alts=None, switch=None,
          hreflang_note=None, image_alt="", body_attrs="", insights_href="./", crumb=None):
     rtl = ' dir="rtl"' if lang == "he" else ' dir="ltr"'
-    og_img = f"{SITE}/{image}" if image else f"{SITE}/assets/og.jpg"
+    og_img = f"{SITE}/{image}" if image else f"{SITE}/assets/share-{lang}.jpg"
     og_alt = (f'\n<meta property="og:image:alt" content="{html.escape(image_alt)}">'
               f'\n<meta name="twitter:image:alt" content="{html.escape(image_alt)}">'
               if image and image_alt else "")
@@ -698,7 +698,7 @@ def build_article(p, alts=None):
         "datePublished": p["date"],
         "dateModified": p["lastmod"],
         "inLanguage": lang,
-        "image": [f"{SITE}/{p['image']}" if p["image"] else f"{SITE}/assets/og.jpg"],
+        "image": [f"{SITE}/{p['image']}" if p["image"] else f"{SITE}/assets/share-{p['lang']}.jpg"],
         "keywords": ", ".join(p["tags"]),
         "articleSection": p["tags"][0] if p["tags"] else "Hotels",
         "wordCount": p["words"],
@@ -1252,6 +1252,7 @@ def build_home_he(posts=()):
         raise SystemExit("he/index.html: expected 3 booking links in index.html")
     out = out.replace(BOOKING["en"], BOOKING["he"])
     out = out.replace('href="blog/"', 'href="blog/?lang=he"')
+    out = out.replace("assets/share-en.jpg", "assets/share-he.jpg")
     out = out.replace('href="qa/"', 'href="qa/he.html"')
     out = out.replace('href="independent-hotels/"', 'href="independent-hotels/he.html"')
     if posts:
