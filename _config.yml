@@ -31,6 +31,7 @@ exclude:
   - serve.js
   - blog/build.py
   - blog/landing.py
+  - blog/parity.py
   - blog/posts
   # the Q&A sources (blog/build.py renders qa/index.html and qa/he.html from them);
   # without this Jekyll would publish each as a second, default-theme copy of the Q&A

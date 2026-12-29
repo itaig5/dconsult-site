@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel rate parity: finding price gaps between channels | D Consulting</title>
+<meta name="description" content="The same room at different prices on your website, Booking.com, Expedia and other sites: where the gaps come from, who can close them, and how we work on them with you.">
+<link rel="canonical" href="https://dconsult.me/rate-parity/">
+<link rel="alternate" hreflang="en" href="https://dconsult.me/rate-parity/">
+<link rel="alternate" hreflang="he" href="https://dconsult.me/rate-parity/he.html">
+<link rel="alternate" hreflang="x-default" href="https://dconsult.me/rate-parity/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hotel rate parity: finding price gaps between channels | D Consulting">
+<meta property="og:description" content="The same room at different prices on your website, Booking.com, Expedia and other sites: where the gaps come from, who can close them, and how we work on them with you.">
+<meta property="og:url" content="https://dconsult.me/rate-parity/">
+<meta property="og:image" content="https://dconsult.me/assets/share-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="D Consulting Insights" href="https://dconsult.me/blog/feed.xml">
+<link rel="icon" type="image/png" href="../assets/icon-512.png">
+<!-- Google Analytics 4: deliberately NOT loaded here. ../extras.js injects it
+     only after the visitor accepts analytics cookies (GDPR), exactly like the
+     homepage's script.js, and with the same stored choice. -->
+<script>
+  window.DC_GA_ID = "G-7FGVV9022J";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=5d872e89b6">
+<link rel="stylesheet" href="../extras.css?v=aa2a2070b5">
+</head>
+<body class="subpage" data-post="(rate-parity)">
+
+<!-- full site nav, so the reader never feels they have left the site -->
+<header class="nav scrolled" id="nav">
+  <div class="container nav__inner">
+    <a href="../" class="brand" aria-label="D Consulting home">
+      <img class="brand__logo brand__logo--light" src="../assets/logo-light.png" alt="D Consulting" width="465" height="140">
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="../#about" data-en="About" data-he="אודות">About</a>
+      <a href="../#services" data-en="Services" data-he="שירותים">Services</a>
+      <a href="../#platform" data-en="Platform" data-he="הפלטפורמה">Platform</a>
+      <a href="../#approach" data-en="Approach" data-he="הגישה">Approach</a>
+      <a href="../blog/" data-en="Insights" data-he="תובנות">Insights</a>
+      <a href="../jobs/analyst/en.html" data-en="Careers" data-he="דרושים">Careers</a>
+      <a href="../#contact" data-en="Contact" data-he="צור קשר">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="langtoggle" href="he.html" aria-label="Switch language">עברית</a>
+      <a href="../#contact" class="btn btn--sm btn--primary" data-en="Let&#x27;s talk" data-he="דברו איתנו">Let&#x27;s talk</a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<p class="crumbs"><a href="../">D Consulting</a> <span>/</span> <a href="./">Rate parity</a></p>
+<main class="lp">
+  <section class="lp__top">
+    <div class="container lp__grid">
+      <div class="lp__copy">
+        <h1 class="lp__title">The same room, <span class="lp__part">a different price on every channel</span></h1>
+        <p class="lp__lead">A guest compares your website with Booking.com, Expedia and other sites, and finds different prices for the same night. We find where each gap comes from, and work with you to close the ones that can be closed.</p>
+        <div class="lp__cta"><a class="btn btn--primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ00owk08ohynjGpipKstRH7MKdWBj4nge05CZGMgFxUbL087CIohOILfeATSpR4E3OKpjcwBUFk?hl=en" target="_blank" rel="noopener" data-cta="booking">Book a consultation</a><span class="lp__note">30 minutes, no commitment.</span></div>
+      </div>
+      <figure class="lp__signs gap">
+        <h2 class="lp__signs-h">One room, one night</h2>
+        <p class="gap__axis" aria-hidden="true"><span>Cheaper</span><span>More expensive</span></p>
+        <ul>
+          <li class="gap__row gap__row--base"><span class="gap__name">Your website<span class="lp__sr">:  </span></span><span class="gap__track" aria-hidden="true"><i style="inset-inline-start:72%"></i></span><span class="gap__why">The price you set</span></li>
+          <li class="gap__row gap__row--gap"><span class="gap__name">Booking site A<span class="lp__sr">: Cheaper than your website. </span></span><span class="gap__track" aria-hidden="true"><i style="inset-inline-start:48%"></i></span><span class="gap__why">A discount for mobile users</span></li>
+          <li class="gap__row gap__row--terms"><span class="gap__name">Booking site B<span class="lp__sr">:  </span></span><span class="gap__track" aria-hidden="true"><i style="inset-inline-start:72%"></i></span><span class="gap__why">Same price, but no free cancellation</span></li>
+          <li class="gap__row gap__row--gap"><span class="gap__name">A site you don&#x27;t work with<span class="lp__sr">: Much cheaper than your website. </span></span><span class="gap__track" aria-hidden="true"><i style="inset-inline-start:20%"></i></span><span class="gap__why">A rate you gave a wholesaler</span></li>
+        </ul>
+        <figcaption class="gap__note">Illustration, not a real hotel&#x27;s prices.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="h2 lp__h2">Where price gaps come from</h2>
+      <p class="lp__lead">Not every gap is a mistake, and not every gap can be closed by you. The first question is who controls it.</p>
+      <div class="whos">
+        <div class="who"><h3 class="who__h">You control it</h3><dl><div><dt>Promotions that add up</dt><dd>A mobile, member or seasonal discount runs on one channel only, or on top of another discount.</dd></div><div><dt>A price changed by hand</dt><dd>Someone updated one channel directly, and the others kept the old price.</dd></div><div><dt>Terms that differ</dt><dd>The price is the same, but one channel includes breakfast or free cancellation and the other does not.</dd></div></dl></div>
+        <div class="who"><h3 class="who__h">The channel controls it</h3><dl><div><dt>A discount the channel pays for</dt><dd>The booking site lowers the price the guest sees out of its own commission or budget. In some countries, check whether you opted in.</dd></div><div><dt>A different display</dt><dd>One site shows the price with taxes and another without, or converts it at a different exchange rate.</dd></div></dl></div>
+        <div class="who"><h3 class="who__h">Someone else controls it</h3><dl><div><dt>A wholesaler&#x27;s rate sold to the public</dt><dd>A price you gave for packages or agents turns up on a site you have no contract with. This is settled with the wholesaler.</dd></div></dl></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2 class="h2 cases__h2">How we work on it</h2>
+      <ul class="lp__work">
+        <li class="lp__row"><p class="lp__when">Compare</p><h3 class="lp__what">The same stay on every channel</h3><p class="lp__how">The same room, dates, number of guests and cancellation terms, on a computer and on a phone. Otherwise the comparison is misleading.</p></li>
+        <li class="lp__row"><p class="lp__when">Trace</p><h3 class="lp__what">The source of each gap</h3><p class="lp__how">We check the promotions, the rate plans and the channel manager to see where the price changed.</p></li>
+        <li class="lp__row"><p class="lp__when">Fix</p><h3 class="lp__what">What can be fixed</h3><p class="lp__how">We correct the setup together with you, and contact the booking site when the gap is on its side.</p></li>
+        <li class="lp__row"><p class="lp__when">Recheck</p><h3 class="lp__what">The same stay again</h3><p class="lp__how">We run the same comparison after the change, to see that the gap has closed and no new one has opened.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="h2 lp__h2">Can your own website be cheaper?</h2>
+      <p class="lp__lead">That depends on the platform, the country and the contract you signed.</p>
+      <dl class="law">
+        <div><dt>Booking.com in the European Economic Area and Switzerland</dt><dd>No equal-price requirement. Your website may be cheaper than Booking.com, as long as the prices you give Booking.com are not inflated.</dd></div>
+        <div><dt>Booking.com in Israel and the UK</dt><dd>Your public website and app may not be cheaper than Booking.com, or offer better terms.</dd></div>
+        <div><dt>Expedia</dt><dd>Most of the contract versions we read still require the price and terms on Expedia to be at least as good as the public ones on your website. This applies in Europe and Israel too, unless your local law says otherwise.</dd></div>
+      </dl>
+      <p class="law__src">Based on contract terms we read in October 2026. This is not legal advice: check your own contract and local law. Other countries have <a href="../qa/#wide-narrow-parity">different rules</a>. More in <a href="../blog/parity-split.html">the article on rate parity</a> and in the <a href="../qa/#parity-israel">Q&amp;A</a>.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container lp__start">
+      <div>
+        <h2 class="h2">It starts with a 30-minute call</h2>
+        <p class="lp__lead">We&#x27;ll look at your current sales channels and identify <span class="lp__nw">2-3</span> revenue opportunities. If we&#x27;re a good fit, we&#x27;ll recommend a next step.</p>
+        <a class="btn btn--primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ00owk08ohynjGpipKstRH7MKdWBj4nge05CZGMgFxUbL087CIohOILfeATSpR4E3OKpjcwBUFk?hl=en" target="_blank" rel="noopener" data-cta="booking">Book a consultation</a>
+      </div>
+      <div class="lp__fee">
+        <h3 class="lp__what">Part of ongoing work</h3>
+        <p class="lp__how">We work on price gaps as part of managing your prices and sales channels.</p>
+        <h3 class="lp__what lp__what--next">How the fee is set</h3>
+        <p class="lp__how">You pay monthly: a fixed fee, a fee tied to results, or a combination of the two. It depends on the size of the property and the scope of work, and you receive it in a written proposal.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "@id": "https://dconsult.me/rate-parity/#service",
+ "name": "Hotel rate parity: finding price gaps between channels",
+ "description": "The same room at different prices on your website, Booking.com, Expedia and other sites: where the gaps come from, who can close them, and how we work on them with you.",
+ "url": "https://dconsult.me/rate-parity/",
+ "provider": {
+  "@type": "Organization",
+  "@id": "https://dconsult.me/#org",
+  "name": "D Consulting",
+  "url": "https://dconsult.me/"
+ }
+}
+</script>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <img class="footer__logo" src="../assets/logo-dark.png" alt="D Consulting" width="465" height="140" loading="lazy">
+      <p class="footer__tag">Developing innovative strategies &middot; Achieving success</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="../#about">About</a>
+      <a href="../#services">Services</a>
+      <a href="../#platform">Platform</a>
+      <a href="../blog/">Insights</a>
+      <a href="../qa/">Q&amp;A</a>
+      <a href="../jobs/analyst/en.html">Careers</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="container footer__bottom">
+    <span>&copy; <span id="year">2026</span> D Consulting.</span>
+    <a class="footer__privacy js-privacy" href="../privacy.html" data-en="Privacy" data-he="מדיניות פרטיות">Privacy</a>
+  </div>
+</footer>
+
+<div class="consent" id="consent" role="dialog" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__text">We use analytics cookies to understand how this site is used. No advertising, no data selling. See our <a href="../privacy.html?lang=en">privacy policy</a>.</p>
+    <div class="consent__actions">
+      <button class="consent__btn" id="consentNo" type="button">Decline</button>
+      <button class="consent__btn consent__btn--yes" id="consentYes" type="button">Accept</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function () {
+  var b = document.getElementById('hamburger'), l = document.getElementById('navLinks');
+  if (!b || !l) return;
+  function close() { l.classList.remove('open'); b.classList.remove('active'); b.setAttribute('aria-expanded', 'false'); }
+  b.addEventListener('click', function () {
+    var o = l.classList.toggle('open');
+    b.classList.toggle('active', o);
+    b.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
+  [].forEach.call(l.querySelectorAll('a'), function (a) { a.addEventListener('click', close); });
+})();
+</script>
+<script src="../extras.js?v=9fd74a5434"></script>
+<script>if (window.DC) DC.initConsent();</script>
+</body>
+</html>

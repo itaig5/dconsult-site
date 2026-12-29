@@ -45,6 +45,7 @@ from urllib.parse import quote
 
 import check_links
 import landing
+import parity
 
 try:
     import markdown as md_lib
@@ -159,6 +160,8 @@ UI = {
         "qa_ask_lead": "A 30-minute introductory conversation about your question and your property.",
         "indep_q": "Run an independent hotel without a revenue manager?",
         "indep_a": "See how we work with hotels like yours",
+        "parity_q": "Is your room sold at a different price on every channel?",
+        "parity_a": "See how we work on price gaps",
         "qa_ask_contact": "Book a consultation",
         "qa_related": "Related articles",
         # the fixed asks block (P2-16, P2-13, P2-8; playbook 7)
@@ -212,6 +215,8 @@ UI = {
         "qa_ask_lead": "שיחת היכרות של 30 דקות על השאלה שלכם ועל הנכס שלכם.",
         "indep_q": "מנהלים מלון עצמאי בלי מנהל תשואה?",
         "indep_a": "ראו איך אנחנו עובדים עם מלונות כאלה",
+        "parity_q": "החדר שלכם נמכר במחיר אחר בכל ערוץ?",
+        "parity_a": "ראו איך אנחנו מטפלים בפערי מחירים",
         "qa_ask_contact": "קבעו שיחת ייעוץ",
         "qa_related": "מאמרים בנושא",
         "asks_h": "רוצים לבדוק את זה בנכס שלכם?",
@@ -654,7 +659,10 @@ def asks_block(p, url):
     btns = f"{wa_btn}\n        {mail_btn}" if lang == "he" else f"{mail_btn}\n        {wa_btn}"
     btns += (f'\n        <a class="btn btn--line" href="{BOOKING[lang]}" target="_blank" rel="noopener" '
              f'data-cta="booking">{html.escape(u["qa_ask_contact"])}</a>')
-    indep = "../independent-hotels/he.html" if lang == "he" else "../independent-hotels/"
+    # the posts on prices between channels point to the page on price gaps, the others to independent hotels
+    key, page = (("parity", parity.SLUG) if p["base"] in ("parity-split", "sponsored-discount")
+                 else ("indep", landing.SLUG))
+    more = f"../{page}/he.html" if lang == "he" else f"../{page}/"
     form = subscribe_form(lang, url, p["base"], "post", u["sub_lead_post"])
     return f"""<section class="asks" aria-labelledby="asks-title">
       <h2 class="asks__title" id="asks-title">{html.escape(u['asks_h'])}</h2>
@@ -662,7 +670,7 @@ def asks_block(p, url):
       <div class="asks__btns">
         {btns}
       </div>
-      <p class="asks__indep">{html.escape(u['indep_q'])} <a href="{indep}">{html.escape(u['indep_a'])}</a>.</p>
+      <p class="asks__indep">{html.escape(u[key + '_q'])} <a href="{more}">{html.escape(u[key + '_a'])}</a>.</p>
       <div class="asks__sub">
     {form}
       </div>
@@ -1255,6 +1263,7 @@ def build_home_he(posts=()):
     out = out.replace("assets/share-en.jpg", "assets/share-he.jpg")
     out = out.replace('href="qa/"', 'href="qa/he.html"')
     out = out.replace('href="independent-hotels/"', 'href="independent-hotels/he.html"')
+    out = out.replace('href="rate-parity/"', 'href="rate-parity/he.html"')
     if posts:
         check_home_insights(posts, src, he)
     out = re.sub(r'(<a class="ins__card" href="blog/[a-z0-9-]+)\.html"', r'\1-he.html"', out)
@@ -1304,10 +1313,11 @@ def build_sitemap(posts, by_base, blog_index_html, home_he_html=None, qa_pages=N
         if l in qa_pages:
             rows.append((QA_URL[l], lastmod_generated(QA_OUT[l], qa_pages[l]), "monthly", "0.8",
                          qa_alts if len(qa_alts) > 1 else []))
-    lp_url = {"en": f"{SITE}/{landing.SLUG}/", "he": f"{SITE}/{landing.SLUG}/he.html"}
-    for l, page in (lp_pages or {}).items():
-        rows.append((lp_url[l], lastmod_generated(landing.OUT[l], page), "monthly", "0.8",
-                     [("en", lp_url["en"]), ("he", lp_url["he"])]))
+    for mod, pages in (lp_pages or {}).items():
+        lp_url = {"en": f"{SITE}/{mod.SLUG}/", "he": f"{SITE}/{mod.SLUG}/he.html"}
+        for l, page in pages.items():
+            rows.append((lp_url[l], lastmod_generated(mod.OUT[l], page), "monthly", "0.8",
+                         [("en", lp_url["en"]), ("he", lp_url["he"])]))
     # The author pages have one real URL per language, so their pair is valid
     # hreflang. A page that is not on disk is not listed: a sitemap row for a
     # 404 is worse than no row.
@@ -1381,6 +1391,8 @@ Contact: itai@dconsult.me · +972-52-889-5995
   sync; delivered within 7 business days of receiving the content and access.
 - For independent hotels without a revenue manager: {SITE}/independent-hotels/
   (Hebrew: {SITE}/independent-hotels/he.html)
+- Price gaps between channels (rate parity): {SITE}/rate-parity/
+  (Hebrew: {SITE}/rate-parity/he.html)
 - First step: a short call. Contact by email, phone or WhatsApp (+972-52-889-5995), or the
   form at {SITE}/#contact
 
@@ -1581,10 +1593,12 @@ def main():
         out[QA_OUT[l]] = page
     with open(os.path.join(HERE, "..", "index.html"), encoding="utf-8") as fh:
         home_en = fh.read()
-    lp_pages = {l: stamp(landing.build(l, page, SITE, BOOKING, head, foot, ORG_ID))
-                for l, page in (("en", home_en), ("he", home_he))}
-    for l, page in lp_pages.items():
-        out[landing.OUT[l]] = page
+    lp_pages = {mod: {l: stamp(mod.build(l, page, SITE, BOOKING, head, foot, ORG_ID))
+                      for l, page in (("en", home_en), ("he", home_he))}
+                for mod in (landing, parity)}
+    for mod, pages in lp_pages.items():
+        for l, page in pages.items():
+            out[mod.OUT[l]] = page
     out[os.path.join("..", "sitemap.xml")] = build_sitemap(posts, by_base, blog_index, home_he, qa_pages, lp_pages)
     out[os.path.join("..", "llms.txt")] = build_llms(posts, qa)
 
