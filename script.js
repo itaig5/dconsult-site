@@ -408,6 +408,11 @@
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
       secs.forEach(function (s) { io.observe(s); });
+      /* back on the opening screen no menu item is the current one */
+      var hero = document.querySelector(".hero");
+      if (hero) new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) for (var id in map) map[id].classList.remove("active");
+      }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
     }
 
     /* cookie consent: GA4 loads only after an explicit "accept" */
