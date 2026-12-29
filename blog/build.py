@@ -256,6 +256,21 @@ def human_date(iso, lang):
     return f"{int(d)} ב{month} {y}" if lang == "he" else f"{int(d)} {month} {y}"
 
 
+def image_size(path):
+    """width and height of a PNG, so the browser keeps its place before it loads."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), path), "rb") as f:
+        head = f.read(24)
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return ""
+    return f' width="{int.from_bytes(head[16:20], "big")}" height="{int.from_bytes(head[20:24], "big")}"'
+
+
+def page_image(path):
+    """The lighter .webp copy made from the PNG, when there is one. Link previews keep the PNG."""
+    webp = re.sub(r"\.png$", ".webp", path)
+    return webp if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), webp)) else path
+
+
 def privacy_href(lang, prefix="../"):
     """The privacy text's email-updates section, in the page's language.
 
@@ -673,7 +688,7 @@ def build_article(p, alts=None):
     u = UI[lang]
     url = f"{SITE}/blog/{p['slug']}.html"
     tags = "".join(f'<span class="ptag">{html.escape(t)}</span>' for t in p["tags"])
-    hero = (f'<img class="post__hero" src="../{p["image"]}" alt="{html.escape(p["image_alt"])}">'
+    hero = (f'<img class="post__hero" src="../{page_image(p["image"])}" alt="{html.escape(p["image_alt"])}"{image_size(p["image"])} fetchpriority="high">'
             if p["image"] else "")
     doc = {
         "@context": "https://schema.org",
@@ -749,7 +764,7 @@ def build_index(posts):
         cards = "".join(
             f"""      <article class="pcard">
         <a class="pcard__link" href="{p['slug']}.html">
-          {f'<img class="pcard__img" src="../{p["image"]}" alt="" loading="lazy">' if p['image'] else ''}
+          {f'<img class="pcard__img" src="../{page_image(p["image"])}" alt=""{image_size(p["image"])} loading="lazy">' if p['image'] else ''}
           <div class="pcard__body">
             <p class="pcard__meta"><time datetime="{p['date']}">{human_date(p['date'], lang)}</time> · {p['minutes']} {html.escape(u['min'])}</p>
             <h2 class="pcard__title">{html.escape(p['title'])}</h2>

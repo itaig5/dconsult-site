@@ -431,7 +431,13 @@ html[dir="rtl"] .mock{direction:ltr;text-align:left}
   html[dir="rtl"] .nav__links.open{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.4)}
   /* the sliding panel is fixed (so it paints above static siblings) and would
      cover the hamburger — keep the controls on top so the menu can be closed */
-  .nav__links{z-index:1}
+  /* above the cookie message (200), which covered the last menu links. The auto margins centre the
+     links, and on a short screen the list starts at the top and scrolls */
+  .nav{z-index:210}
+  .nav__links{z-index:1;height:100dvh;overflow-y:auto;justify-content:flex-start}
+  .nav__links a:first-child{margin-top:auto}
+  .nav__links a:last-child{margin-bottom:auto}
+  body:has(.nav__links.open) .consent,body:has(.nav__links.open) .stickycta{visibility:hidden}
   .nav__actions{position:relative;z-index:2}
   .nav__links a{color:#fff!important;font-size:20px;padding:10px 0}
   .nav__links a::after{display:none}
@@ -558,7 +564,8 @@ html[dir="rtl"] .field input[type="email"],html[dir="rtl"] .field input[type="te
   .nav__links,html[dir="rtl"] .nav__links{box-shadow:none}
   .nav__links.open{box-shadow:-20px 0 60px rgba(0,0,0,.4)}
   html[dir="rtl"] .nav__links.open{box-shadow:20px 0 60px rgba(0,0,0,.4)}
-  .contact__list a{display:inline-flex;align-items:center;min-height:44px}
+  .contact__list a,.ins__all a,.footer__privacy{display:inline-flex;align-items:center;min-height:44px}
+  .ins__all{margin-top:10px}
 }
 @media (max-width:480px){
   .ins{grid-template-columns:1fr;gap:12px}
@@ -691,6 +698,7 @@ html[dir="rtl"] .field select{background-position:left 15px center;padding:11px 
 .contact__form .field input:not([type="checkbox"]),.contact__form .field select{height:50px;padding-block:0}
 .is-other .field__row .field:has(+ .field[hidden]){grid-column:1/-1}
 @media (max-width:420px){.contact__form{padding:22px 18px}.contact__form .field__row{grid-template-columns:1fr}.field--checks{gap:8px}.field label.check{padding:0 9px;gap:7px;font-size:14.5px;white-space:nowrap}}
+@media (max-width:350px){.field label.check{white-space:normal;line-height:1.2}}
 
 /* ---------- page for one kind of hotel (independent-hotels/) ---------- */
 .lp__top{padding:44px 0 88px}
