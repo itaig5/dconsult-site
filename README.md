@@ -23,5 +23,5 @@ node serve.js   # → http://localhost:8129
 | `CNAME` | Custom domain for GitHub Pages |
 
 ## Notes
-- Language: the address alone decides it. `/` is English and `/he/` is Hebrew; `/blog/` and `/privacy.html` are English unless the address carries `?lang=he`. `?lang=he` is **not** a separate page (same HTML, same canonical), so those URLs must never be declared as `hreflang` alternates; the build fails if they are. `localStorage` (`dc_lang`) is only a hint for the language of `404.html`.
+- Language: the address alone decides it. `/` is English and `/he/` is Hebrew; `/blog/` is English and `/blog/he.html` is Hebrew (an old `/blog/?lang=he` link is sent there); `/privacy.html` is English unless the address carries `?lang=he`. `?lang=he` is **not** a separate page (same HTML, same canonical), so those URLs must never be declared as `hreflang` alternates; the build fails if they are. `localStorage` (`dc_lang`) is only a hint for the language of `404.html`.
 - Contact form posts to **Formspree** if a form ID is set on `#contactForm[data-formspree]`; otherwise it falls back to opening the visitor's email client.

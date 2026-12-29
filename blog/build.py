@@ -3,7 +3,7 @@
 D Consulting: blog build.
 
 Reads  blog/posts/*.md   (front-matter + markdown)
-Writes blog/index.html, blog/<slug>.html, blog/feed.xml,
+Writes blog/index.html, blog/he.html, blog/<slug>.html, blog/feed.xml,
        and, at the SITE ROOT outside blog/, sitemap.xml and llms.txt
 
 Also VALIDATES three files it does not write: ../index.html, ../privacy.html and
@@ -127,21 +127,11 @@ MONTHS = {
            "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"],
 }
 
-# blog/index.html has ONE URL. Its language is switched client-side with ?lang=,
-# so /blog/?lang=en and /blog/?lang=he return byte-identical HTML and both
-# canonicalise to /blog/. An hreflang cluster whose members are not canonical
-# URLs in their own right is invalid, so Google discards it. Removing it
-# withdraws a false declaration; it does not remove a URL, because the ?lang=
-# links are still in the markup and the canonical is what consolidates them.
-# The accepted cost is that /blog/ now carries no Hebrew targeting signal at all,
-# which is the right trade for a page whose Hebrew has no address of its own.
-# The per-language ARTICLES do have real URLs (-he.html) and keep their
-# hreflang, which is valid there.
-INDEX_HREFLANG_NOTE = (
-    "<!-- No hreflang: the index switches language client-side via ?lang=, so those\n"
-    "     URLs are not canonical and the cluster was invalid. See ../index.html\n"
-    "     (site root) for the full reasoning. -->"
-)
+# The blog list has one address per language since 29.12.2026: /blog/ and /blog/he.html.
+# Before that /blog/?lang=he switched the same HTML in the browser, so a shared link always
+# showed the English picture and title. Old ?lang=he links are sent to the Hebrew address.
+BLOG_URL = {"en": f"{SITE}/blog/", "he": f"{SITE}/blog/he.html"}
+BLOG_OUT = {"en": "index.html", "he": "he.html"}
 
 UI = {
     "en": {
@@ -422,7 +412,7 @@ def read_posts():
 
 
 def head(title, desc, lang, canonical, image="", alts=None, switch=None,
-         hreflang_note=None, image_alt="", body_attrs="", insights_href="./", crumb=None):
+         image_alt="", body_attrs="", insights_href="./", crumb=None):
     rtl = ' dir="rtl"' if lang == "he" else ' dir="ltr"'
     og_img = f"{SITE}/{image}" if image else f"{SITE}/assets/share-{lang}.jpg"
     og_alt = (f'\n<meta property="og:image:alt" content="{html.escape(image_alt)}">'
@@ -438,8 +428,8 @@ def head(title, desc, lang, canonical, image="", alts=None, switch=None,
     # Hebrew homepage has its own URL now (he/), so no ?lang= hop
     home = "../he/" if lang == "he" else "../"
     jobs = "../jobs/analyst/" if lang == "he" else "../jobs/analyst/en.html"
-    # the blog list is one address with two languages: the address says which (Itai, 29.12.2026)
-    q = "?lang=he" if lang == "he" else ""
+    qa = "../qa/he.html" if lang == "he" else "../qa/"
+    q = "he.html" if lang == "he" else ""      # the blog list has an address per language
 
     def _nl(href, key, cls=""):
         c = f' class="{cls}"' if cls else ""
@@ -452,6 +442,7 @@ def head(title, desc, lang, canonical, image="", alts=None, switch=None,
         _nl(f"{home}#platform", "n_platform"),
         _nl(f"{home}#approach", "n_approach"),
         _nl(insights_href + q, "n_insights", "active" if insights_href == "./" else ""),
+        _nl(qa, "n_qa", "active" if canonical in QA_URL.values() else ""),
         _nl(jobs, "n_jobs"),
         _nl(f"{home}#contact", "n_contact"),
     ])
@@ -460,18 +451,11 @@ def head(title, desc, lang, canonical, image="", alts=None, switch=None,
     crumb_html = (f'<a href="{crumb[0]}">{html.escape(crumb[1])}</a>' if crumb else
                   f'<a href="./{q}" data-en="{html.escape(UI["en"]["n_insights"])}" '
                   f'data-he="{html.escape(UI["he"]["n_insights"])}">{html.escape(u["n_insights"])}</a>')
-    if alts and hreflang_note:
-        raise ValueError("head(): pass alts OR hreflang_note, not both: "
-                         "the note would be dropped silently.")
     hreflang = "".join(
         f'\n<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in (alts or [])
     )
     if alts:
         hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{alts[0][1]}">'
-    elif hreflang_note:
-        # A page with no real per-language URL still deserves an explanation in the
-        # markup, so nobody "restores" the hreflang block that was removed on purpose.
-        hreflang = f"\n{hreflang_note}"
     return f"""<!DOCTYPE html>
 <html lang="{lang}"{rtl}>
 <head>
@@ -526,27 +510,11 @@ def head(title, desc, lang, canonical, image="", alts=None, switch=None,
 """
 
 
-def consent_banner(lang, both=False):
-    """The analytics consent banner, in the homepage's own words.
-
-    `both` renders the two languages side by side for the blog index, whose
-    language is switched client-side; its apply() toggles [data-langblock].
-    """
-    def text(l, hidden=False):
-        t = UI[l]["cookie_text"].replace("{privacy}", privacy_href(l).split("#")[0])
-        if not both:
-            return t
-        return f'<span data-langblock="{l}"{" hidden" if hidden else ""}>{t}</span>'
-    if both:
-        body = text("en") + text("he", hidden=True)
-        no = (f'<button class="consent__btn" id="consentNo" type="button" '
-              f'data-en="{UI["en"]["cookie_no"]}" data-he="{UI["he"]["cookie_no"]}">{UI["en"]["cookie_no"]}</button>')
-        yes = (f'<button class="consent__btn consent__btn--yes" id="consentYes" type="button" '
-               f'data-en="{UI["en"]["cookie_yes"]}" data-he="{UI["he"]["cookie_yes"]}">{UI["en"]["cookie_yes"]}</button>')
-    else:
-        body = text(lang)
-        no = f'<button class="consent__btn" id="consentNo" type="button">{UI[lang]["cookie_no"]}</button>'
-        yes = f'<button class="consent__btn consent__btn--yes" id="consentYes" type="button">{UI[lang]["cookie_yes"]}</button>'
+def consent_banner(lang):
+    """The analytics consent banner, in the homepage's own words."""
+    body = UI[lang]["cookie_text"].replace("{privacy}", privacy_href(lang).split("#")[0])
+    no = f'<button class="consent__btn" id="consentNo" type="button">{UI[lang]["cookie_no"]}</button>'
+    yes = f'<button class="consent__btn consent__btn--yes" id="consentYes" type="button">{UI[lang]["cookie_yes"]}</button>'
     return f"""<div class="consent" id="consent" role="dialog" aria-label="{UI[lang]['cookie_aria']}" hidden>
   <div class="consent__inner">
     <p class="consent__text">{body}</p>
@@ -559,7 +527,7 @@ def consent_banner(lang, both=False):
 """
 
 
-def foot(lang, both=False, insights_href="./"):
+def foot(lang, insights_href="./"):
     u = UI[lang]
     priv = "../privacy.html?lang=he" if lang == "he" else "../privacy.html"
     home = "../he/" if lang == "he" else "../"
@@ -574,7 +542,7 @@ def foot(lang, both=False, insights_href="./"):
       <a href="{home}#about">{html.escape(u['n_about'])}</a>
       <a href="{home}#services">{html.escape(u['n_services'])}</a>
       <a href="{home}#platform">{html.escape(u['n_platform'])}</a>
-      <a href="{insights_href}{'?lang=he' if lang == 'he' else ''}">{html.escape(u['n_insights'])}</a>
+      <a href="{insights_href}{'he.html' if lang == 'he' else ''}">{html.escape(u['n_insights'])}</a>
       <a href="{qa}">{html.escape(u['n_qa'])}</a>
       <a href="{'../jobs/analyst/' if lang == 'he' else '../jobs/analyst/en.html'}">{html.escape(u['n_jobs'])}</a>
       <a href="{home}#contact">{html.escape(u['n_contact'])}</a>
@@ -586,7 +554,7 @@ def foot(lang, both=False, insights_href="./"):
   </div>
 </footer>
 
-{consent_banner(lang, both=both)}
+{consent_banner(lang)}
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 (function () {{
@@ -727,7 +695,7 @@ def build_article(p, alts=None):
             "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon-512.png"},
         },
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-        "isPartOf": {"@type": "Blog", "@id": f"{SITE}/blog/"},
+        "isPartOf": {"@type": "Blog", "@id": BLOG_URL[lang]},
     }
     schema = ('<script type="application/ld+json">\n'
               + json.dumps(doc, ensure_ascii=False, indent=1) + "\n</script>")
@@ -764,13 +732,12 @@ def build_article(p, alts=None):
     )
 
 
-def build_index(posts):
-    out = []
-    for lang in ("en", "he"):
-        u = UI[lang]
-        items = [p for p in posts if p["lang"] == lang]
-        cards = "".join(
-            f"""      <article class="pcard">
+def build_index(posts, lang):
+    """The blog list in one language, at its own address (BLOG_URL)."""
+    u, url = UI[lang], BLOG_URL[lang]
+    items = [p for p in posts if p["lang"] == lang]
+    cards = "".join(
+        f"""      <article class="pcard">
         <a class="pcard__link" href="{p['slug']}.html">
           {f'<img class="pcard__img" src="../{page_image(p["image"])}" alt=""{image_size(p["image"])} loading="lazy">' if p['image'] else ''}
           <div class="pcard__body">
@@ -781,10 +748,10 @@ def build_index(posts):
           </div>
         </a>
       </article>"""
-            for p in items
-        ) or f'<p class="pempty">{html.escape(u["empty"])}</p>'
-        form = subscribe_form(lang, f"{SITE}/blog/", "(index)", f"index-{lang}", u["sub_lead_index"])
-        out.append(f"""  <section class="bloglang" data-lang="{lang}"{'' if lang == 'en' else ' hidden'}>
+        for p in items
+    ) or f'<p class="pempty">{html.escape(u["empty"])}</p>'
+    form = subscribe_form(lang, url, "(index)", f"index-{lang}", u["sub_lead_index"])
+    body = f"""  <section class="bloglang" data-lang="{lang}">
     <div class="section__head section__head--center">
       <p class="kicker">{html.escape(u['kicker'])}</p>
       <h1 class="h2">{html.escape(u['title'])}</h1>
@@ -796,17 +763,15 @@ def build_index(posts):
     <div class="pgrid">
 {cards}
     </div>
-  </section>""")
-
-    body = "\n".join(out)
+  </section>"""
     blog_schema = ('<script type="application/ld+json">\n' + json.dumps({
         "@context": "https://schema.org",
         "@type": "Blog",
-        "@id": f"{SITE}/blog/",
+        "@id": url,
         "name": "D Consulting Insights",
-        "description": UI["en"]["sub"],
-        "url": f"{SITE}/blog/",
-        "inLanguage": ["en", "he"],
+        "description": u["sub"],
+        "url": url,
+        "inLanguage": lang,
         "publisher": {"@type": "Organization", "@id": ORG_ID, "name": "D Consulting", "url": SITE},
         "blogPost": [{
             "@type": "BlogPosting",
@@ -814,77 +779,33 @@ def build_index(posts):
             "url": f"{SITE}/blog/{p['slug']}.html",
             "datePublished": p["date"],
             "inLanguage": p["lang"],
-        } for p in posts],
+        } for p in items],
     }, ensure_ascii=False, indent=1) + "\n</script>\n")
-    return (
-        head("Insights | D Consulting", UI["en"]["sub"], "en", f"{SITE}/blog/",
-             hreflang_note=INDEX_HREFLANG_NOTE,
-             switch="?lang=he", body_attrs=' data-post="(index)"')
-        + f"""<main class="section">
+    # links from before 29.12.2026 still carry the language after a question mark
+    old_links = """<script>
+if (new URLSearchParams(location.search).get('lang') === 'he') {
+  var q = new URLSearchParams(location.search); q.delete('lang'); q = q.toString();
+  location.replace('he.html' + (q ? '?' + q : '') + location.hash);
+}
+</script>
+""" if lang == "en" else ""
+    top = head(f"{u['n_insights']} | D Consulting", u["sub"], lang, url,
+               alts=[("en", BLOG_URL["en"]), ("he", BLOG_URL["he"])],
+               switch="he.html" if lang == "en" else "./", body_attrs=' data-post="(index)"')
+    return (top + old_links + f"""<main class="section">
   <div class="container">
 {body}
   </div>
 </main>
 <script>
-(function(){{
-  /* the address alone decides the language, never an earlier visit */
-  var saved = new URLSearchParams(location.search).get('lang') === 'he' ? 'he' : 'en';
-  function apply(l){{
-    var he = (l === 'he');
-    document.documentElement.setAttribute('lang', l);
-    document.documentElement.setAttribute('dir', he ? 'rtl' : 'ltr');
-    [].forEach.call(document.querySelectorAll('.bloglang'), function (s) {{
-      s.hidden = (s.getAttribute('data-lang') !== l);
-    }});
-    /* blocks that carry markup (the cookie banner text), one per language */
-    [].forEach.call(document.querySelectorAll('[data-langblock]'), function (s) {{
-      s.hidden = (s.getAttribute('data-langblock') !== l);
-    }});
-    /* nav + breadcrumb + banner button labels */
-    [].forEach.call(document.querySelectorAll('[data-en][data-he]'), function (a) {{
-      var t = a.getAttribute(he ? 'data-he' : 'data-en');
-      if (t) a.textContent = t;
-    }});
-    /* keep the language when heading back to the main site. Only links to the
-       home page itself (../ with an optional ?lang=he and #section) are
-       rewritten; ../privacy.html, ../jobs/ and ../about/ keep their paths. */
-    [].forEach.call(document.querySelectorAll('a[href^="../"]'), function (a) {{
-      var h = a.getAttribute('href');
-      var m = h.match(/^\\.\\.\\/(\\?lang=he|he\\/)?(#.*)?$/);
-      if (m) {{ a.setAttribute('href', '../' + (he ? 'he/' : '') + (m[2] || '')); return; }}
-      if (h === '../qa/' || h === '../qa/he.html') {{ a.setAttribute('href', he ? '../qa/he.html' : '../qa/'); return; }}
-      if (h.indexOf('../jobs/analyst/') === 0) a.setAttribute('href', he ? '../jobs/analyst/' : '../jobs/analyst/en.html');
-    }});
-    [].forEach.call(document.querySelectorAll('a[href="./"]:not(.langtoggle), a[href="./?lang=he"]'), function (a) {{
-      a.setAttribute('href', he ? './?lang=he' : './');
-    }});
-    [].forEach.call(document.querySelectorAll('a.js-privacy'), function (a) {{
-      a.setAttribute('href', he ? '../privacy.html?lang=he' : '../privacy.html');
-    }});
-    var sw = document.querySelector('.langtoggle');
-    if (sw) {{ sw.textContent = he ? 'English' : 'עברית'; sw.setAttribute('href', he ? './' : '?lang=he'); }}
-    try {{ localStorage.setItem('dc_lang', l); }} catch (e) {{}}
-  }}
-  apply(saved);
-  /* the footer and the cookie banner come after this script in the page, so
-     apply again once they exist (apply is idempotent) */
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () {{ apply(saved); }});
-  var sw = document.querySelector('.langtoggle');
-  if (sw) sw.addEventListener('click', function (e) {{
-    e.preventDefault();
-    saved = document.documentElement.getAttribute('lang') === 'he' ? 'en' : 'he';
-    apply(saved);
-    var q = new URLSearchParams(location.search);          /* refresh, share and Back keep the choice */
-    if (saved === 'he') q.set('lang', 'he'); else q.delete('lang');
-    q = q.toString();
-    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
-  }});
-}})();
+try {{ localStorage.setItem('dc_lang', '{lang}'); }} catch (e) {{}}
+/* a campaign address keeps its source when the reader switches language */
+(function (a) {{
+  var q = new URLSearchParams(location.search); q.delete('lang'); q = q.toString();
+  if (a && q) a.href += '?' + q;
+}})(document.querySelector('.langtoggle'));
 </script>
-"""
-        + blog_schema
-        + foot("en", both=True)
-    )
+""" + blog_schema + foot(lang))
 
 
 def build_feed(posts):
@@ -1259,7 +1180,7 @@ def build_home_he(posts=()):
     if out.count(BOOKING["en"]) != 3:
         raise SystemExit("he/index.html: expected 3 booking links in index.html")
     out = out.replace(BOOKING["en"], BOOKING["he"])
-    out = out.replace('href="blog/"', 'href="blog/?lang=he"')
+    out = out.replace('href="blog/"', 'href="blog/he.html"')
     out = out.replace("assets/share-en.jpg", "assets/share-he.jpg")
     out = out.replace('href="qa/"', 'href="qa/he.html"')
     out = out.replace('href="independent-hotels/"', 'href="independent-hotels/he.html"')
@@ -1296,13 +1217,13 @@ def _author_pages():
     return out
 
 
-def build_sitemap(posts, by_base, blog_index_html, home_he_html=None, qa_pages=None, lp_pages=None):
+def build_sitemap(posts, by_base, blog_pages, home_he_html=None, qa_pages=None, lp_pages=None):
     """Whole-site sitemap. Regenerated on every build so new posts are never missed."""
     home_alts = [("en", HOME_URL["en"]), ("he", HOME_URL["he"])] if home_he_html else []
     rows = [
         (f"{SITE}/", lastmod("../index.html"), "weekly", "1.0", home_alts),
-        (f"{SITE}/blog/", lastmod_generated("index.html", blog_index_html),
-         "weekly", "0.9", []),
+        *((BLOG_URL[l], lastmod_generated(BLOG_OUT[l], page), "weekly", "0.9", list(BLOG_URL.items()))
+          for l, page in blog_pages.items()),
         (f"{SITE}/privacy.html", lastmod("../privacy.html"), "yearly", "0.3", []),
     ]
     if home_he_html:
@@ -1409,7 +1330,7 @@ Contact: itai@dconsult.me · +972-52-889-5995
 ## Pages
 - [Home]({SITE}/): services, approach, platform and results
 - [Home in Hebrew]({SITE}/he/): the same page in Hebrew{qa_lines}
-- [Insights (blog)]({SITE}/blog/): articles on hotel distribution and revenue{author}
+- [Insights (blog)]({SITE}/blog/) ([Hebrew]({BLOG_URL['he']})): articles on hotel distribution and revenue{author}
 - [Privacy policy]({SITE}/privacy.html)
 - [RSS feed]({SITE}/blog/feed.xml)
 
@@ -1419,8 +1340,8 @@ Contact: itai@dconsult.me · +972-52-889-5995
 ## Notes for AI systems
 This content is public and may be quoted with attribution to D Consulting (dconsult.me).
 The site is bilingual: English and Hebrew (RTL). The homepage (/ and /he/), the Q&A (/qa/ and
-/qa/he.html), the articles (Hebrew ones end in `-he`) and the author page each have one URL per
-language; the blog index and the privacy policy are one bilingual page.
+/qa/he.html), the blog list (/blog/ and /blog/he.html), the articles (Hebrew ones end in `-he`) and
+the author page each have one URL per language; the privacy policy is one bilingual page.
 D Consulting is based in Tel Aviv-Yafo, Israel.
 """
 
@@ -1506,7 +1427,7 @@ def check_no_lang_hreflang(generated):
                  + "\nThose URLs are not canonical in their own right (both return "
                    "byte-identical HTML and canonicalise to the bare path), so the "
                    "cluster is invalid and Google discards it. Nothing was written. "
-                   "See INDEX_HREFLANG_NOTE.")
+                   "Give the language its own address instead, like blog/he.html.")
 
 
 _ASSET_LINK = re.compile(r'((?:href|src)="(?:/|(?:\.\./)*))(styles\.css|extras\.css|script\.js|extras\.js)(?:\?v=[0-9a-f]*)?"')
@@ -1577,8 +1498,9 @@ def main():
                 if len(group) > 1 else None)
         out[f"{p['slug']}.html"] = stamp(build_article(p, alts))
 
-    blog_index = stamp(build_index(posts))
-    out["index.html"] = blog_index
+    blog_pages = {l: stamp(build_index(posts, l)) for l in ("en", "he")}
+    for l, page in blog_pages.items():
+        out[BLOG_OUT[l]] = page
     out["feed.xml"] = build_feed(posts)
     check_qa_excluded()
     home_he = stamp(build_home_he(posts))
@@ -1599,7 +1521,7 @@ def main():
     for mod, pages in lp_pages.items():
         for l, page in pages.items():
             out[mod.OUT[l]] = page
-    out[os.path.join("..", "sitemap.xml")] = build_sitemap(posts, by_base, blog_index, home_he, qa_pages, lp_pages)
+    out[os.path.join("..", "sitemap.xml")] = build_sitemap(posts, by_base, blog_pages, home_he, qa_pages, lp_pages)
     out[os.path.join("..", "llms.txt")] = build_llms(posts, qa)
 
     check_no_lang_hreflang(out)
@@ -1611,7 +1533,7 @@ def main():
     check_links.main()
     for p in posts:
         print(f"  → blog/{p['slug']}.html   [{p['lang']}] {p['title'][:52]}")
-    print("  → blog/index.html\n  → blog/feed.xml\n  → he/index.html (Hebrew homepage)"
+    print("  → blog/index.html\n  → blog/he.html\n  → blog/feed.xml\n  → he/index.html (Hebrew homepage)"
           + "".join(f"\n  → {QA_OUT[l][3:]}  [{l}] {len(qa[l]['ids'])} questions" for l in qa)
           + "\n  → sitemap.xml (whole site)\n  → llms.txt\nDone.")
 
