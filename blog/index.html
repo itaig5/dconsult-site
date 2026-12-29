@@ -179,8 +179,8 @@
 </main>
 <script>
 (function(){
-  var saved='en'; try{saved=localStorage.getItem('dc_lang')||'en';}catch(e){}
-  var qp=new URLSearchParams(location.search).get('lang'); if(qp==='he'||qp==='en') saved=qp;
+  /* the address alone decides the language, never an earlier visit */
+  var saved = new URLSearchParams(location.search).get('lang') === 'he' ? 'he' : 'en';
   function apply(l){
     var he = (l === 'he');
     document.documentElement.setAttribute('lang', l);
@@ -207,11 +207,14 @@
       if (h === '../qa/' || h === '../qa/he.html') { a.setAttribute('href', he ? '../qa/he.html' : '../qa/'); return; }
       if (h.indexOf('../jobs/analyst/') === 0) a.setAttribute('href', he ? '../jobs/analyst/' : '../jobs/analyst/en.html');
     });
+    [].forEach.call(document.querySelectorAll('a[href="./"]:not(.langtoggle), a[href="./?lang=he"]'), function (a) {
+      a.setAttribute('href', he ? './?lang=he' : './');
+    });
     [].forEach.call(document.querySelectorAll('a.js-privacy'), function (a) {
       a.setAttribute('href', he ? '../privacy.html?lang=he' : '../privacy.html');
     });
     var sw = document.querySelector('.langtoggle');
-    if (sw) sw.textContent = he ? 'English' : 'עברית';
+    if (sw) { sw.textContent = he ? 'English' : 'עברית'; sw.setAttribute('href', he ? './' : '?lang=he'); }
     try { localStorage.setItem('dc_lang', l); } catch (e) {}
   }
   apply(saved);
@@ -221,7 +224,12 @@
   var sw = document.querySelector('.langtoggle');
   if (sw) sw.addEventListener('click', function (e) {
     e.preventDefault();
-    apply(document.documentElement.getAttribute('lang') === 'he' ? 'en' : 'he');
+    saved = document.documentElement.getAttribute('lang') === 'he' ? 'en' : 'he';
+    apply(saved);
+    var q = new URLSearchParams(location.search);          /* refresh, share and Back keep the choice */
+    if (saved === 'he') q.set('lang', 'he'); else q.delete('lang');
+    q = q.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
   });
 })();
 </script>

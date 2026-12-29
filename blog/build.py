@@ -259,7 +259,7 @@ def human_date(iso, lang):
 def privacy_href(lang, prefix="../"):
     """The privacy text's email-updates section, in the page's language.
 
-    privacy.html picks its language from ?lang= (then localStorage), so a Hebrew
+    privacy.html picks its language from ?lang=, so a Hebrew
     reader lands on the Hebrew section, not on the English default.
     """
     if lang == "he":
@@ -418,6 +418,8 @@ def head(title, desc, lang, canonical, image="", alts=None, switch=None,
     # Hebrew homepage has its own URL now (he/), so no ?lang= hop
     home = "../he/" if lang == "he" else "../"
     jobs = "../jobs/analyst/" if lang == "he" else "../jobs/analyst/en.html"
+    # the blog list is one address with two languages: the address says which (Itai, 29.12.2026)
+    q = "?lang=he" if lang == "he" else ""
 
     def _nl(href, key, cls=""):
         c = f' class="{cls}"' if cls else ""
@@ -429,14 +431,14 @@ def head(title, desc, lang, canonical, image="", alts=None, switch=None,
         _nl(f"{home}#services", "n_services"),
         _nl(f"{home}#platform", "n_platform"),
         _nl(f"{home}#approach", "n_approach"),
-        _nl(insights_href, "n_insights", "active" if insights_href == "./" else ""),
+        _nl(insights_href + q, "n_insights", "active" if insights_href == "./" else ""),
         _nl(jobs, "n_jobs"),
         _nl(f"{home}#contact", "n_contact"),
     ])
     cta = _nl(f"{home}#contact", "n_cta", "btn btn--sm btn--primary")
 
     crumb_html = (f'<a href="{crumb[0]}">{html.escape(crumb[1])}</a>' if crumb else
-                  f'<a href="./" data-en="{html.escape(UI["en"]["n_insights"])}" '
+                  f'<a href="./{q}" data-en="{html.escape(UI["en"]["n_insights"])}" '
                   f'data-he="{html.escape(UI["he"]["n_insights"])}">{html.escape(u["n_insights"])}</a>')
     if alts and hreflang_note:
         raise ValueError("head(): pass alts OR hreflang_note, not both: "
@@ -552,7 +554,7 @@ def foot(lang, both=False, insights_href="./"):
       <a href="{home}#about">{html.escape(u['n_about'])}</a>
       <a href="{home}#services">{html.escape(u['n_services'])}</a>
       <a href="{home}#platform">{html.escape(u['n_platform'])}</a>
-      <a href="{insights_href}">{html.escape(u['n_insights'])}</a>
+      <a href="{insights_href}{'?lang=he' if lang == 'he' else ''}">{html.escape(u['n_insights'])}</a>
       <a href="{qa}">{html.escape(u['n_qa'])}</a>
       <a href="{'../jobs/analyst/' if lang == 'he' else '../jobs/analyst/en.html'}">{html.escape(u['n_jobs'])}</a>
       <a href="{home}#contact">{html.escape(u['n_contact'])}</a>
@@ -802,8 +804,8 @@ def build_index(posts):
 </main>
 <script>
 (function(){{
-  var saved='en'; try{{saved=localStorage.getItem('dc_lang')||'en';}}catch(e){{}}
-  var qp=new URLSearchParams(location.search).get('lang'); if(qp==='he'||qp==='en') saved=qp;
+  /* the address alone decides the language, never an earlier visit */
+  var saved = new URLSearchParams(location.search).get('lang') === 'he' ? 'he' : 'en';
   function apply(l){{
     var he = (l === 'he');
     document.documentElement.setAttribute('lang', l);
@@ -830,11 +832,14 @@ def build_index(posts):
       if (h === '../qa/' || h === '../qa/he.html') {{ a.setAttribute('href', he ? '../qa/he.html' : '../qa/'); return; }}
       if (h.indexOf('../jobs/analyst/') === 0) a.setAttribute('href', he ? '../jobs/analyst/' : '../jobs/analyst/en.html');
     }});
+    [].forEach.call(document.querySelectorAll('a[href="./"]:not(.langtoggle), a[href="./?lang=he"]'), function (a) {{
+      a.setAttribute('href', he ? './?lang=he' : './');
+    }});
     [].forEach.call(document.querySelectorAll('a.js-privacy'), function (a) {{
       a.setAttribute('href', he ? '../privacy.html?lang=he' : '../privacy.html');
     }});
     var sw = document.querySelector('.langtoggle');
-    if (sw) sw.textContent = he ? 'English' : 'עברית';
+    if (sw) {{ sw.textContent = he ? 'English' : 'עברית'; sw.setAttribute('href', he ? './' : '?lang=he'); }}
     try {{ localStorage.setItem('dc_lang', l); }} catch (e) {{}}
   }}
   apply(saved);
@@ -844,7 +849,12 @@ def build_index(posts):
   var sw = document.querySelector('.langtoggle');
   if (sw) sw.addEventListener('click', function (e) {{
     e.preventDefault();
-    apply(document.documentElement.getAttribute('lang') === 'he' ? 'en' : 'he');
+    saved = document.documentElement.getAttribute('lang') === 'he' ? 'en' : 'he';
+    apply(saved);
+    var q = new URLSearchParams(location.search);          /* refresh, share and Back keep the choice */
+    if (saved === 'he') q.set('lang', 'he'); else q.delete('lang');
+    q = q.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
   }});
 }})();
 </script>
@@ -1129,7 +1139,7 @@ def build_qa(qa, alts, posts=()):
               f'{html.escape("Itai Gal" if lang == "en" else "איתי גל")}</a>')
     return (
         head(f"{meta['title']} | D Consulting", meta["description"], lang, url, alts=alts, switch=other,
-             body_attrs=' data-post="(qa)"', insights_href="../blog/", crumb=("./", u["n_qa"]))
+             body_attrs=' data-post="(qa)"', insights_href="../blog/", crumb=("he.html" if lang == "he" else "./", u["n_qa"]))
         + f"""<main class="post qa">
   <div class="post__wrap">
     <p class="post__meta">{html.escape(u['qa_updated'])}<time datetime="{meta['updated']}">{human_date(meta['updated'], lang)}</time> · {byline}</p>
@@ -1226,6 +1236,7 @@ def build_home_he(posts=()):
     if out.count(BOOKING["en"]) != 3:
         raise SystemExit("he/index.html: expected 3 booking links in index.html")
     out = out.replace(BOOKING["en"], BOOKING["he"])
+    out = out.replace('href="blog/"', 'href="blog/?lang=he"')
     out = out.replace('href="qa/"', 'href="qa/he.html"')
     out = out.replace('href="independent-hotels/"', 'href="independent-hotels/he.html"')
     if posts:
